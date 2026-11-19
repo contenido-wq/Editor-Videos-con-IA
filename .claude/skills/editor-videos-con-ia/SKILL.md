@@ -1,0 +1,60 @@
+---
+name: editor-videos-con-ia
+description: Edita videos talking head en estilo minimalista cinemático (inspirado en Arthur Brooks) con Remotion. Transcribe, corta silencios con sincronía exacta, revisa la coherencia del guion, arma escenas con pinturas clásicas, tipografía e ilustraciones, elige música por emoción y mezcla el audio con la voz al frente. Usar cuando el usuario pida editar un video, un reel o un clip "con el estilo", o mencione Editor Videos con IA.
+---
+
+# Editor Videos con IA
+
+Edita un video bruto de Jhei (cámara frontal, vertical) y entrega un reel terminado. El código base está en `remotion/` y los scripts en `scripts/`. Los tres reels ya hechos están en `reels/` como ejemplo.
+
+## 1. Flujo
+
+1. **Ingesta.** Descargar el video (Drive: `https://drive.usercontent.google.com/download?id=ID&export=download&confirm=t`). Pasarlo a 1080x1920 (`scale=1080:1920`, 29.97 fps).
+2. **Transcripción** palabra por palabra: `scripts/transcribe.py` (faster-whisper large-v3-turbo, español).
+3. **Propuesta de corte.** Elegir la frase más fuerte como gancho. Apuntar a 45–100 s.
+4. **Revisión de coherencia (obligatoria).** Leer el guion cortado de corrido. Ninguna frase puede arrancar sin su sujeto o sin la idea que la explica. Si una frase depende de la anterior ("pero…", "si empieza con…"), incluir la anterior. Señalar lapsus, repeticiones y datos dudosos al usuario.
+5. **Corte con sincronía exacta.** Calcular segmentos con el punto más silencioso entre palabras (no confiar solo en los tiempos de Whisper), ajustarlos al cuadro más cercano y cortar con `scripts/selcut.py` (select/aselect en una sola pasada). Nunca pegar segmentos con el concat demuxer: el audio se desfasa de los labios. Si hay varios clips fuente, cortar un bloque por clip y unirlos con el filtro `concat`.
+6. **Verificación del corte.** Revisar que ningún borde tenga energía > -36 dB (palabra cortada). Comparar duración de audio y video decodificados (diferencia < 1 cuadro). Volver a transcribir el corte y alinear el texto verdadero con `scripts/alignwords.py` para los subtítulos.
+7. **Escenas** en `remotion/src/Reel.tsx` (ver sección 2).
+8. **Revisión visual.** Renderizar un cuadro al final de cada escena (`remotion/overflow.mjs`) y revisar que ningún texto se salga y que cada imagen muestre lo que se dice.
+9. **Audio.** Música por emoción (sección 4) y mezcla medida (sección 5).
+10. **Render** + `loudnorm=I=-14:TP=-1.5:LRA=11`.
+
+## 2. Lenguaje visual
+
+- **Tipografía:** palabra grande en Instrument Serif (o Inter 700) con palabras pequeñas montadas arriba y abajo. Si la frase pequeña es más ancha que la grande, va en su propia línea centrada; la grande se achica para no pasar de 960 px.
+- **Paleta:** la que pida el usuario. Reel 1 y 2: azul eléctrico + blanco + negro. Reel 3: negro + gris.
+- **Tomas a cámara (A-roll):** sin grano ni filtro gris; color natural (`contrast(1.03) saturate(0.98)`), viñeta suave. Siempre en movimiento: acercamiento o alejamiento lento, vaivén de cámara en mano y un zoom rápido en la palabra clave. Nunca poner al usuario en azul o en silueta coloreada.
+- **Imágenes que cuentan la frase:** preferir pinturas clásicas de dominio público (Wikimedia Commons) elegidas por su historia (ej.: *La vocación de San Mateo* para "Dios de socio", *El regreso del hijo pródigo* para "no estás solo"). Mostrarlas con entrada rápida de cámara, deriva lenta, textura de papel y grano, y el texto alrededor del sujeto. Material de archivo antiguo y video generado "perfecto" no gustaron: usarlos solo si el usuario lo pide.
+- **Otras escenas:** tarjetas tipográficas, listas que aparecen palabra por palabra, cabeza punteada con órbitas, resplandor con anillo.
+- Cerca del 30–45 % del video con el rostro; el resto, escenas.
+
+## 3. Generación con IA (opcional)
+
+- kie.ai (`KIE_API_KEY`): música Suno (`ai-music-api/generate`, V6, instrumental) e imágenes/video (`kling-2.6/text-to-video`).
+- ai33pro (`AI33_API_KEY`): efectos de sonido (`/v1/task/sound-effect`, `eleven_text_to_sound_v3`).
+- Revisar todo lo generado: si una imagen puede leerse distinto a la intención (por ejemplo, un abrazo que parece romántico), regenerarla.
+
+## 4. Música por emoción
+
+| Estado | Cuándo | Estilo |
+|---|---|---|
+| Motivacional | logros, crecimiento | bright piano, claps, rising strings, 120 bpm, major |
+| Tensión | confrontación, verdad incómoda | ticking pulse, sub drones, staccato strings, 95 bpm, minor |
+| Reflexión | legado, familia, propósito | felt piano, ambient pads, hopeful not sad, 75 bpm |
+| Enseñanza | pasos, frameworks | clean electronic pulse, plucks, 105 bpm |
+| Historia | anécdotas | cinematic storytelling, strings + piano, 90 bpm |
+| Urgencia | llamado a la acción | trap drums, bass, brass, 140 bpm |
+| Fe | Dios, confianza | warm piano, soft strings, peaceful, 72 bpm |
+
+Siempre `negative_tags: vocals, singing, choir, lyrics, sad`. Comprobar con el transcriptor que la pista no tenga voz. La pista debe durar más que el reel.
+
+## 5. Mezcla (la voz manda)
+
+- Música nivelada a -19.3 LUFS; volumen 0.028 bajo la voz y 0.06 en pausas, con transición suave de 13 cuadros.
+- Efectos con ganancia global `G` (~0.05–0.07). Nada de clics repetidos.
+- Medir siempre: renderizar el fondo sin voz (`--props='{"muteVoice":true}'`) y correr `scripts/mixcheck.py`. Meta: fondo ≥ 18 dB por debajo de la voz en promedio y ≥ 9 dB en el peor momento. `scripts/mixsolve.py` calcula las ganancias que cumplen.
+
+## 6. Entrega
+
+Mandar el MP4 final y un resumen corto: qué se cortó y por qué, qué imagen va con qué frase, niveles medidos y lo que falta revisar.

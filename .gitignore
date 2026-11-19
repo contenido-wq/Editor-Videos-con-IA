@@ -1,0 +1,10 @@
+node_modules/
+remotion/out/
+remotion/public/aroll.mp4
+remotion/public/music.wav
+remotion/public/clips/
+remotion/public/gen/
+*.MOV
+*.mov
+*.wav.tmp
+.DS_Store

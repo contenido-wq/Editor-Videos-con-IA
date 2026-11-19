@@ -1,0 +1,15 @@
+multitud 0140_Helping_You_Sell_M00509_07_00_47_00.mp4 313.0 2.7 1.0
+pareja 0761_Dating_Dos_and_Donts_05_14_19_00.mp4 122.0 4.1 1.0
+carne 0150_Cooking_Terms_and_What_They_Mean.mp4 342.0 2.8 1.0
+asador 2327A_American_Look_M04199_12_00_00_00.mp4 159.0 3.0 1.0
+asado 0150_Cooking_Terms_and_What_They_Mean.mp4 378.0 1.5 1.0
+sofa 0140_Helping_You_Sell_M00509_07_00_47_00.mp4 141.39 3.01 0.64
+telefono 0140_Helping_You_Sell_M00509_07_00_47_00.mp4 228.0 2.5 1.0
+camara 2327A_American_Look_M04199_12_00_00_00.mp4 154.0 3.1 1.0
+hobby 2327A_American_Look_M04199_12_00_00_00.mp4 103.0 2.5 1.0
+pareja 0761_Dating_Dos_and_Donts_05_14_19_00.mp4 122 2.75 0.69
+camara 2327A_American_Look_M04199_12_00_00_00.mp4 155.8 3.1 1
+sofa 0140_Helping_You_Sell_M00509_07_00_47_00.mp4 138.45 2.75 0.59
+telefono 0140_Helping_You_Sell_M00509_07_00_47_00.mp4 228 2.2 0.9
+camara 2327A_American_Look_M04199_12_00_00_00.mp4 155.8 1.95 0.63
+telefono 0140_Helping_You_Sell_M00509_07_00_47_00.mp4 228 1.85 0.76
