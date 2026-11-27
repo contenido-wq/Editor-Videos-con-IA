@@ -608,7 +608,6 @@ export const Reel: React.FC = () => {
         <Cta at={ws(585)} />
       </C>
 
-      <Captions />
 
       <Audio src={staticFile('vo.wav')} volume={muteVoice ? 0 : 1} />
       <Audio src={staticFile('music.wav')} volume={(x) => duck(x)} />

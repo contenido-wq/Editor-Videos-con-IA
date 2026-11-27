@@ -68,7 +68,7 @@ Referencia aprobada por Jhei para VSL: pósters editoriales animados.
 - Tipografía: palabra gigante condensada (Anton) en tinta o fantasma detrás del objeto, acento en serif cursiva naranja (Playfair Display), etiquetas en caja naranja (Oswald), tachones en X naranja.
 - Cada escena: apertura, construcción con rebote 10 %, micro-movimiento (flotar, girar suave) y salida; barrida terracota que sube en cambios de sección. Nunca dejar un cuadro vacío.
 - Capturas de pagos o testimonios: siempre tapar nombres, fotos, correos, teléfonos, cuentas y referencias (`scripts/redact.py`); dejar visibles los montos.
-- Subtítulos amarillos con borde oscuro abajo (sirven para ver sin sonido).
+- Sin subtítulos amarillos abajo (Jhei los quitó en el VSL).
 - No gustaron: dibujos de marcador blanco sobre negro.
 
 ## 8. Siluetas en parallax (estilo aprobado para el VSL de Monetiza)
