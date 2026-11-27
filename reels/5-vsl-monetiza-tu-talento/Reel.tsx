@@ -57,13 +57,17 @@ const Scene: React.FC<{a: number; b: number; children: React.ReactNode}> = ({a, 
   return <AbsoluteFill>{children}</AbsoluteFill>;
 };
 
+/* Micro movimiento constante para textos y tarjetas (cada uno con su propio ritmo) */
+const flo = (fr: number, seed: number) => `translateY(${Math.sin((fr + seed) / 38) * 4}px) scale(${1 + 0.006 * Math.sin((fr + seed * 1.7) / 53)})`;
+
 /* Imagen con jump cuts: cada corte cambia de encuadre de golpe, con un pequeño golpe de cámara */
 type Fr = [number, number, number, number]; // [índice de palabra, escala, foco x %, foco y %]
 const Cut: React.FC<{img: string; a: number; b: number; cuts?: Fr[]; glide?: boolean}> = ({img, a, b, cuts = [], glide}) => {
   const fr = useT();
   const A = f(a), B = f(b);
   const t = interpolate(fr, [A, B], [0, 1], clamp);
-  let sc = 1.03 + t * 0.07, ox = 50, oy = 50;
+  const br = Math.sin((fr - A) / 27 - Math.PI / 2); // respiración: zoom in / zoom out continuo
+  let sc = 1.06 + 0.035 * br + t * 0.03, ox = 50 + 4 * Math.sin(fr / 90), oy = 50 + 3 * Math.cos(fr / 120);
   if (glide) {
     // movimiento suave entre encuadres en las palabras clave (sin saltos)
     const list = [{at: A, s: 1.03, x: 50, y: 50}, ...cuts.map(([i, s2, x, y]) => ({at: ws(i), s: s2, x, y}))];
@@ -71,7 +75,7 @@ const Cut: React.FC<{img: string; a: number; b: number; cuts?: Fr[]; glide?: boo
     for (let n = 0; n < list.length; n++) if (fr >= list[n].at) k = n;
     const prev = list[Math.max(0, k - 1)], cur = list[k];
     const p = k === 0 ? 1 : interpolate(fr, [cur.at, cur.at + 16], [0, 1], {...clamp, easing: Easing.inOut(Easing.cubic)});
-    sc = prev.s + (cur.s - prev.s) * p + (fr - cur.at) * 0.0004;
+    sc = prev.s + (cur.s - prev.s) * p + (fr - cur.at) * 0.0004 + 0.012 * Math.sin((fr - A) / 30);
     ox = prev.x + (cur.x - prev.x) * p; oy = prev.y + (cur.y - prev.y) * p;
   }
   return (
@@ -89,7 +93,7 @@ const Para: React.FC<{img: string; a: number; b: number; dir?: 1 | -1; punch?: n
   const A = f(a), B = f(b);
   const t = interpolate(fr, [A, B], [0, 1], clamp);
   const s = spr(fr, A, 16, 90);
-  const pk = 0;
+  const pk = 0.02 * Math.sin((fr - A) / 30 - Math.PI / 2) + 0.02;
   return (
     <AbsoluteFill style={{overflow: 'hidden', background: BG, transform: `scale(${1 + pk})`}}>
       <AbsoluteFill style={{transform: `translateX(${dir * (0.5 - t) * 50}px) scale(${1.1 + t * 0.04})`}}>
@@ -124,14 +128,20 @@ const Shade: React.FC<{side?: 'left' | 'right' | 'top'}> = ({side = 'right'}) =>
 
 /* ---------- Tipografía ---------- */
 const Big: React.FC<{text: string; at: number; x: number; y: number; size?: number; color?: string; strikeAt?: number}> = ({text, at, x, y, size = 200, color = CREAM, strikeAt}) => {
-  const fr = useT(); const p = appear(fr, at, 10);
+  const fr = useT();
   if (fr < at - 1) return null;
   const st = strikeAt !== undefined ? interpolate(fr, [strikeAt, strikeAt + 8], [0, 1], {...clamp, easing: ease}) : 0;
   const st2 = strikeAt !== undefined ? interpolate(fr, [strikeAt + 5, strikeAt + 13], [0, 1], {...clamp, easing: ease}) : 0;
+  const words = text.split(' ');
   return (
-    <div style={{position: 'absolute', left: x, top: y, zIndex: 3, transform: 'translateX(-50%)', whiteSpace: 'nowrap'}}>
-      <div style={{fontFamily: ANTON, fontSize: size, lineHeight: 0.95, color, textTransform: 'uppercase', clipPath: `inset(${(1 - p) * 120 - 20}% -5% -10% -5%)`,
-        transform: `translateY(${(1 - p) * size * 0.25}px)`, opacity: strikeAt !== undefined && st > 0.5 ? 0.5 : 1, textShadow: '0 6px 30px rgba(0,0,0,0.6)'}}>{text}</div>
+    <div style={{position: 'absolute', left: x, top: y, zIndex: 3, transform: `translateX(-50%) ${flo(fr, x + y)}`, whiteSpace: 'nowrap'}}>
+      <div style={{fontFamily: ANTON, fontSize: size, lineHeight: 0.95, color, textTransform: 'uppercase', opacity: strikeAt !== undefined && st > 0.5 ? 0.5 : 1, textShadow: '0 6px 30px rgba(0,0,0,0.6)'}}>
+        {words.map((w, k) => {
+          const p = appear(fr, at + k * 3, 10);
+          return <span key={k} style={{display: 'inline-block', marginRight: k < words.length - 1 ? size * 0.22 : 0, clipPath: `inset(${(1 - p) * 120 - 20}% -5% -10% -5%)`,
+            transform: `translateY(${(1 - p) * size * 0.25}px)`}}>{w}</span>;
+        })}
+      </div>
       {strikeAt !== undefined && (
         <svg style={{position: 'absolute', inset: 0, overflow: 'visible'}} width="100%" height="100%" viewBox="0 0 100 100" preserveAspectRatio="none">
           <line x1="-2" y1="38" x2={-2 + 104 * st} y2={38 + 30 * st} stroke={OR} vectorEffect="non-scaling-stroke" style={{strokeWidth: size * 0.05}} />
@@ -142,31 +152,37 @@ const Big: React.FC<{text: string; at: number; x: number; y: number; size?: numb
   );
 };
 const Ser: React.FC<{text: string; at: number; x: number; y: number; size?: number; color?: string}> = ({text, at, x, y, size = 64, color = OR}) => {
-  const fr = useT(); const p = appear(fr, at, 10);
+  const fr = useT();
   if (fr < at - 1) return null;
-  return <div style={{position: 'absolute', left: x, top: y, zIndex: 3, transform: `translateX(-50%) translateY(${(1 - p) * 16}px)`, opacity: p, filter: `blur(${(1 - p) * 5}px)`,
-    fontFamily: SERIF, fontStyle: 'italic', fontWeight: 700, fontSize: size, color, whiteSpace: 'nowrap', lineHeight: 1.05, textShadow: '0 4px 24px rgba(0,0,0,0.8)'}}>{text}</div>;
+  const words = text.split(' ');
+  return <div style={{position: 'absolute', left: x, top: y, zIndex: 3, transform: `translateX(-50%) ${flo(fr, x * 0.7 + y)}`,
+    fontFamily: SERIF, fontStyle: 'italic', fontWeight: 700, fontSize: size, color, whiteSpace: 'nowrap', lineHeight: 1.05, textShadow: '0 4px 24px rgba(0,0,0,0.8)'}}>
+    {words.map((w, k) => {
+      const p = appear(fr, at + k * 2, 9);
+      return <span key={k} style={{display: 'inline-block', marginRight: k < words.length - 1 ? size * 0.25 : 0, opacity: p, filter: `blur(${(1 - p) * 5}px)`, transform: `translateY(${(1 - p) * 16}px)`}}>{w}</span>;
+    })}
+  </div>;
 };
 const Label: React.FC<{text: string; at: number; x: number; y: number; size?: number; bg?: string; color?: string}> = ({text, at, x, y, size = 80, bg = OR, color = DARKTXT}) => {
   const fr = useT(); const s = spr(fr, at, 11, 220);
   if (fr < at - 1) return null;
   return (
-    <div style={{position: 'absolute', left: x, top: y, zIndex: 4, transform: `translateX(-50%) scale(${0.6 + 0.4 * s})`, opacity: Math.min(1, s * 2)}}>
+    <div style={{position: 'absolute', left: x, top: y, zIndex: 4, transform: `translateX(-50%) scale(${0.6 + 0.4 * s}) ${flo(fr, x + y * 1.3)}`, opacity: Math.min(1, s * 2)}}>
       <div style={{background: bg, padding: `${size * 0.08}px ${size * 0.22}px ${size * 0.1}px`, boxShadow: '0 14px 40px rgba(0,0,0,0.5)',
-        fontFamily: OSW, fontWeight: 700, fontSize: size, color, textTransform: 'uppercase', lineHeight: 1.05, whiteSpace: 'nowrap'}}>{text}</div>
+        fontFamily: OSW, fontWeight: 700, fontSize: size, color, textTransform: 'uppercase', lineHeight: 1.05, whiteSpace: 'nowrap'}}><span style={{opacity: appear(fr, at + 3, 7)}}>{text}</span></div>
     </div>
   );
 };
 const Small: React.FC<{text: string; at: number; x: number; y: number; size?: number; color?: string; weight?: number}> = ({text, at, x, y, size = 32, color = GRAY, weight = 700}) => {
   const fr = useT(); const p = appear(fr, at, 10);
   if (fr < at - 1) return null;
-  return <div style={{position: 'absolute', left: x, top: y, zIndex: 3, transform: `translateX(-50%) translateY(${(1 - p) * 12}px)`, opacity: p,
+  return <div style={{position: 'absolute', left: x, top: y, zIndex: 3, transform: `translateX(-50%) translateY(${(1 - p) * 12}px) ${flo(fr, x + y * 0.5)}`, opacity: p,
     fontFamily: SANS, fontWeight: weight, fontSize: size, color, letterSpacing: '0.02em', whiteSpace: 'nowrap', textShadow: '0 3px 16px rgba(0,0,0,0.85)'}}>{text}</div>;
 };
 const Count: React.FC<{to: number; at: number; x: number; y: number; size?: number; pre?: string; color?: string}> = ({to, at, x, y, size = 200, pre = '', color = CREAM}) => {
   const fr = useT(); const p = interpolate(fr, [at, at + 22], [0, 1], {...clamp, easing: Easing.out(Easing.cubic)}); const s = spr(fr, at, 13, 150);
   if (fr < at - 1) return null;
-  return <div style={{position: 'absolute', left: x, top: y, zIndex: 3, transform: `translateX(-50%) scale(${0.75 + 0.25 * s})`, opacity: Math.min(1, s * 1.4),
+  return <div style={{position: 'absolute', left: x, top: y, zIndex: 3, transform: `translateX(-50%) scale(${0.75 + 0.25 * s}) ${flo(fr, x + y)}`, opacity: Math.min(1, s * 1.4),
     fontFamily: ANTON, fontSize: size, color, lineHeight: 0.95, whiteSpace: 'nowrap', textShadow: '0 8px 40px rgba(0,0,0,0.5)'}}>{pre}{Math.round(to * p).toLocaleString('es-CO')}</div>;
 };
 const Shot: React.FC<{src: string; at: number; x: number; y: number; w: number; rot?: number; z?: number}> = ({src, at, x, y, w, rot = 0, z = 1}) => {
@@ -174,7 +190,7 @@ const Shot: React.FC<{src: string; at: number; x: number; y: number; w: number; 
   if (fr < at - 1) return null;
   return (
     <div style={{position: 'absolute', left: x - w / 2, top: y, width: w, zIndex: z, opacity: Math.min(1, s * 1.5),
-      transform: `translateY(${(1 - s) * 90}px) rotate(${rot * s}deg) scale(${0.85 + 0.15 * s})`,
+      transform: `translateY(${(1 - s) * 90}px) rotate(${rot * s + Math.sin((fr + x) / 70) * 0.6}deg) scale(${0.85 + 0.15 * s}) ${flo(fr, x + y)}`,
       background: '#1E1713', padding: 7, borderRadius: 16, border: '1.5px solid rgba(255,120,40,0.3)', boxShadow: '0 30px 60px rgba(0,0,0,0.7)'}}>
       <Img src={staticFile(`shots/${src}.png`)} style={{width: '100%', display: 'block', borderRadius: 10}} />
     </div>
@@ -186,7 +202,7 @@ const Chip: React.FC<{text: string; at: number; x: number; y: number; w?: number
   return (
     <div style={{position: 'absolute', left: x - w / 2, top: y, width: w, zIndex: 3, padding: '16px 20px', background: hl ? OR : CARD, borderRadius: 14,
       border: hl ? 'none' : '1.5px solid rgba(255,120,40,0.3)', boxShadow: '0 18px 40px rgba(0,0,0,0.55)', textAlign: 'center', fontFamily: OSW, fontWeight: 700, fontSize: size,
-      color: hl ? DARKTXT : CREAM, textTransform: 'uppercase', opacity: Math.min(1, s * 1.5), transform: `scale(${0.7 + 0.3 * s})`}}>{text}</div>
+      color: hl ? DARKTXT : CREAM, textTransform: 'uppercase', opacity: Math.min(1, s * 1.5), transform: `scale(${0.7 + 0.3 * s}) ${flo(fr, x + y)}`}}>{text}</div>
   );
 };
 
@@ -219,7 +235,7 @@ const Bubble: React.FC<{at: number; textAt: number; x: number; y: number}> = ({a
   const fr = useT(); const s = spr(fr, at, 14, 170);
   if (fr < at - 1) return null;
   return (
-    <div style={{position: 'absolute', left: x, top: y, zIndex: 3, opacity: Math.min(1, s * 1.4), transform: `scale(${0.85 + 0.15 * s})`, transformOrigin: '0% 100%'}}>
+    <div style={{position: 'absolute', left: x, top: y, zIndex: 3, opacity: Math.min(1, s * 1.4), transform: `scale(${0.85 + 0.15 * s}) ${flo(fr, 77)}`, transformOrigin: '0% 100%'}}>
       <div style={{background: '#1E1713', border: '1.5px solid rgba(255,120,40,0.35)', borderRadius: '34px 34px 34px 8px', padding: '28px 38px', boxShadow: '0 30px 60px rgba(0,0,0,0.6)', maxWidth: 760}}>
         {fr < textAt ? (
           <div style={{display: 'flex', gap: 12, padding: '10px 4px'}}>
@@ -281,7 +297,7 @@ const Check: React.FC<{text: string; at: number; x: number; y: number}> = ({text
   const fr = useT(); const s = spr(fr, at, 15, 190);
   if (fr < at - 1) return null;
   return (
-    <div style={{position: 'absolute', left: x, top: y, zIndex: 3, display: 'flex', alignItems: 'center', gap: 20, opacity: Math.min(1, s * 1.4), transform: `translateX(${(1 - s) * 40}px)`}}>
+    <div style={{position: 'absolute', left: x, top: y, zIndex: 3, display: 'flex', alignItems: 'center', gap: 20, opacity: Math.min(1, s * 1.4), transform: `translateX(${(1 - s) * 40}px) ${flo(fr, y)}`}}>
       <div style={{width: 52, height: 52, borderRadius: 26, background: OR, display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: SANS, fontWeight: 900, fontSize: 28, color: DARKTXT}}>✓</div>
       <div style={{fontFamily: SANS, fontWeight: 800, fontSize: 38, color: CREAM, textShadow: '0 3px 16px rgba(0,0,0,0.85)'}}>{text}</div>
     </div>
