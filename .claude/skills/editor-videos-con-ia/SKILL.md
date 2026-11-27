@@ -22,6 +22,7 @@ Edita un video bruto de Jhei (cámara frontal, vertical) y entrega un reel termi
 
 ## 2. Lenguaje visual
 
+- **Formato:** VSL y videos de YouTube siempre en horizontal 1920x1080. Reels, historias y todo lo demás en vertical 1080x1920.
 - **Tipografía:** palabra grande en Instrument Serif (o Inter 700) con palabras pequeñas montadas arriba y abajo. Si la frase pequeña es más ancha que la grande, va en su propia línea centrada; la grande se achica para no pasar de 960 px.
 - **Paleta:** la que pida el usuario. Reel 1 y 2: azul eléctrico + blanco + negro. Reel 3: negro + gris.
 - **Tomas a cámara (A-roll):** sin grano ni filtro gris; color natural (`contrast(1.03) saturate(0.98)`), viñeta suave. Siempre en movimiento: acercamiento o alejamiento lento, vaivén de cámara en mano y un zoom rápido en la palabra clave. Nunca poner al usuario en azul o en silueta coloreada.
