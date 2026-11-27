@@ -59,3 +59,14 @@ Siempre `negative_tags: vocals, singing, choir, lyrics, sad`. Comprobar con el t
 ## 6. Entrega
 
 Mandar el MP4 final y un resumen corto: qué se cortó y por qué, qué imagen va con qué frase, niveles medidos y lo que falta revisar.
+
+## 7. Estilo editorial 3D (VSL y YouTube)
+
+Referencia aprobada por Jhei para VSL: pósters editoriales animados.
+- Fondo papel crema (#F2ECE3) con cruces «+», exactamente 2 líneas diagonales tenues que se mueven, manchas orgánicas terracota en esquinas.
+- Un objeto 3D protagonista por escena (arcilla mate naranja quemado #D2602A y crema), generado con nano-banana y sin fondo con recraft/remove-background (`scripts/gen3d.py`). Personas: recortes en blanco y negro.
+- Tipografía: palabra gigante condensada (Anton) en tinta o fantasma detrás del objeto, acento en serif cursiva naranja (Playfair Display), etiquetas en caja naranja (Oswald), tachones en X naranja.
+- Cada escena: apertura, construcción con rebote 10 %, micro-movimiento (flotar, girar suave) y salida; barrida terracota que sube en cambios de sección. Nunca dejar un cuadro vacío.
+- Capturas de pagos o testimonios: siempre tapar nombres, fotos, correos, teléfonos, cuentas y referencias (`scripts/redact.py`); dejar visibles los montos.
+- Subtítulos amarillos con borde oscuro abajo (sirven para ver sin sonido).
+- No gustaron: dibujos de marcador blanco sobre negro.
