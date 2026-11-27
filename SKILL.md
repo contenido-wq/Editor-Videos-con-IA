@@ -90,6 +90,8 @@ Referencia aprobada por Jhei para VSL: pósters editoriales animados.
 - Alternar la posición de los bloques de texto (derecha, izquierda, centro) para que la mirada se mueva. Se mide el espacio libre de cada imagen (free.json) y, si hace falta, la imagen se voltea en espejo o se desplaza para liberar ese lado. El texto se ajusta solo al ancho libre y nunca toca los bordes.
 - Títulos de sección: número naranja grande + barra vertical + título en Anton + subtítulo en cursiva. Nada de rótulos pequeños.
 - En la voz, escribir «inteligencia artificial» en vez de «IA» (ElevenLabs la pronuncia mal).
+- Consistencia de personajes: antes de generar escenas, crear una hoja de personajes (personaje principal + recurrentes) con el STYLE_LOCK del manual y pasarla como primera referencia en cada imagen (`scripts/silgen2.py`). Para unificar escenas ya hechas: `scripts/restyle.py` (misma composición, personajes redibujados según la hoja). Revisar y regenerar las que salgan grises o con rostro.
+- Sin brincos: planos seguidos con la misma imagen son un solo movimiento de cámara continuo (transición de zoom de 24 cuadros); solo hay corte cuando cambia la imagen. Verificar con la diferencia entre cuadros del render.
 - Ningún texto encima de la cara o la cabeza de un personaje: revisar cada escena con un cuadro al final.
 - Cuando se nombran conceptos (vistas, comentarios, compartidos, digital, físico, servicio), una ilustración propia para cada uno.
 - Botón de CTA abajo y centrado.

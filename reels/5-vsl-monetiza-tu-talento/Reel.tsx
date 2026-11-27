@@ -26,7 +26,7 @@ export const WIDTH = 1920;
 export const HEIGHT = 1080;
 const FPS = 30;
 const W = data.words as {w: string; s: number; e: number}[];
-export const DURATION = Math.ceil(204.1 * FPS);
+export const DURATION = Math.ceil(203.1 * FPS);
 const f = (ms: number) => Math.round((ms / 1000) * FPS);
 const ws = (i: number) => f(W[i].s);
 const ms = (i: number) => W[i].s;
@@ -318,12 +318,12 @@ type Mv = 'in' | 'out' | 'pl' | 'pr' | 'para' | 'glide';
 type ShotDef = [number, string, Mv?, number?, number?, number?]; // [palabra de inicio, imagen, movimiento, foco x, foco y, zoom base]
 const SH: ShotDef[] = [
   [0, 'a01_negocio', 'in', 40, 50, 1.04], [7, 'a01_negocio', 'in', 58, 38, 1.3],
-  [12, 'a02_nadie', 'para'], [17, 'a02_nadie', 'in', 28, 35, 1.3],
+  [12, 'a02_nadie', 'in', 40, 50, 1.04], [17, 'a02_nadie', 'in', 28, 35, 1.3],
   [21, 'a03_parati', 'in', 50, 45, 1.05],
   [26, 'a04_tiendas', 'pr', 50, 50, 1.08], [30, 'a04_tiendas', 'in', 22, 60, 1.3], [33, 'a04_tiendas', 'in', 62, 60, 1.3],
   [36, 'a05_mitad', 'pl', 50, 50, 1.08], [43, 'a05_mitad', 'in', 72, 70, 1.3],
-  [52, 'a06_foco', 'para'], [60, 'a06_foco', 'in', 75, 65, 1.3],
-  [62, 'a07_jhei', 'para'], [70, 'a07_jhei', 'in', 30, 35, 1.3],
+  [52, 'a06_foco', 'in', 40, 50, 1.04], [60, 'a06_foco', 'in', 75, 65, 1.3],
+  [62, 'a07_jhei', 'in', 40, 50, 1.04], [70, 'a07_jhei', 'in', 30, 35, 1.3],
   [72, 'a08_frustrado', 'in', 40, 50, 1.04], [80, 'n_ceroventas', 'in', 30, 50, 1.04], [84, 'a08_frustrado', 'in', 35, 40, 1.3],
   [88, 'a09_pieza', 'in', 40, 50, 1.04], [94, 'a09_pieza', 'in', 25, 40, 1.3],
   [98, 'a10_local', 'glide'],
@@ -332,7 +332,7 @@ const SH: ShotDef[] = [
   [134, 'a13_cima', 'out', 50, 60, 1.04], [140, 'a13_cima', 'in', 50, 65, 1.3],
   [145, 'a12_plano', 'in', 20, 40, 1.2], [150, 'n_engranajes', 'in', 30, 50, 1.04],
   [155, 'TRIPTYCH'],
-  [160, 'a14_viral', 'para'], [164, 'a14_viral', 'in', 30, 40, 1.3], [171, 'a46_mercado', 'in', 50, 60, 1.05],
+  [160, 'a14_viral', 'in', 40, 50, 1.04], [164, 'a14_viral', 'in', 30, 40, 1.3], [171, 'a46_mercado', 'in', 50, 60, 1.05],
   [174, 'a15_masgente', 'in', 50, 70, 1.05],
   [180, 'a16_comunidad', 'in', 40, 50, 1.04], [184, 'a16_comunidad', 'in', 80, 45, 1.3],
   [189, 'a17_desconfia', 'in', 35, 45, 1.04],
@@ -347,7 +347,7 @@ const SH: ShotDef[] = [
   [300, 'a31_atraer', 'in', 35, 50, 1.05], [304, 'a32_confianza', 'in', 32, 45, 1.05],
   [306, 'a33_compra', 'in', 35, 55, 1.04], [311, 'a33_compra', 'in', 30, 50, 1.3], [316, 'a33_compra', 'out', 35, 55, 1.04],
   [322, 'a34_videollamada', 'in', 30, 45, 1.04], [327, 'a34_videollamada', 'in', 30, 35, 1.3],
-  [334, 'a35_clase', 'in', 35, 45, 1.04], [339, 'a35_clase', 'in', 45, 35, 1.3], [344, 'a35_clase', 'pr', 60, 80, 1.2],
+  [334, 'e07_equipo', 'in', 50, 50, 1.04], [337, 'EXPERTS'],
   [352, 'a36_elegido', 'in', 40, 45, 1.05],
   [359, 'a37_podio', 'out', 70, 50, 1.04], [365, 'a37_podio', 'in', 75, 45, 1.3],
   [372, 'a38_puerta', 'in', 65, 50, 1.05], [377, 'a38_puerta', 'in', 65, 50, 1.3],
@@ -357,7 +357,7 @@ const SH: ShotDef[] = [
   [428, 'a42_cartera', 'in', 40, 50, 1.04], [433, 'a42_cartera', 'in', 80, 75, 1.3], [444, 'a42_cartera', 'in', 35, 30, 1.25],
   [448, 'a43_espera', 'in', 30, 50, 1.04], [455, 'a43_espera', 'in', 45, 40, 1.3],
   [463, 'a44_montana', 'in', 30, 50, 1.04], [469, 'a44_montana', 'in', 30, 30, 1.3], [475, 'a13_cima', 'in', 50, 60, 1.2],
-  [480, 'a45_oficios', 'glide'], [498, 'a45_oficios', 'out', 50, 50, 1.04],
+  [480, 'a45_oficios', 'glide'],
   [502, 'a46_mercado', 'in', 50, 60, 1.04], [509, 'a46_mercado', 'in', 50, 40, 1.3], [512, 'n_aplausos', 'in', 50, 60, 1.04],
   [517, 'a47_agenda', 'in', 30, 50, 1.04], [523, 'n_boton', 'in', 30, 50, 1.04], [533, 'a47_agenda', 'in', 40, 40, 1.25],
   [539, 'a48_llamada', 'in', 35, 50, 1.04], [546, 'a48_llamada', 'in', 35, 50, 1.25],
@@ -367,7 +367,7 @@ const SH: ShotDef[] = [
 ];
 const GLIDE: Record<string, Fr[]> = {
   a10_local: [[102, 1.1, 40, 50], [105, 2.2, 20, 15], [107, 2.2, 10, 55], [109, 2.3, 40, 72]],
-  a45_oficios: [[481, 2.0, 8, 28], [483, 2.0, 23, 45], [487, 1.9, 38, 55], [489, 2.0, 55, 40], [491, 1.9, 71, 55], [495, 2.0, 86, 35]],
+  a45_oficios: [[481, 2.0, 8, 28], [483, 2.0, 23, 45], [487, 1.9, 38, 55], [489, 2.0, 55, 40], [491, 1.9, 71, 55], [495, 2.0, 86, 35], [498, 1.0, 50, 50]],
 };
 /* Lado del texto de cada bloque: derecha, izquierda y centro se alternan */
 type Side = 'R' | 'L' | 'C';
@@ -375,7 +375,7 @@ const SIDES: [number, Side][] = [
   [0, 'R'], [12, 'L'], [21, 'R'], [26, 'L'], [36, 'C'], [52, 'R'], [62, 'L'], [72, 'R'], [88, 'L'], [98, 'R'], [113, 'L'], [122, 'R'],
   [134, 'C'], [145, 'L'], [155, 'C'], [160, 'R'], [174, 'C'], [180, 'L'], [189, 'R'], [199, 'L'], [205, 'R'], [208, 'L'], [211, 'C'], [213, 'R'],
   [218, 'L'], [220, 'R'], [224, 'L'], [226, 'R'], [229, 'C'], [252, 'L'], [266, 'R'], [271, 'L'], [276, 'R'], [280, 'L'], [300, 'R'], [304, 'L'],
-  [306, 'R'], [322, 'L'], [334, 'R'], [352, 'L'], [359, 'R'], [372, 'L'], [384, 'R'], [402, 'L'], [416, 'R'], [428, 'L'], [448, 'R'], [463, 'L'],
+  [306, 'R'], [322, 'L'], [334, 'L'], [337, 'C'], [352, 'L'], [359, 'R'], [372, 'L'], [384, 'R'], [402, 'L'], [416, 'R'], [428, 'L'], [448, 'R'], [463, 'L'],
   [480, 'R'], [498, 'R'], [502, 'C'], [512, 'C'], [517, 'L'], [539, 'R'], [551, 'L'], [572, 'R'], [581, 'L'],
 ];
 const sideAt = (w: number): Side => { let s: Side = 'R'; for (const [i, sd] of SIDES) if (w >= i) s = sd; return s; };
@@ -401,39 +401,54 @@ const layout = (img: string, side: Side, fixed: boolean): Lay => {
   return side === 'R' ? {mirror, shift, x0: 1 - free, x1: 0.96} : {mirror, shift, x0: 0.04, x1: free};
 };
 
-/* Un plano: movimiento suave, respiración de zoom, y encuadre que respeta el lado del texto */
-const Plano: React.FC<{k: number}> = ({k}) => {
+/* Grupos de planos con la misma imagen: un solo movimiento de cámara continuo (sin brincos) */
+const RUNS: number[][] = (() => {
+  const out: number[][] = [];
+  SH.forEach((sh, k) => {
+    const prev = out[out.length - 1];
+    if (prev && SH[prev[0]][1] === sh[1] && sh[2] !== 'glide' && sh[1] !== 'TRIPTYCH' && sh[1] !== 'EXPERTS') prev.push(k); else out.push([k]);
+  });
+  return out;
+})();
+const Run: React.FC<{ks: number[]}> = ({ks}) => {
   const fr = useT();
-  const [w0, img, mv = 'in', , fy = 50, z = 1.04] = SH[k];
-  const a = startOf(k), b = endOf(k);
+  const k0 = ks[0], kn = ks[ks.length - 1];
+  const [w0, img, mv0 = 'in'] = SH[k0];
+  const a = startOf(k0), b = endOf(kn);
   const A = f(a), B = f(b);
   if (fr < A || fr >= B + 5) return null;
   const fade = interpolate(fr, [B, B + 5], [1, 0], clamp);
   if (img === 'TRIPTYCH') return <AbsoluteFill style={{opacity: fade}}><Triptych a={a} /></AbsoluteFill>;
-  if (mv === 'glide') return <AbsoluteFill style={{opacity: fade}}><Cut img={img} a={a} b={b} cuts={GLIDE[img]} glide /></AbsoluteFill>;
+  if (img === 'EXPERTS') return <AbsoluteFill style={{opacity: fade}}><Experts a={a} /></AbsoluteFill>;
+  if (mv0 === 'glide') return <AbsoluteFill style={{opacity: fade}}><Cut img={img} a={a} b={b} cuts={GLIDE[img]} glide /></AbsoluteFill>;
   const side = sideAt(w0);
   const L = layout(img, side, false);
   const sx = (side === 'R' ? -1 : 1) * L.shift * WIDTH;
   const ox = side === 'R' ? 100 : side === 'L' ? 0 : 50;
-  const oy = side === 'C' ? 0 : fy;
-  const zz = side === 'C' ? Math.max(z, 1.28) : z;
+  // fotogramas clave de zoom y altura, con transición suave de 24 cuadros
+  const keys = ks.map((k) => {
+    const [, , , , fy = 50, z = 1.04] = SH[k];
+    return {at: f(startOf(k)), s: side === 'C' ? Math.max(z, 1.28) : z, y: side === 'C' ? 0 : fy};
+  });
+  let sc = keys[0].s, oy = keys[0].y;
+  for (let n = 1; n < keys.length; n++) {
+    const p = interpolate(fr, [keys[n].at - 6, keys[n].at + 24], [0, 1], {...clamp, easing: Easing.inOut(Easing.cubic)});
+    sc += (keys[n].s - keys[n - 1].s) * p; oy += (keys[n].y - keys[n - 1].y) * p;
+  }
   const t = interpolate(fr, [A, B], [0, 1], clamp);
-  const br = 0.015 * Math.sin((fr - A) / 22);
-  const sc = zz + (mv === 'in' ? t * 0.07 : mv === 'out' ? (1 - t) * 0.07 : 0.05) + br;
-  const px = mv === 'pl' ? (0.5 - t) * 80 : mv === 'pr' ? (t - 0.5) * 80 : 0;
-  const inner = mv === 'para'
-    ? <Para img={img} a={a} b={b} front={img === 'a07_jhei' ? 80 : undefined} />
-    : (
-      <AbsoluteFill style={{overflow: 'hidden', background: BG}}>
-        <AbsoluteFill style={{transform: `translateX(${px}px) scale(${sc})`, transformOrigin: `${ox}% ${oy + 1.5 * Math.cos(fr / 120)}%`}}>
-          <Img src={staticFile(`sil2/${img}.jpg`)} style={{width: '100%', height: '100%', objectFit: 'cover'}} />
-        </AbsoluteFill>
-        <Haze />
-      </AbsoluteFill>
-    );
+  const drift = mv0 === 'out' ? (1 - t) * 0.06 : t * 0.06;
+  const br = 0.012 * Math.sin((fr - A) / 24);
+  const px = mv0 === 'pl' ? (0.5 - t) * 70 : mv0 === 'pr' ? (t - 0.5) * 70 : 0;
   return (
     <AbsoluteFill style={{opacity: fade, background: BG, overflow: 'hidden'}}>
-      <AbsoluteFill style={{transform: `translateX(${sx}px) scaleX(${L.mirror ? -1 : 1})`}}>{inner}</AbsoluteFill>
+      <AbsoluteFill style={{transform: `translateX(${sx}px) scaleX(${L.mirror ? -1 : 1})`}}>
+        <AbsoluteFill style={{overflow: 'hidden', background: BG}}>
+          <AbsoluteFill style={{transform: `translateX(${px}px) scale(${sc + drift + br})`, transformOrigin: `${L.mirror ? 100 - ox : ox}% ${oy + 1.5 * Math.cos(fr / 120)}%`}}>
+            <Img src={staticFile(`sil2/${img}.jpg`)} style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+          </AbsoluteFill>
+          <Haze />
+        </AbsoluteFill>
+      </AbsoluteFill>
       {L.shift > 0 && (
         <AbsoluteFill style={{background: side === 'R'
           ? `linear-gradient(270deg, ${BG} 0%, ${BG} ${L.shift * 100}%, rgba(15,9,7,0) ${L.shift * 100 + 14}%)`
@@ -442,6 +457,38 @@ const Plano: React.FC<{k: number}> = ({k}) => {
     </AbsoluteFill>
   );
 };
+
+/* Equipo de expertos: un personaje por especialidad, entran uno tras otro */
+function Experts({a}: {a: number}) {
+  const fr = useT(); const A = f(a);
+  const items: [string, string, number][] = [['e01_estrategia', 'ESTRATEGIA', 337], ['e02_marca', 'MARCA PERSONAL', 339], ['e03_copy', 'COPY', 342],
+    ['e04_diseno', 'DISEÑO DE PRODUCTOS', 344], ['e05_ventas', 'VENTAS', 348], ['e06_negocios', 'NEGOCIOS', 351]];
+  return (
+    <AbsoluteFill style={{background: BG}}>
+      <AbsoluteFill style={{background: 'radial-gradient(60% 70% at 50% 55%, rgba(253,79,1,0.2), rgba(0,0,0,0) 70%)'}} />
+      <div style={{position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 22}}>
+        <MaxW.Provider value={1500}><TSer t="un equipo de expertos en" at={A} size={50} color={CREAM} /></MaxW.Provider>
+        <div style={{display: 'grid', gridTemplateColumns: 'repeat(3, 520px)', gap: 26}}>
+          {items.map(([img, label, w], k) => {
+            const s = spr(fr, ws(w) - 2, 15, 150);
+            const z = 1.12 + 0.03 * Math.sin((fr - A + k * 17) / 26);
+            return (
+              <div key={k} style={{position: 'relative', width: 520, height: 330, borderRadius: 16, overflow: 'hidden', border: '2px solid rgba(253,79,1,0.45)', background: '#140d0a',
+                boxShadow: '0 26px 60px rgba(0,0,0,0.6)', opacity: Math.min(1, s * 1.5), transform: `translateY(${(1 - s) * 60}px) scale(${0.88 + 0.12 * s}) ${flo(fr, k * 33)}`}}>
+                <Img src={staticFile(`sil2/${img}.jpg`)} style={{position: 'absolute', width: '100%', height: '100%', objectFit: 'cover', transform: `scale(${z})`}} />
+                <div style={{position: 'absolute', inset: 0, background: 'linear-gradient(180deg, rgba(0,0,0,0) 55%, rgba(0,0,0,0.85) 100%)'}} />
+                <div style={{position: 'absolute', left: 0, right: 0, bottom: 18, display: 'flex', justifyContent: 'center'}}>
+                  <div style={{background: k === 5 ? OR : 'rgba(20,14,11,0.92)', border: k === 5 ? 'none' : `1.5px solid ${OR}`, padding: '6px 16px', fontFamily: OSW, fontWeight: 700,
+                    fontSize: Math.min(40, 460 / (label.length * 0.52)), color: k === 5 ? DARKTXT : CREAM, whiteSpace: 'nowrap'}}>{label}</div>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    </AbsoluteFill>
+  );
+}
 
 /* ================= TEXTOS: bloques centrados verticalmente ================= */
 const MaxW = React.createContext(820);
@@ -453,7 +500,7 @@ const regionFor = (i: number, j: number): [number, number] => {
     const s0 = SH[k][0], s1 = k + 1 < SH.length ? SH[k + 1][0] : 99999;
     if (s1 <= i || s0 >= j) continue;
     const img = SH[k][1];
-    if (img === 'TRIPTYCH') continue;
+    if (img === 'TRIPTYCH' || img === 'EXPERTS') continue;
     const L = layout(img, side, SH[k][2] === 'glide');
     x0 = Math.max(x0, L.x0); x1 = Math.min(x1, L.x1);
   }
@@ -630,7 +677,7 @@ export const Reel: React.FC = () => {
   const muteVoice = !!(getInputProps() as any).muteVoice;
   return (
     <AbsoluteFill style={{background: BG}}>
-      {SH.map((_, k) => <Plano key={k} k={k} />)}
+      {RUNS.map((ks) => <Run key={ks[0]} ks={ks} />)}
 
       <Beat i={0} j={12}><TSer t="si tu negocio ya factura más de" at={0} size={50} /><TCount to={10000} at={ws(7)} pre="$" color={CREAM} /><TLab t="AL MES" at={ws(10)} /></Beat>
       <Beat i={12} j={21}><TSer t="en redes sociales todavía" at={ws(12)} color={CREAM} /><TLab t="NADIE SABE" at={ws(17)} size={100} /><TBig t="QUIÉN ERES" at={ws(19)} size={140} /></Beat>
@@ -690,8 +737,8 @@ export const Reel: React.FC = () => {
       <Beat i={300} j={304}><TLab t="ATRAES MÁS RÁPIDO" at={ws(301)} size={96} /></Beat>
       <Beat i={304} j={306}><TLab t="GENERAS CONFIANZA" at={ws(304)} size={96} bg={CREAM} /></Beat>
       <Beat i={306} j={322}><TSer t="conviertes una comunidad" at={ws(306)} size={46} color={CREAM} /><TSer t="que confía en ti" at={ws(311)} size={46} color={CREAM} /><TSer t="en una" at={ws(316)} /><TLab t="COMUNIDAD QUE COMPRA" at={ws(318)} size={74} /></Beat>
-      <Beat i={322} j={334}><TSection n="02" title="NO LO HACES SOLO" sub="clases en vivo cada 15 días" at={ws(322)} /></Beat>
-      <Beat i={334} j={352}><TSer t="con expertos en" at={ws(334)} color={CREAM} /><TChips items={[['Estrategia', ws(337)], ['Marca personal', ws(339)], ['Copy', ws(342)], ['Diseño de productos', ws(344)], ['Ventas', ws(348)], ['Negocios', ws(351)]]} /></Beat>
+      <Beat i={322} j={334}><TSection n="02" title="NO LO HACES SOLO" sub="tenemos clases en vivo" at={ws(322)} /></Beat>
+      <Beat i={334} j={337}><TSer t="con un equipo de" at={ws(334)} color={CREAM} /><TBig t="EXPERTOS" at={ws(335)} size={170} color={OR} /></Beat>
       <Beat i={352} j={359}><TSection n="03" title="EN VIVO" sub="en esas clases elegimos personas" at={ws(352)} /></Beat>
       <Beat i={359} j={372}><TSer t="construimos su estrategia" at={ws(359)} size={50} color={CREAM} /><TLab t="CON SU NEGOCIO REAL" at={ws(365)} size={70} /><TBig t="FRENTE A TODOS" at={ws(369)} size={100} /></Beat>
       <Beat i={372} j={384}><TSer t="pero quiero ser muy claro" at={ws(372)} /><TBig t="ESTO NO ES PARA" at={ws(377)} size={110} /><TLab t="TODO EL MUNDO" at={ws(381)} size={100} bg={CREAM} /></Beat>

@@ -4,6 +4,8 @@ OUT=sys.argv[2] if len(sys.argv)>2 else '/home/user/vsl/sil2/'
 os.makedirs(OUT,exist_ok=True)
 REFS=[l.strip() for l in open('/home/user/vsl/manual/urls.txt') if l.strip()]
 JHEI_REF='https://tempfile.redpandaai.co/kieai/11526271/vsl/jhei_ref.jpg'
+import json as _j
+SHEET_URL=_j.load(open('/home/user/vsl/sil3/urls.json'))['charsheet']
 STYLE=("STYLE_LOCK: Cinematic minimalist faceless silhouette illustration, premium editorial animation frame, flat 2D stylized human characters with smooth geometric organic shapes, "
  "matte charcoal-black silhouettes, featureless faces, slightly lifted blacks, subtle atmospheric softness, minimal internal details, expressive body language. Environmental depth through "
  "layered compositions, soft volumetric ambient lighting, restrained neutral white directional light, rich fire orange (#FD4F01) background accents, deep espresso-black shadows, smooth "
@@ -42,8 +44,8 @@ S=json.load(open(sys.argv[1]))
 t1={}
 for k,v in S.items():
     if os.path.exists(OUT+k+'.png'): continue
-    refs=REFS+([JHEI_REF] if v.get('jhei') else [])
-    prompt="SCENE: "+v['scene']+". "+(JHEI if v.get('jhei') else "")+STYLE
+    refs=[SHEET_URL]+REFS[:2]
+    prompt="SCENE: "+v['scene']+". All people must match exactly the character designs of the FIRST image (character sheet): matte charcoal silhouettes, dark clothing, completely featureless faces with no eyes, mouth or nose. Use the other images only as style reference. "+STYLE
     t1[k]=create({"model":"google/nano-banana-edit","input":{"prompt":prompt,"image_urls":refs,"output_format":"png","image_size":"16:9"}}); time.sleep(1.2)
 u1=waitall(t1)
 for k,u in u1.items():
