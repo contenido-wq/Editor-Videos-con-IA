@@ -84,6 +84,9 @@ Referencia aprobada por Jhei para VSL: pósters editoriales animados.
 - Personaje de Jhei: silueta sin rostro con su peinado, barba corta y camiseta ancha (`"jhei": true` agrega su foto como referencia). Nunca usar su foto real en el VSL.
 - Edición: NADA de jump cuts ni golpes de cámara (a Jhei le parecen invasivos). Cada escena hace un acercamiento lento y continuo; entre escenas, corte limpio. Cuando se nombran objetos (letrero, vitrina, caja, cada oficio), la cámara se desliza suave hacia cada uno. Parallax solo en 3 o 4 escenas.
 - Entradas escalonadas: títulos palabra por palabra (3 cuadros entre palabras), frases en cursiva palabra por palabra, la caja de la etiqueta y luego su texto. Micro movimiento constante: la imagen respira con zoom in / zoom out suave (~6 s por ciclo) y paneo leve; textos y tarjetas flotan unos píxeles.
+- Textos SIEMPRE centrados verticalmente (bloque centrado en el lado libre). Solo el título del programa va arriba.
+- Cambio de plano cada 3 s como máximo: alternar plano abierto, close-up y paneo de la misma ilustración, y generar imágenes extra (close-ups de objetos) cuando haga falta. Cambios con fundido de 5 cuadros, nunca saltos.
+- Efectos de película con trama: caja registradora cada vez que aparece dinero, buzzer de error en cada «no es para ti», y ambientes (pasos, multitud, aplausos, reloj, puerta, teclado, latido, dados, engranajes) donde cuenten la historia. Medir la mezcla después.
 - Ningún texto encima de la cara o la cabeza de un personaje: revisar cada escena con un cuadro al final.
 - Cuando se nombran conceptos (vistas, comentarios, compartidos, digital, físico, servicio), una ilustración propia para cada uno.
 - Botón de CTA abajo y centrado.
