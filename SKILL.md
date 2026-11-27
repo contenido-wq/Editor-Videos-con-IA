@@ -70,3 +70,11 @@ Referencia aprobada por Jhei para VSL: pósters editoriales animados.
 - Capturas de pagos o testimonios: siempre tapar nombres, fotos, correos, teléfonos, cuentas y referencias (`scripts/redact.py`); dejar visibles los montos.
 - Subtítulos amarillos con borde oscuro abajo (sirven para ver sin sonido).
 - No gustaron: dibujos de marcador blanco sobre negro.
+
+## 8. Siluetas en parallax (estilo aprobado para el VSL de Monetiza)
+
+- Fondo negro con gran círculo o reflector naranja. Siluetas negras con borde de luz naranja, estilo papel recortado.
+- `scripts/silgen.py escenas.json`: genera cada escena (nano-banana 16:9), el fondo limpio sin el sujeto (nano-banana-edit) y el recorte del sujeto (recraft). En el video: fondo lento, silueta más rápida y chispas al frente.
+- Siempre dejar un lado libre para el texto. La imagen cambia cada 3 a 6 segundos siguiendo lo que se dice: ningún silencio ni frase sin ilustración.
+- Si el recorte separa mal un objeto, usar la ilustración completa (`flat`).
+
