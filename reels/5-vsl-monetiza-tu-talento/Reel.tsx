@@ -59,20 +59,24 @@ const Scene: React.FC<{a: number; b: number; children: React.ReactNode}> = ({a, 
 
 /* Imagen con jump cuts: cada corte cambia de encuadre de golpe, con un pequeño golpe de cámara */
 type Fr = [number, number, number, number]; // [índice de palabra, escala, foco x %, foco y %]
-const Cut: React.FC<{img: string; a: number; cuts?: Fr[]}> = ({img, a, cuts = []}) => {
+const Cut: React.FC<{img: string; a: number; b: number; cuts?: Fr[]; glide?: boolean}> = ({img, a, b, cuts = [], glide}) => {
   const fr = useT();
-  const A = f(a);
-  const list: {at: number; s: number; x: number; y: number}[] = [{at: A, s: 1.04, x: 50, y: 50}, ...cuts.map(([i, s, x, y]) => ({at: i < 0 ? A : ws(i), s, x, y}))];
-  let cur = list[0];
-  for (const c of list) if (fr >= c.at) cur = c;
-  const t = fr - cur.at;
-  const punch = interpolate(t, [0, 6], [0.07, 0], {...clamp, easing: Easing.out(Easing.cubic)});
-  const shake = t < 5 ? (5 - t) * 2.2 : 0;
-  const sx = Math.sin(fr * 2.7) * shake, sy = Math.cos(fr * 3.1) * shake;
-  const drift = 1 + t * 0.0007;
+  const A = f(a), B = f(b);
+  const t = interpolate(fr, [A, B], [0, 1], clamp);
+  let sc = 1.03 + t * 0.07, ox = 50, oy = 50;
+  if (glide) {
+    // movimiento suave entre encuadres en las palabras clave (sin saltos)
+    const list = [{at: A, s: 1.03, x: 50, y: 50}, ...cuts.map(([i, s2, x, y]) => ({at: ws(i), s: s2, x, y}))];
+    let k = 0;
+    for (let n = 0; n < list.length; n++) if (fr >= list[n].at) k = n;
+    const prev = list[Math.max(0, k - 1)], cur = list[k];
+    const p = k === 0 ? 1 : interpolate(fr, [cur.at, cur.at + 16], [0, 1], {...clamp, easing: Easing.inOut(Easing.cubic)});
+    sc = prev.s + (cur.s - prev.s) * p + (fr - cur.at) * 0.0004;
+    ox = prev.x + (cur.x - prev.x) * p; oy = prev.y + (cur.y - prev.y) * p;
+  }
   return (
     <AbsoluteFill style={{overflow: 'hidden', background: BG}}>
-      <AbsoluteFill style={{transform: `translate(${sx}px, ${sy}px) scale(${cur.s * drift + punch})`, transformOrigin: `${cur.x}% ${cur.y}%`}}>
+      <AbsoluteFill style={{transform: `scale(${sc})`, transformOrigin: `${ox}% ${oy}%`}}>
         <Img src={staticFile(`sil2/${img}.jpg`)} style={{width: '100%', height: '100%', objectFit: 'cover'}} />
       </AbsoluteFill>
       <Haze />
@@ -85,7 +89,7 @@ const Para: React.FC<{img: string; a: number; b: number; dir?: 1 | -1; punch?: n
   const A = f(a), B = f(b);
   const t = interpolate(fr, [A, B], [0, 1], clamp);
   const s = spr(fr, A, 16, 90);
-  const pk = punch !== undefined ? interpolate(fr - ws(punch), [0, 7], [0.12, 0.06], {...clamp, easing: Easing.out(Easing.cubic)}) * (fr >= ws(punch) ? 1 : 0) : 0;
+  const pk = 0;
   return (
     <AbsoluteFill style={{overflow: 'hidden', background: BG, transform: `scale(${1 + pk})`}}>
       <AbsoluteFill style={{transform: `translateX(${dir * (0.5 - t) * 50}px) scale(${1.1 + t * 0.04})`}}>
@@ -292,11 +296,11 @@ const PAY: [string, number, number, number, number][] = [
 const SALES = ['127,50', '89,97', '278,76', '275,44', '240,07', '151,60', '107,31', '127,65'];
 
 /* Escena con imagen: i y j son índices de palabra (inicio y fin) */
-const C: React.FC<{i: number; j: number | 'end'; img: string; cuts?: Fr[]; side?: 'left' | 'right' | 'top'; para?: boolean; dir?: 1 | -1; punch?: number; front?: number; children?: React.ReactNode}> = ({i, j, img, cuts, side = 'right', para, dir, punch, front, children}) => {
+const C: React.FC<{i: number; j: number | 'end'; img: string; cuts?: Fr[]; side?: 'left' | 'right' | 'top'; para?: boolean; dir?: 1 | -1; punch?: number; front?: number; glide?: boolean; children?: React.ReactNode}> = ({i, j, img, cuts, side = 'right', para, dir, punch, front, glide, children}) => {
   const a = i === 0 ? 0 : ms(i) - 90; const b = j === 'end' ? 201600 : ms(j) - 90;
   return (
     <Scene a={a} b={b}>
-      {para ? <Para img={img} a={a} b={b} dir={dir} punch={punch} front={front} /> : <Cut img={img} a={a} cuts={cuts} />}
+      {para ? <Para img={img} a={a} b={b} dir={dir} punch={punch} front={front} /> : <Cut img={img} a={a} b={b} cuts={cuts} glide={glide} />}
       <Shade side={side} />
       {children}
     </Scene>
@@ -319,9 +323,9 @@ export const Reel: React.FC = () => {
         <Label text="NADIE SABE" at={ws(17)} x={R} y={360} size={110} />
         <Big text="QUIÉN ERES" at={ws(19)} x={R} y={540} size={150} />
       </C>
-      <C i={21} j={26} img="a03_parati" side="top" cuts={[[24, 1.45, 50, 62]]}>
-        <Ser text="este video es" at={ws(21)} x={960} y={90} size={84} color={CREAM} />
-        <Label text="PARA TI" at={ws(24)} x={960} y={200} size={160} />
+      <C i={21} j={26} img="a03_parati" side="left">
+        <Ser text="este video es" at={ws(21)} x={450} y={340} size={80} color={CREAM} />
+        <Label text="PARA TI" at={ws(24)} x={450} y={450} size={150} />
       </C>
 
       {/* 2. Gana el más conocido */}
@@ -333,9 +337,8 @@ export const Reel: React.FC = () => {
 
       {/* 3. La mitad */}
       <C i={36} j={52} img="a05_mitad" side="top" cuts={[[43, 1.4, 72, 75], [46, 1.4, 25, 75]]}>
-        <Ser text="probablemente eres mejor que" at={ws(37)} x={960} y={90} size={60} color={CREAM} />
-        <Label text="LA MITAD" at={ws(43)} x={960} y={190} size={130} />
-        <Small text="de los que ves vendiendo en Instagram" at={ws(46)} x={960} y={380} size={38} color={CREAM} />
+        <Ser text="probablemente eres mejor que" at={ws(37)} x={960} y={50} size={56} color={CREAM} />
+        <Label text="LA MITAD" at={ws(43)} x={960} y={130} size={110} />
       </C>
       <C i={52} j={62} img="a06_foco" para punch={60}>
         <Ser text="la diferencia" at={ws(52)} x={R} y={190} size={58} />
@@ -360,12 +363,12 @@ export const Reel: React.FC = () => {
 
       {/* 6. Una parte */}
       <C i={88} j={98} img="a09_pieza" cuts={[[92, 1.25, 30, 50], [96, 1.5, 25, 45]]}>
-        <Ser text="subir contenido es solo" at={ws(91)} x={R} y={250} size={60} color={CREAM} />
-        <Label text="UNA PARTE" at={ws(96)} x={R} y={350} size={130} />
+        <Ser text="subir contenido es solo" at={ws(91)} x={1530} y={250} size={56} color={CREAM} />
+        <Label text="UNA PARTE" at={ws(96)} x={1530} y={350} size={120} />
       </C>
 
       {/* 7. El local: zoom de golpe en cada elemento */}
-      <C i={98} j={113} img="a10_local" cuts={[[102, 1.1, 40, 50], [105, 2.2, 20, 15], [107, 2.2, 10, 55], [109, 2.5, 44, 64]]}>
+      <C i={98} j={113} img="a10_local" glide cuts={[[102, 1.1, 40, 50], [105, 2.2, 20, 15], [107, 2.2, 10, 55], [109, 2.5, 44, 64]]}>
         <Ser text="es como abrir un" at={ws(98)} x={R} y={190} size={60} color={CREAM} />
         <Big text="LOCAL" at={ws(102)} x={R} y={260} size={200} />
         <Kw text="SIN LETRERO" at={ws(105)} until={ws(107)} />
@@ -419,8 +422,8 @@ export const Reel: React.FC = () => {
       <C i={180} j={189} img="a16_comunidad" cuts={[[184, 1.3, 30, 50]]}>
         <Small text="02 · COMUNIDAD" at={ws(180)} x={R} y={110} size={40} color={OR} weight={900} />
         <Ser text="cómo te conocen y confían en ti" at={ws(182)} x={R} y={170} size={50} color={CREAM} />
-        <Shot src="19" at={ws(184)} x={1240} y={300} w={500} rot={-3} />
-        <Shot src="40" at={ws(186)} x={1520} y={560} w={600} rot={2} z={2} />
+        <Shot src="19" at={ws(184)} x={1600} y={290} w={440} rot={-3} />
+        <Shot src="40" at={ws(186)} x={1610} y={580} w={500} rot={2} z={2} />
       </C>
       <C i={189} j={199} img="a17_desconfia" cuts={[[194, 1.35, 30, 45], [196, 1.6, 45, 40]]}>
         <Ser text="porque nadie le compra a" at={ws(189)} x={R} y={250} size={58} color={CREAM} />
@@ -448,8 +451,8 @@ export const Reel: React.FC = () => {
         <Label text="CONVERSACIONES" at={ws(214)} x={R} y={390} size={100} />
       </C>
       <C i={218} j={220} img="a23_cliente" cuts={[[219, 1.35, 32, 50]]}>
-        <Ser text="y esas conversaciones en" at={ws(216)} x={R} y={300} size={50} color={CREAM} />
-        <Label text="CLIENTES" at={ws(219)} x={R} y={390} size={140} />
+        <Ser text="y esas conversaciones en" at={ws(216)} x={1580} y={200} size={48} color={CREAM} />
+        <Label text="CLIENTES" at={ws(219)} x={1580} y={280} size={130} />
       </C>
       <C i={220} j={224} img="a24_digital" cuts={[[223, 1.35, 30, 50]]}>
         <Ser text="vendas un producto" at={ws(220)} x={R} y={300} size={58} color={CREAM} />
@@ -495,7 +498,7 @@ export const Reel: React.FC = () => {
         <Small text="antes de que publiques" at={ws(296)} x={R} y={480} size={40} color={CREAM} />
       </C>
       <C i={300} j={304} img="a31_atraer" cuts={[[301, 1.3, 30, 50]]}>
-        <Label text="ATRAES MÁS RÁPIDO" at={ws(301)} x={R} y={380} size={100} />
+        <Label text="ATRAES MÁS RÁPIDO" at={ws(301)} x={1450} y={150} size={96} />
       </C>
       <C i={304} j={306} img="a32_confianza" cuts={[[305, 1.3, 32, 45]]}>
         <Label text="GENERAS CONFIANZA" at={ws(304)} x={R} y={380} size={100} bg={CREAM} />
@@ -521,9 +524,9 @@ export const Reel: React.FC = () => {
 
       {/* 18. Elegimos personas: podio */}
       <C i={352} j={359} img="a36_elegido" cuts={[[357, 1.45, 40, 45]]}>
-        <Small text="03 · EN VIVO" at={ws(352)} x={R} y={260} size={44} color={OR} weight={900} />
-        <Ser text="en esas clases" at={ws(354)} x={R} y={330} size={64} color={CREAM} />
-        <Label text="ELEGIMOS PERSONAS" at={ws(357)} x={R} y={430} size={96} />
+        <Small text="03 · EN VIVO" at={ws(352)} x={1600} y={300} size={44} color={OR} weight={900} />
+        <Ser text="en esas clases" at={ws(354)} x={1600} y={370} size={62} color={CREAM} />
+        <Label text="ELEGIMOS PERSONAS" at={ws(357)} x={1600} y={470} size={78} />
       </C>
       <C i={359} j={372} img="a37_podio" side="top" cuts={[[362, 1.3, 50, 50], [367, 1.6, 50, 45], [369, 1.0, 50, 50]]}>
         <Ser text="para construir su estrategia en vivo" at={ws(359)} x={960} y={80} size={52} color={CREAM} />
@@ -559,7 +562,7 @@ export const Reel: React.FC = () => {
         <Ser text="y quieren" at={ws(477)} x={R} y={580} size={58} />
         <Label text="ESCALAR" at={ws(479)} x={R} y={670} size={120} />
       </C>
-      <C i={480} j={502} img="a45_oficios" side="top" cuts={[[481, 2.0, 8, 28], [483, 2.0, 23, 45], [487, 1.9, 38, 55], [489, 2.0, 55, 40], [491, 1.9, 71, 55], [495, 2.0, 86, 35], [498, 1.0, 50, 50]]}>
+      <C i={480} j={502} img="a45_oficios" side="top" glide cuts={[[481, 2.0, 8, 28], [483, 2.0, 23, 45], [487, 1.9, 38, 55], [489, 2.0, 55, 40], [491, 1.9, 71, 55], [495, 2.0, 86, 35], [498, 1.0, 50, 50]]}>
         <Kw text="PELUQUERÍA" at={ws(481)} until={ws(483)} top />
         <Kw text="TALLER" at={ws(483)} until={ws(487)} top />
         <Kw text="FINANZAS" at={ws(487)} until={ws(489)} top />
@@ -630,19 +633,24 @@ function Kw({text, at, until, top}: {text: string; at: number; until: number; to
 function Trio({at}: {at: number}) {
   const fr = useT();
   const items: [string, string][] = [['a14_viral', 'VIRALIDAD'], ['a16_comunidad', 'COMUNIDAD'], ['a18_trato', 'VENTAS']];
-  const k = Math.min(2, Math.floor(Math.max(0, fr - at) / 14));
-  const t = fr - at - k * 14;
-  const punch = interpolate(t, [0, 6], [0.08, 0], {...clamp, easing: Easing.out(Easing.cubic)});
   return (
     <AbsoluteFill style={{background: BG}}>
-      <AbsoluteFill style={{transform: `scale(${1.08 + punch})`}}>
-        <Img src={staticFile(`sil2/${items[k][0]}.jpg`)} style={{width: '100%', height: '100%', objectFit: 'cover'}} />
-      </AbsoluteFill>
-      <AbsoluteFill style={{background: 'rgba(0,0,0,0.35)'}} />
-      <div style={{position: 'absolute', left: 0, right: 0, top: 380, textAlign: 'center'}}>
-        <span style={{fontFamily: ANTON, fontSize: 60, color: OR, marginRight: 30}}>0{k + 1}</span>
-        <span style={{fontFamily: ANTON, fontSize: 220, color: CREAM, textShadow: '0 10px 40px rgba(0,0,0,0.6)'}}>{items[k][1]}</span>
-      </div>
+      {items.map(([img, label], k) => {
+        const o = k === 0 ? 1 : interpolate(fr, [at + k * 14 - 4, at + k * 14 + 4], [0, 1], clamp);
+        const t = Math.max(0, fr - at - k * 14);
+        return (
+          <AbsoluteFill key={k} style={{opacity: o}}>
+            <AbsoluteFill style={{transform: `scale(${1.04 + t * 0.0012})`}}>
+              <Img src={staticFile(`sil2/${img}.jpg`)} style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+            </AbsoluteFill>
+            <AbsoluteFill style={{background: 'linear-gradient(270deg, rgba(0,0,0,0.65) 0%, rgba(0,0,0,0.2) 45%, rgba(0,0,0,0) 60%)'}} />
+            <div style={{position: 'absolute', left: 1400, top: 420, transform: 'translateX(-50%)', textAlign: 'center', whiteSpace: 'nowrap'}}>
+              <div style={{fontFamily: ANTON, fontSize: 60, color: OR}}>0{k + 1}</div>
+              <div style={{fontFamily: ANTON, fontSize: 170, color: CREAM, lineHeight: 1, textShadow: '0 10px 40px rgba(0,0,0,0.6)'}}>{label}</div>
+            </div>
+          </AbsoluteFill>
+        );
+      })}
     </AbsoluteFill>
   );
 }
