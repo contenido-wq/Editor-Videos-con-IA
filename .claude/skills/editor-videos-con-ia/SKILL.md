@@ -87,6 +87,9 @@ Referencia aprobada por Jhei para VSL: pósters editoriales animados.
 - Textos SIEMPRE centrados verticalmente (bloque centrado en el lado libre). Solo el título del programa va arriba.
 - Cambio de plano cada 3 s como máximo: alternar plano abierto, close-up y paneo de la misma ilustración, y generar imágenes extra (close-ups de objetos) cuando haga falta. Cambios con fundido de 5 cuadros, nunca saltos.
 - Efectos de película con trama: caja registradora cada vez que aparece dinero, buzzer de error en cada «no es para ti», y ambientes (pasos, multitud, aplausos, reloj, puerta, teclado, latido, dados, engranajes) donde cuenten la historia. Medir la mezcla después.
+- Alternar la posición de los bloques de texto (derecha, izquierda, centro) para que la mirada se mueva. Se mide el espacio libre de cada imagen (free.json) y, si hace falta, la imagen se voltea en espejo o se desplaza para liberar ese lado. El texto se ajusta solo al ancho libre y nunca toca los bordes.
+- Títulos de sección: número naranja grande + barra vertical + título en Anton + subtítulo en cursiva. Nada de rótulos pequeños.
+- En la voz, escribir «inteligencia artificial» en vez de «IA» (ElevenLabs la pronuncia mal).
 - Ningún texto encima de la cara o la cabeza de un personaje: revisar cada escena con un cuadro al final.
 - Cuando se nombran conceptos (vistas, comentarios, compartidos, digital, físico, servicio), una ilustración propia para cada uno.
 - Botón de CTA abajo y centrado.
