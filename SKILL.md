@@ -78,3 +78,11 @@ Referencia aprobada por Jhei para VSL: pósters editoriales animados.
 - Siempre dejar un lado libre para el texto. La imagen cambia cada 3 a 6 segundos siguiendo lo que se dice: ningún silencio ni frase sin ilustración.
 - Si el recorte separa mal un objeto, usar la ilustración completa (`flat`).
 
+## 9. Cinematic Faceless Silhouette (manual de Jhei, versión vigente)
+
+- Generar con `scripts/silgen2.py escenas.json carpeta/`: nano-banana-edit con 3 imágenes de referencia del manual (subidas a kie.ai) + STYLE_LOCK y restricciones del manual. Siluetas mate negro carbón, sin rostro, SIN bordes naranjas ni blancos; naranja fuego #FD4F01 solo en el entorno.
+- Personaje de Jhei: silueta sin rostro con su peinado, barba corta y camiseta ancha (`"jhei": true` agrega su foto como referencia). Nunca usar su foto real en el VSL.
+- Edición: jump cuts (cambio seco de encuadre con golpe de cámara) en palabras clave; zoom de golpe sobre el objeto que se nombra (letrero, vitrina, caja, cada oficio). Parallax solo en 3 o 4 escenas.
+- Cuando se nombran conceptos (vistas, comentarios, compartidos, digital, físico, servicio), una ilustración propia para cada uno.
+- Botón de CTA abajo y centrado.
+
