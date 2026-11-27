@@ -384,7 +384,7 @@ export const Reel: React.FC = () => {
       </C>
 
       {/* 7. El local: zoom de golpe en cada elemento */}
-      <C i={98} j={113} img="a10_local" glide cuts={[[102, 1.1, 40, 50], [105, 2.2, 20, 15], [107, 2.2, 10, 55], [109, 2.5, 44, 64]]}>
+      <C i={98} j={113} img="a10_local" glide cuts={[[102, 1.1, 40, 50], [105, 2.2, 20, 15], [107, 2.2, 10, 55], [109, 2.3, 40, 72]]}>
         <Ser text="es como abrir un" at={ws(98)} x={R} y={190} size={60} color={CREAM} />
         <Big text="LOCAL" at={ws(102)} x={R} y={260} size={200} />
         <Kw text="SIN LETRERO" at={ws(105)} until={ws(107)} />
@@ -414,12 +414,13 @@ export const Reel: React.FC = () => {
       </C>
 
       {/* 10. Tres partes: cortes entre las tres ilustraciones */}
-      <C i={145} j={160} img="a12_plano" side="top" cuts={[[150, 1.3, 62, 45]]}>
-        <Ser text="el mismo sistema que usamos en nuestra propia compañía" at={ws(145)} x={960} y={80} size={46} color={CREAM} />
-        <Label text="3 PARTES" at={ws(157)} x={960} y={170} size={110} />
+      <C i={145} j={155} img="a12_plano" side="left">
+        <Ser text="es el mismo sistema" at={ws(145)} x={430} y={330} size={58} color={CREAM} />
+        <Ser text="que usamos en nuestra" at={ws(149)} x={430} y={410} size={50} />
+        <Label text="PROPIA COMPAÑÍA" at={ws(152)} x={430} y={490} size={84} />
       </C>
-      <Scene a={ms(157) + 300} b={ms(160) - 90}>
-        <Trio at={ws(157) + 9} />
+      <Scene a={ms(155) - 90} b={ms(160) - 90}>
+        <Triptych a={ms(155) - 90} />
       </Scene>
 
       {/* 11. Viralidad */}
@@ -645,25 +646,28 @@ function Kw({text, at, until, top}: {text: string; at: number; until: number; to
   );
 }
 /* Las tres partes: cortes rápidos entre tres ilustraciones */
-function Trio({at}: {at: number}) {
-  const fr = useT();
-  const items: [string, string][] = [['a14_viral', 'VIRALIDAD'], ['a16_comunidad', 'COMUNIDAD'], ['a18_trato', 'VENTAS']];
+function Triptych({a}: {a: number}) {
+  const fr = useT(); const A = f(a);
+  const items: [string, string, string, number][] = [['a14_viral', 'VIRALIDAD', 'cómo te descubren', -60], ['a16_comunidad', 'COMUNIDAD', 'cómo confían en ti', -170], ['a18_trato', 'VENTAS', 'cómo te compran', -250]];
+  const at = [ws(157), ws(158), ws(159)];
   return (
     <AbsoluteFill style={{background: BG}}>
-      {items.map(([img, label], k) => {
-        const o = k === 0 ? 1 : interpolate(fr, [at + k * 14 - 4, at + k * 14 + 4], [0, 1], clamp);
-        const t = Math.max(0, fr - at - k * 14);
+      <AbsoluteFill style={{background: 'radial-gradient(60% 70% at 50% 55%, rgba(253,79,1,0.22), rgba(0,0,0,0) 70%)'}} />
+      <Label text="3 PARTES" at={ws(157) - 6} x={960} y={70} size={90} />
+      {items.map(([img, label, sub, off], k) => {
+        const s = spr(fr, at[0] - 4 + k * 7, 16, 140);
+        const x = 350 + k * 610;
         return (
-          <AbsoluteFill key={k} style={{opacity: o}}>
-            <AbsoluteFill style={{transform: `scale(${1.04 + t * 0.0012})`}}>
-              <Img src={staticFile(`sil2/${img}.jpg`)} style={{width: '100%', height: '100%', objectFit: 'cover'}} />
-            </AbsoluteFill>
-            <AbsoluteFill style={{background: 'linear-gradient(270deg, rgba(0,0,0,0.65) 0%, rgba(0,0,0,0.2) 45%, rgba(0,0,0,0) 60%)'}} />
-            <div style={{position: 'absolute', left: 1400, top: 420, transform: 'translateX(-50%)', textAlign: 'center', whiteSpace: 'nowrap'}}>
-              <div style={{fontFamily: ANTON, fontSize: 60, color: OR}}>0{k + 1}</div>
-              <div style={{fontFamily: ANTON, fontSize: 170, color: CREAM, lineHeight: 1, textShadow: '0 10px 40px rgba(0,0,0,0.6)'}}>{label}</div>
+          <div key={k} style={{position: 'absolute', left: x - 270, top: 230, width: 540, height: 640, opacity: Math.min(1, s * 1.5),
+            transform: `translateY(${(1 - s) * 80}px) scale(${0.9 + 0.1 * s}) ${flo(fr, k * 40)}`}}>
+            <div style={{position: 'absolute', inset: 0, overflow: 'hidden', borderRadius: 18, border: '2px solid rgba(253,79,1,0.45)', boxShadow: '0 30px 70px rgba(0,0,0,0.6)'}}>
+              <Img src={staticFile(`sil2/${img}.jpg`)} style={{position: 'absolute', height: '100%', left: off, transform: `scale(${1.05 + 0.03 * Math.sin((fr - A + k * 20) / 27)})`}} />
+              <div style={{position: 'absolute', inset: 0, background: 'linear-gradient(180deg, rgba(0,0,0,0) 45%, rgba(0,0,0,0.88) 100%)'}} />
+              <div style={{position: 'absolute', top: 18, left: 22, fontFamily: ANTON, fontSize: 48, color: OR}}>0{k + 1}</div>
+              <div style={{position: 'absolute', bottom: 70, left: 0, right: 0, textAlign: 'center', fontFamily: ANTON, fontSize: 86, color: CREAM}}>{label}</div>
+              <div style={{position: 'absolute', bottom: 30, left: 0, right: 0, textAlign: 'center', fontFamily: SERIF, fontStyle: 'italic', fontWeight: 700, fontSize: 32, color: OR}}>{sub}</div>
             </div>
-          </AbsoluteFill>
+          </div>
         );
       })}
     </AbsoluteFill>
@@ -683,7 +687,7 @@ const SFX: [string, number, number][] = [
   ['whoosh', ws(36) - 4, 0.45], ['pop', ws(43), 0.4], ['hit', ws(60), 0.5], ['swoosh_up', ws(62) - 6, 0.5], ['notif', ws(81), 0.6],
   ['whoosh', ws(98) - 4, 0.45], ['hit', ws(105), 0.4], ['hit', ws(107), 0.4], ['hit', ws(109), 0.4],
   ['strike', ws(119), 0.45], ['strike', ws(121) + 6, 0.45], ['hit', ws(133), 0.6], ['riser', ws(142) - 34, 0.5], ['hit', ws(142), 0.7],
-  ['whoosh', ws(157) + 8, 0.4], ['whoosh', ws(157) + 22, 0.4], ['whoosh', ws(157) + 36, 0.4], ['whoosh', ws(160) - 4, 0.5],
+  ['whoosh', ws(155) - 4, 0.4], ['pop', ws(157), 0.35], ['pop', ws(158), 0.35], ['pop', ws(159), 0.35], ['whoosh', ws(160) - 4, 0.5],
   ['strike', ws(178) + 4, 0.45], ['whoosh', ws(180) - 4, 0.5], ['whoosh', ws(199) - 4, 0.5],
   ['pop', ws(207), 0.4], ['pop', ws(209), 0.4], ['pop', ws(212), 0.4], ['pop', ws(214), 0.4], ['coin', ws(219), 0.45], ['pop', ws(223), 0.4], ['pop', ws(225), 0.4], ['pop', ws(228), 0.4],
   ['coin', ws(237), 0.5], ['coin', ws(237) + 30, 0.35], ['coin', ws(237) + 70, 0.3], ['notif', ws(250) - 9, 0.5], ['notif', ws(250) + 12, 0.35],
