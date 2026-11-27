@@ -60,6 +60,8 @@ Siempre `negative_tags: vocals, singing, choir, lyrics, sad`. Comprobar con el t
 
 Mandar el MP4 final y un resumen corto: qué se cortó y por qué, qué imagen va con qué frase, niveles medidos y lo que falta revisar.
 
+**Máxima calidad (4K).** Cuando Jhei pida "máxima calidad": (1) ampliar con IA todas las ilustraciones usadas (`scripts/up4k.py`, recraft/crisp-upscale x2, 6 en paralelo); (2) igualar color al original y guardarlas a 3840 px, JPG 95 (`scripts/install4k.py`), con copia de las de 1080; (3) render `--scale=2 --crf=14 --x264-preset=slow --jpeg-quality=100`; (4) audio AAC 320 kbps con loudnorm. topaz/image-upscale de kie falla por tiempo de espera; no usarlo.
+
 ## 7. Estilo editorial 3D (VSL y YouTube)
 
 Referencia aprobada por Jhei para VSL: pósters editoriales animados.
