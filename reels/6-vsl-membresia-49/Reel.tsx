@@ -318,7 +318,7 @@ const FREE = FREE_RAW as unknown as Record<string, [number, number]>;
 type Mv = 'in' | 'out' | 'pl' | 'pr' | 'para' | 'glide';
 type ShotDef = [number, string, Mv?, number?, number?, number?]; // [palabra de inicio, imagen, movimiento, foco x, foco y, zoom base]
 const SH: ShotDef[] = [
-  [0, 'a01_negocio', 'in', 40, 50, 1.04], [6, 'a01_negocio', 'in', 58, 38, 1.3],
+  [0, 'h01_contraste', 'in', 40, 55, 1.03], [6, 'h01_contraste', 'in', 40, 60, 1.05],
   [9, 'a02_nadie', 'in', 40, 50, 1.04], [17, 'a02_nadie', 'in', 28, 35, 1.3],
   [21, 'a03_parati', 'in', 50, 45, 1.05],
   [26, 'a04_tiendas', 'pr', 50, 50, 1.08], [30, 'a04_tiendas', 'in', 22, 60, 1.3], [33, 'a04_tiendas', 'in', 62, 60, 1.3],
