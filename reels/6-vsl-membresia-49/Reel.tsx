@@ -319,7 +319,7 @@ type Mv = 'in' | 'out' | 'pl' | 'pr' | 'para' | 'glide';
 type ShotDef = [number, string, Mv?, number?, number?, number?]; // [palabra de inicio, imagen, movimiento, foco x, foco y, zoom base]
 const SH: ShotDef[] = [
   [0, 'h01_contraste', 'in', 40, 55, 1.03], [6, 'h01_contraste', 'in', 40, 60, 1.05],
-  [9, 'a02_nadie', 'in', 40, 50, 1.04], [17, 'a02_nadie', 'in', 28, 35, 1.3],
+  [9, 't1_talento', 'in', 62, 40, 1.04], [11, 't2_maestria', 'in', 60, 50, 1.04], [14, 'a02_nadie', 'in', 40, 50, 1.04], [18, 't3_noventas', 'in', 62, 60, 1.04],
   [21, 'a03_parati', 'in', 50, 45, 1.05],
   [26, 'a04_tiendas', 'pr', 50, 50, 1.08], [30, 'a04_tiendas', 'in', 22, 60, 1.3], [33, 'a04_tiendas', 'in', 62, 60, 1.3],
   [36, 'a05_mitad', 'pl', 50, 50, 1.08], [43, 'a05_mitad', 'in', 72, 70, 1.3],
@@ -381,7 +381,7 @@ const GLIDE: Record<string, Fr[]> = {
 /* Lado del texto de cada bloque: derecha, izquierda y centro se alternan */
 type Side = 'R' | 'L' | 'C';
 const SIDES: [number, Side][] = [
-  [0, 'R'], [9, 'L'], [14, 'L'], [21, 'R'], [26, 'L'], [36, 'C'], [52, 'R'], [62, 'L'], [72, 'R'], [88, 'L'], [98, 'R'], [113, 'L'], [122, 'R'],
+  [0, 'R'], [9, 'L'], [14, 'L'], [18, 'L'], [21, 'R'], [26, 'L'], [36, 'C'], [52, 'R'], [62, 'L'], [72, 'R'], [88, 'L'], [98, 'R'], [113, 'L'], [122, 'R'],
   [134, 'C'], [145, 'L'], [155, 'C'], [160, 'R'], [174, 'C'], [180, 'L'], [189, 'R'], [199, 'L'], [205, 'R'], [208, 'L'], [211, 'C'], [213, 'R'],
   [218, 'L'], [220, 'R'], [224, 'L'], [226, 'R'], [229, 'C'], [252, 'L'], [266, 'R'], [271, 'L'], [276, 'R'], [280, 'L'], [300, 'R'], [304, 'L'],
   [306, 'R'], [322, 'L'], [334, 'L'], [337, 'C'], [352, 'L'], [359, 'R'], [372, 'L'], [384, 'R'], [402, 'L'], [416, 'R'], [428, 'L'], [448, 'R'], [463, 'L'], [475, 'R'],
@@ -394,10 +394,12 @@ const endOf = (k: number) => (k + 1 < SH.length ? startOf(k + 1) : DURATION / FP
 /* Encuadre de un plano según el lado del texto: espejo y desplazamiento para dejar libre ese lado */
 type Lay = {mirror: boolean; shift: number; x0: number; x1: number};
 const NEED = 0.44;
+const NOSHIFT = new Set(['t3_noventas']);
 const layout = (img: string, side: Side, fixed: boolean): Lay => {
   const fr = FREE[img] ?? [0, 1];
   if (side === 'C') return {mirror: false, shift: 0, x0: 0.14, x1: 0.86};
   const [xl, xr] = fr;
+  if (NOSHIFT.has(img) && side === 'L') return {mirror: false, shift: 0, x0: 0.03, x1: Math.max(xl, 0.34)};
   if (fixed) {
     return side === 'R' ? {mirror: false, shift: 0, x0: Math.max(0.5, Math.min(xr, 0.62)), x1: 0.96} : {mirror: false, shift: 0, x0: 0.04, x1: Math.min(0.5, Math.max(xl, 0.38))};
   }
@@ -691,7 +693,8 @@ export const Reel: React.FC = () => {
 
       <Beat i={0} j={9}><TSer t="hay personas que saben" at={0} size={56} color={CREAM} /><TBig t="LA MITAD" at={ws(2)} size={160} /><TSer t="de lo que tú sabes" at={ws(3)} size={56} /><TLab t="Y VENDEN EL DOBLE" at={ws(6)} size={84} /></Beat>
       <Beat i={9} j={14}><TSer t="si tienes un" at={ws(9)} size={66} color={CREAM} /><TBig t="TALENTO" at={ws(10)} size={180} /><TSer t="si sabes hacer algo muy bien" at={ws(11)} size={50} /></Beat>
-      <Beat i={14} j={21}><TSer t="y todavía no logras que" at={ws(14)} size={52} color={CREAM} /><TLab t="TE CONOZCAN" at={ws(17)} size={96} /><TSer t="o te conocen, pero" at={ws(18)} size={52} color={CREAM} /><TBig t="NO TE COMPRAN" at={ws(19)} size={120} /></Beat>
+      <Beat i={14} j={18}><TSer t="y todavía no logras que" at={ws(14)} size={56} color={CREAM} /><TLab t="TE CONOZCAN" at={ws(17)} size={110} /></Beat>
+      <Beat i={18} j={21}><TSer t="o te conocen, pero" at={ws(18)} size={54} color={CREAM} /><TBig t="NO TE COMPRAN" at={ws(19)} size={120} /></Beat>
       <Beat i={21} j={26}><TSer t="este video es" at={ws(21)} size={76} color={CREAM} /><TLab t="PARA TI" at={ws(24)} size={150} /></Beat>
       <Beat i={26} j={36}><TSer t="hoy no gana" at={ws(27)} color={CREAM} /><TBig t="EL MEJOR" at={ws(30)} size={150} strikeAt={ws(31) + 2} /><TLab t="GANA EL MÁS CONOCIDO" at={ws(33)} size={80} /></Beat>
       <Beat i={36} j={52}><TSer t="probablemente eres mejor que" at={ws(37)} color={CREAM} /><TLab t="LA MITAD" at={ws(43)} size={120} /></Beat>
