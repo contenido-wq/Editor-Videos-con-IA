@@ -358,7 +358,8 @@ const SH: ShotDef[] = [
   [428, 'a42_cartera', 'in', 40, 50, 1.04], [433, 'a42_cartera', 'in', 80, 75, 1.3], [444, 'a42_cartera', 'in', 35, 30, 1.25],
   [448, 'a43_espera', 'in', 30, 50, 1.04], [455, 'a43_espera', 'in', 45, 40, 1.3],
   [463, 'a44_montana', 'in', 30, 50, 1.04], [469, 'a44_montana', 'in', 30, 30, 1.3], [475, 'a28_escalera', 'pl', 50, 50, 1.08],
-  [480, 'a45_oficios', 'glide'],
+  [480, 'o1_peluqueria', 'in', 30, 50, 1.04], [482, 'o2_taller', 'in', 30, 50, 1.04], [484, 'o3_finanzas', 'in', 30, 50, 1.04],
+  [488, 'o4_tatuador', 'in', 30, 50, 1.04], [490, 'o5_ropa', 'in', 25, 50, 1.04], [494, 'o6_creador', 'in', 30, 50, 1.04], [498, 'a45_oficios', 'in', 50, 50, 1.04],
   [502, 'a46_mercado', 'in', 50, 60, 1.04], [509, 'a46_mercado', 'in', 50, 40, 1.3], [512, 'n_aplausos', 'in', 50, 60, 1.04],
   [517, 'a29_pregunta', 'in', 30, 45, 1.04], [521, 'a29_pregunta', 'in', 25, 35, 1.25],
   [524, 'a11_talento', 'in', 60, 50, 1.04], [531, 'a11_talento', 'in', 55, 40, 1.25], [536, 'a11_talento', 'out', 55, 45, 1.04],
@@ -762,9 +763,9 @@ export const Reel: React.FC = () => {
       <Kw text="PELUQUERÍA" at={ws(481)} until={ws(483)} />
       <Kw text="TALLER" at={ws(483)} until={ws(487)} />
       <Kw text="FINANZAS" at={ws(487)} until={ws(489)} />
-      <Kw text="TATUADOR" at={ws(489)} until={ws(491)} x={460} />
-      <Kw text="MARCA DE ROPA" at={ws(491)} until={ws(495)} x={460} />
-      <Kw text="CREADOR DE CONTENIDO" at={ws(495)} until={ws(498)} x={560} />
+      <Kw text="TATUADOR" at={ws(489)} until={ws(491)} />
+      <Kw text="MARCA DE ROPA" at={ws(491)} until={ws(495)} />
+      <Kw text="CREADOR DE CONTENIDO" at={ws(495)} until={ws(498)} />
       <Beat i={498} j={502}><TSer t="no importa la" at={ws(498)} size={66} color={CREAM} /><TLab t="INDUSTRIA" at={ws(500)} size={120} /></Beat>
       <Beat i={502} j={512}><TSer t="si tienes algo que la gente" at={ws(502)} size={52} color={CREAM} /><TSer t="quiere aprender o comprarte" at={ws(507)} size={52} color={CREAM} /></Beat>
       <Beat i={512} j={517}><TBig t="HAY UN MERCADO" at={ws(512)} size={130} /><TLab t="ESPERANDO CONOCERTE" at={ws(515)} size={76} /></Beat>
@@ -835,7 +836,7 @@ const duck = (x: number) => {
   return acc / 13;
 };
 /* whoosh suave en cada cambio de plano con imagen distinta */
-const CUTS_SFX: [string, number, number][] = SH.filter((s, k) => k > 0 && s[1] !== SH[k - 1][1]).map((s) => ['whoosh', ws(s[0]) - 5, s[0] === 416 ? 0.08 : 0.16] as [string, number, number]);
+const CUTS_SFX: [string, number, number][] = SH.filter((s, k) => k > 0 && s[1] !== SH[k - 1][1]).map((s) => ['whoosh', ws(s[0]) - 5, s[0] === 416 ? 0.08 : s[0] > 480 && s[0] <= 498 ? 0.05 : 0.16] as [string, number, number]);
 const SFX: [string, number, number][] = [
   ...CUTS_SFX,
   // dinero: caja registradora
