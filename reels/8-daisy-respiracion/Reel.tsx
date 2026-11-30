@@ -15,12 +15,10 @@ type Kind = 'prep' | 'in' | 'hold' | 'out' | 'switch';
 type Ph = {a: number; b: number; kind: Kind; side: 'L' | 'R'; label: string};
 const PH: Ph[] = [
   {a: 0, b: 1.5, kind: 'prep', side: 'L', label: 'Tapa la fosa derecha'},
-  {a: 1.5, b: 4.1, kind: 'in', side: 'L', label: 'Inhala por la izquierda'},
-  {a: 4.1, b: 5.2, kind: 'hold', side: 'L', label: 'Retén el aire'},
+  {a: 1.5, b: 5.2, kind: 'in', side: 'L', label: 'Inhala por la izquierda'},
   {a: 5.2, b: 11.0, kind: 'out', side: 'R', label: 'Exhala por la derecha'},
   {a: 11.0, b: 12.4, kind: 'switch', side: 'R', label: 'Cambia de lado'},
-  {a: 12.4, b: 16.6, kind: 'in', side: 'R', label: 'Inhala por la derecha'},
-  {a: 16.6, b: 17.3, kind: 'hold', side: 'R', label: 'Retén el aire'},
+  {a: 12.4, b: 17.3, kind: 'in', side: 'R', label: 'Inhala por la derecha'},
   {a: 17.3, b: 23.7, kind: 'out', side: 'L', label: 'Exhala por la izquierda'},
 ];
 const PANEL = {x: 300, y: 50, w: 480, h: 560};
@@ -28,9 +26,9 @@ const NOSE = 'M100 8 C72 8 63 58 61 120 C59 168 42 190 27 214 C8 244 16 284 50 2
 const fillAt = (t: number) => {
   // devuelve [izq desde abajo, izq desde arriba, der desde abajo, der desde arriba, opacidad]
   const pr = (a: number, b: number) => Easing.out(Easing.quad)(Math.max(0, Math.min(1, (t - a) / (b - a))));
-  if (t < 11.0) return {lb: pr(1.5, 4.1), lt: 0, rb: 0, rt: pr(5.2, 11.0), o: 1};
+  if (t < 11.0) return {lb: pr(1.5, 5.2), lt: 0, rb: 0, rt: pr(5.2, 11.0), o: 1};
   if (t < 12.4) return {lb: 1, lt: 0, rb: 0, rt: 1, o: interpolate(t, [11.0, 11.9], [1, 0], clamp)};
-  return {lb: 0, lt: pr(17.3, 23.4), rb: pr(12.4, 16.6), rt: 0, o: 1};
+  return {lb: 0, lt: pr(17.3, 23.4), rb: pr(12.4, 17.3), rt: 0, o: 1};
 };
 
 const Panel: React.FC<{t: number; fr: number}> = ({t, fr}) => {
@@ -69,23 +67,23 @@ const Panel: React.FC<{t: number; fr: number}> = ({t, fr}) => {
           <path d="M4 22 L15 6 L26 22" fill="none" stroke="#F1EEF4" strokeWidth={4} strokeLinecap="round" strokeLinejoin="round" />
         </svg>
       )}
-      <div style={{position: 'absolute', top: 436, left: 0, right: 0, textAlign: 'center', fontFamily: 'Montserrat', fontWeight: 500, fontSize: 30, color: '#F1EEF4',
+      <div style={{position: 'absolute', top: 428, left: 0, right: 0, textAlign: 'center', fontFamily: 'Montserrat', fontWeight: 600, fontSize: 34, color: '#F1EEF4',
         opacity: labelIn, transform: `translateY(${(1 - labelIn) * 8}px)`}}>{ph.label}</div>
-      <div style={{position: 'absolute', top: 482, left: 0, right: 0, textAlign: 'center', fontFamily: 'Montserrat', fontWeight: 800, fontSize: 44, color: CORAL}}>{bottom}</div>
+      <div style={{position: 'absolute', top: 478, left: 0, right: 0, textAlign: 'center', fontFamily: 'Montserrat', fontWeight: 800, fontSize: 50, color: CORAL}}>{bottom}</div>
     </div>
   );
 };
 
 const CHECKS: [string, number][] = [['Calma la ansiedad', 4.5], ['Baja el estrés', 11.0], ['Duermes mejor', 17.0]];
 const Checks: React.FC<{t: number}> = ({t}) => (
-  <div style={{position: 'absolute', left: 56, top: 1340, display: 'flex', flexDirection: 'column', gap: 18}}>
+  <div style={{position: 'absolute', left: 0, right: 0, top: 1320, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 22}}>
     {CHECKS.map(([txt, at], k) => {
       const s = interpolate(t, [at, at + 0.35], [0, 1], {...clamp, easing: Easing.out(Easing.back(1.6))});
       return (
-        <div key={k} style={{display: 'flex', alignItems: 'center', gap: 18, opacity: s, transform: `translateX(${(1 - s) * -30}px)`}}>
-          <div style={{width: 54, height: 54, borderRadius: 14, background: CORAL, display: 'flex', alignItems: 'center', justifyContent: 'center',
-            fontFamily: 'Montserrat', fontWeight: 900, fontSize: 32, color: '#fff', boxShadow: '0 6px 18px rgba(0,0,0,0.3)'}}>✓</div>
-          <div style={{fontFamily: 'Montserrat', fontWeight: 700, fontSize: 46, color: '#fff', textShadow: '0 3px 14px rgba(0,0,0,0.55)'}}>{txt}</div>
+        <div key={k} style={{display: 'flex', alignItems: 'center', gap: 18, opacity: s, transform: `translateY(${(1 - s) * 20}px) scale(${0.9 + 0.1 * s})`}}>
+          <div style={{width: 64, height: 64, borderRadius: 16, background: CORAL, display: 'flex', alignItems: 'center', justifyContent: 'center',
+            fontFamily: 'Montserrat', fontWeight: 900, fontSize: 38, color: '#fff', boxShadow: '0 6px 18px rgba(0,0,0,0.3)'}}>✓</div>
+          <div style={{fontFamily: 'Montserrat', fontWeight: 700, fontSize: 56, color: '#fff', textShadow: '0 3px 14px rgba(0,0,0,0.55)'}}>{txt}</div>
         </div>
       );
     })}
