@@ -22,7 +22,7 @@ const PH: Ph[] = [
   {a: 16.5, b: 18.5, kind: 'hold', label: 'Retén el aire'},
   {a: 18.5, b: 23.7, kind: 'out', label: 'Exhala por la otra fosa'},
 ];
-const PANEL = {x: 632, y: 64, w: 420, h: 520};
+const PANEL = {x: 330, y: 56, w: 420, h: 520};
 const A = {x: 210, y: 42}, L = {x: 34, y: 336}, R = {x: 386, y: 336};
 const lerp = (p: {x: number; y: number}, q: {x: number; y: number}, t: number) => ({x: p.x + (q.x - p.x) * t, y: p.y + (q.y - p.y) * t});
 
@@ -53,7 +53,7 @@ const Panel: React.FC<{t: number; fr: number}> = ({t, fr}) => {
   const labelIn = interpolate(t, [ph.a, ph.a + 0.25], [0, 1], clamp);
   return (
     <div style={{position: 'absolute', left: PANEL.x, top: PANEL.y, width: PANEL.w, height: PANEL.h, background: NAVY, borderRadius: 26,
-      boxShadow: '0 24px 60px rgba(0,0,0,0.35)', opacity: enter, transform: `scale(${0.85 + 0.15 * enter})`, transformOrigin: 'top right', overflow: 'hidden'}}>
+      boxShadow: '0 24px 60px rgba(0,0,0,0.35)', opacity: enter, transform: `scale(${0.85 + 0.15 * enter})`, transformOrigin: 'top center', overflow: 'hidden'}}>
       <svg width={PANEL.w} height={PANEL.h} style={{position: 'absolute', left: 0, top: 0}}>
         <polygon points={`${A.x},${A.y} ${R.x},${R.y} ${L.x},${L.y}`} fill="none" stroke={LINE} strokeWidth={2} />
         {segs.map((s, i) => <line key={i} x1={s.from.x} y1={s.from.y} x2={s.to.x} y2={s.to.y} stroke={CORAL} strokeWidth={4} strokeLinecap="round" />)}
@@ -71,7 +71,7 @@ const Panel: React.FC<{t: number; fr: number}> = ({t, fr}) => {
 
 const CHECKS: [string, number][] = [['Calma la ansiedad', 4.5], ['Baja el estrés', 11.0], ['Duermes mejor', 17.0]];
 const Checks: React.FC<{t: number}> = ({t}) => (
-  <div style={{position: 'absolute', left: 56, top: 1640, display: 'flex', flexDirection: 'column', gap: 18}}>
+  <div style={{position: 'absolute', left: 56, top: 1340, display: 'flex', flexDirection: 'column', gap: 18}}>
     {CHECKS.map(([txt, at], k) => {
       const s = interpolate(t, [at, at + 0.35], [0, 1], {...clamp, easing: Easing.out(Easing.back(1.6))});
       return (
