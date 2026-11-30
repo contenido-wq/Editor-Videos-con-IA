@@ -126,7 +126,7 @@ Referencia: reel vertical de 64 s, talking head de negocios en oficina oscura + 
 
 **Color y audio**
 - A-roll: gradación neutra-fría, levemente desaturada (saturación 0,9), negros profundos, sin filtros de color.
-- Collage y placas 100 % monocromo. Para Jhei: monocromo + naranja #FD4F01 solo en la palabra clave o un detalle por escena.
+- Collage y placas 100 % monocromo, igual que la referencia. Jhei pidió NO agregar colores de su marca en este estilo: nada de naranja ni acentos de color.
 - Música: cama suave casi imperceptible (pausas ~-33 dB), la voz al frente. SFX mínimos: pop en props, tecleo en el post-it.
 
 **Qué pedir a Jhei para este estilo:** video a cámara vertical en su oficina o set oscuro, más 4–8 tomas cortas de B-roll suyas (escribiendo, en reunión, frente a pizarra, caminando, revisando el celular).
