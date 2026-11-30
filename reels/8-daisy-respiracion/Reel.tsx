@@ -36,7 +36,7 @@ const fillAt = (t: number) => {
 const Panel: React.FC<{t: number; fr: number}> = ({t, fr}) => {
   const ph = PH.find((p) => t >= p.a && t < p.b) ?? PH[PH.length - 1];
   const F = fillAt(t);
-  const secs = Math.max(1, Math.ceil(ph.b - t - 0.001));
+  const secs = Math.max(1, 5 - Math.floor(((t - ph.a) / (ph.b - ph.a)) * 5));
   const bottom = ph.kind === 'hold' ? 'Retén' : ph.kind === 'in' || ph.kind === 'out' ? `${secs} ${secs === 1 ? 'segundo' : 'segundos'}` : '';
   const enter = interpolate(t, [0, 0.5], [0, 1], {...clamp, easing: Easing.out(Easing.back(1.3))});
   const labelIn = interpolate(t, [ph.a, ph.a + 0.25], [0, 1], clamp);
