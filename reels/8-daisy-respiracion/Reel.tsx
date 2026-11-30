@@ -97,7 +97,7 @@ export const Reel: React.FC = () => {
   return (
     <AbsoluteFill style={{background: '#000'}}>
       <style>{MONT_CSS.replace(/MONT\//g, staticFile('mont/'))}</style>
-      <OffthreadVideo src={staticFile('cam.mp4')} muted style={{width: '100%', height: '100%'}} />
+      <OffthreadVideo src={staticFile('cam4k.mp4')} muted style={{width: '100%', height: '100%'}} />
       <Panel t={t} fr={fr} />
       <Checks t={t} />
       <Audio src={staticFile('music.wav')} volume={0.55} />
