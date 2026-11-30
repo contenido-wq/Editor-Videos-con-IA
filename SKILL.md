@@ -98,3 +98,35 @@ Referencia aprobada por Jhei para VSL: pósters editoriales animados.
 - Cuando se nombran conceptos (vistas, comentarios, compartidos, digital, físico, servicio), una ilustración propia para cada uno.
 - Botón de CTA abajo y centrado.
 
+## 8. Estilo "Collage editorial B/N" (referencia aprobada por Jhei, reel vertical de negocios)
+
+Referencia: reel vertical de 64 s, talking head de negocios en oficina oscura + cutaways de collage en blanco y negro. Aplicar cuando Jhei pida "este estilo", "como el de CEO vs COO" o "collage blanco y negro".
+
+**Ritmo**
+- Cambio visual cada 1,3–3 s (promedio 3,2 s contando el gancho). Nunca más de 4 s sin cambio de encuadre, escena o B-roll.
+- A-roll alterna plano medio y primer plano (punch-in 1,15–1,25x) en cada frase; corte seco, sin transición.
+- Gancho 0–3 s: A-roll con etiqueta del tema arriba del pecho (caja blanca redondeada, texto negro sans extra-bold mayúsculas, p. ej. "CEO VS COO").
+- Cada idea abstracta va a un cutaway de collage; cada acción concreta va a B-roll real de la persona (reunión, escribiendo, pizarra, caminando) de 1–3 s.
+- Listas de 3 se muestran como 3 placas seguidas de ~1 s cada una (título + objeto).
+- Cierre: A-roll con la palabra del CTA en sans extra-bold entre comillas ("DUPLICATE").
+
+**Subtítulos**
+- 1–3 palabras a la vez, centrados a ~66 % de la altura, serif fina blanca (Cormorant Garamond / Playfair Display 400), ~44 px en 1080 de ancho, sin caja ni contorno, sombra muy suave.
+- Palabras clave reemplazan al subtítulo en sans extra-bold mayúsculas, ancho (Archivo Black / Unbounded), mismo lugar: "BOTH ROLES", "THE FRAMEWORK", "LEARN".
+
+**Cutaways de collage**
+- Fondo: degradado gris claro (#E9E9E9 → #BDBDBD con viñeta) con grano de papel; variante oscura negro texturizado (#141414) para placas de títulos.
+- Personas: recortes fotográficos en blanco y negro, ropa negra, con la cabeza tapada por una nube blanca (sin rostro). Props recortados en B/N: escritorio, laptop, cuadro con gráfica, billetes, edificio, post-it.
+- Animación: el post-it escribe sus viñetas tipo máquina de escribir; props entran con pop suave; la escena tiene zoom lento continuo.
+- Placas oscuras: título arriba en sans extra-bold blanco mayúsculas ("THE RESOURCES"), objeto recortado al centro.
+- Comparación de conceptos: círculos con foto B/N y etiqueta serif ("Vision" / "Execution"), aparecen uno tras otro sobre fondo oscuro con la figura nube al centro.
+
+**Transición insignia (A-roll → collage)**
+- En ~8 cuadros el A-roll se encoge hacia una tarjeta PiP arriba a la derecha (≈30 % de ancho, esquinas redondeadas 24 px, sombra), con desenfoque de movimiento; al mismo tiempo el collage aparece desde abajo con blur → nítido. El PiP sigue hablando durante todo el cutaway. Volver al A-roll con corte seco.
+
+**Color y audio**
+- A-roll: gradación neutra-fría, levemente desaturada (saturación 0,9), negros profundos, sin filtros de color.
+- Collage y placas 100 % monocromo. Para Jhei: monocromo + naranja #FD4F01 solo en la palabra clave o un detalle por escena.
+- Música: cama suave casi imperceptible (pausas ~-33 dB), la voz al frente. SFX mínimos: pop en props, tecleo en el post-it.
+
+**Qué pedir a Jhei para este estilo:** video a cámara vertical en su oficina o set oscuro, más 4–8 tomas cortas de B-roll suyas (escribiendo, en reunión, frente a pizarra, caminando, revisando el celular).
