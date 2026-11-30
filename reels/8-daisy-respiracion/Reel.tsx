@@ -27,7 +27,7 @@ const PANEL = {x: 300, y: 50, w: 480, h: 560};
 const NOSE = 'M100 8 C72 8 63 58 61 120 C59 168 42 190 27 214 C8 244 16 284 50 284 C62 284 68 277 76 270 C84 279 92 283 100 283 C108 283 116 279 124 270 C132 277 138 284 150 284 C184 284 192 244 173 214 C158 190 141 168 139 120 C137 58 128 8 100 8 Z';
 const fillAt = (t: number) => {
   // devuelve [izq desde abajo, izq desde arriba, der desde abajo, der desde arriba, opacidad]
-  const pr = (a: number, b: number) => Easing.inOut(Easing.sin)(Math.max(0, Math.min(1, (t - a) / (b - a))));
+  const pr = (a: number, b: number) => Easing.out(Easing.quad)(Math.max(0, Math.min(1, (t - a) / (b - a))));
   if (t < 11.0) return {lb: pr(1.5, 4.1), lt: 0, rb: 0, rt: pr(5.2, 11.0), o: 1};
   if (t < 12.4) return {lb: 1, lt: 0, rb: 0, rt: 1, o: interpolate(t, [11.0, 11.9], [1, 0], clamp)};
   return {lb: 0, lt: pr(17.3, 23.4), rb: pr(12.4, 16.6), rt: 0, o: 1};
