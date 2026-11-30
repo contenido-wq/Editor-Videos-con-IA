@@ -16,19 +16,20 @@ type Ph = {a: number; b: number; kind: Kind; side: 'L' | 'R'; label: string};
 const PH: Ph[] = [
   {a: 0, b: 1.5, kind: 'prep', side: 'L', label: 'Tapa la fosa derecha'},
   {a: 1.5, b: 5.2, kind: 'in', side: 'L', label: 'Inhala por la izquierda'},
-  {a: 5.2, b: 11.0, kind: 'out', side: 'R', label: 'Exhala por la derecha'},
-  {a: 11.0, b: 12.4, kind: 'switch', side: 'R', label: 'Cambia de lado'},
+  {a: 5.2, b: 11.0, kind: 'out', side: 'L', label: 'Exhala por la izquierda'},
+  {a: 11.0, b: 12.4, kind: 'switch', side: 'R', label: 'Ahora tapa la izquierda'},
   {a: 12.4, b: 17.3, kind: 'in', side: 'R', label: 'Inhala por la derecha'},
-  {a: 17.3, b: 23.7, kind: 'out', side: 'L', label: 'Exhala por la izquierda'},
+  {a: 17.3, b: 23.7, kind: 'out', side: 'R', label: 'Exhala por la derecha'},
 ];
 const PANEL = {x: 300, y: 50, w: 480, h: 560};
 const NOSE = 'M100 8 C72 8 63 58 61 120 C59 168 42 190 27 214 C8 244 16 284 50 284 C62 284 68 277 76 270 C84 279 92 283 100 283 C108 283 116 279 124 270 C132 277 138 284 150 284 C184 284 192 244 173 214 C158 190 141 168 139 120 C137 58 128 8 100 8 Z';
 const fillAt = (t: number) => {
   // devuelve [izq desde abajo, izq desde arriba, der desde abajo, der desde arriba, opacidad]
   const pr = (a: number, b: number) => Easing.out(Easing.quad)(Math.max(0, Math.min(1, (t - a) / (b - a))));
-  if (t < 11.0) return {lb: pr(1.5, 5.2), lt: 0, rb: 0, rt: pr(5.2, 11.0), o: 1};
-  if (t < 12.4) return {lb: 1, lt: 0, rb: 0, rt: 1, o: interpolate(t, [11.0, 11.9], [1, 0], clamp)};
-  return {lb: 0, lt: pr(17.3, 23.4), rb: pr(12.4, 17.3), rt: 0, o: 1};
+  if (t < 5.2) return {lb: pr(1.5, 5.2), lt: 0, rb: 0, rt: 0, o: 1};
+  if (t < 12.4) return {lb: 1 - pr(5.2, 11.0), lt: 0, rb: 0, rt: 0, o: 1};
+  if (t < 17.3) return {lb: 0, lt: 0, rb: pr(12.4, 17.3), rt: 0, o: 1};
+  return {lb: 0, lt: 0, rb: 1 - pr(17.3, 23.4), rt: 0, o: 1};
 };
 
 const Panel: React.FC<{t: number; fr: number}> = ({t, fr}) => {
