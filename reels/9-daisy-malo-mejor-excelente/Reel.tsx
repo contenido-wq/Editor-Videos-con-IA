@@ -13,9 +13,9 @@ const ws = (i: number) => Math.round((W[i].s / 1000) * FPS);
 const clamp = {extrapolateLeft: 'clamp' as const, extrapolateRight: 'clamp' as const};
 
 const RED = '#E8231B', YEL = '#FFC21A', GRN = '#2DBE3C';
-const PLATES = [{x: 175, c: RED}, {x: 430, c: YEL}, {x: 685, c: GRN}];
+const PLATES = [{x: 170, c: RED}, {x: 432, c: YEL}, {x: 694, c: GRN}];
 const PY = 1612; // centro de los platos
-const RX = 112, RY = 34;
+const RX = 126, RY = 38;
 
 type Item = {plate: number; at: number; src?: string; cta?: 'like' | 'coment' | 'seguir'; h?: number};
 type Block = {from: number; to: number; labels: [string, string, string]; items: Item[]};
@@ -56,27 +56,45 @@ const Cta: React.FC<{kind: 'like' | 'coment' | 'seguir'}> = ({kind}) => {
   );
 };
 
-const Food: React.FC<{it: Item; fr: number; out: number}> = ({it, fr, out}) => {
+const Food: React.FC<{it: Item; fr: number; out: number; k: number}> = ({it, fr, out, k}) => {
   if (fr < it.at - 1) return null;
-  const s = spring({frame: fr - it.at, fps: FPS, config: {damping: 11, stiffness: 170, mass: 0.7}});
-  const drop = interpolate(fr - it.at, [0, 7], [-90, 0], {...clamp, easing: Easing.out(Easing.quad)});
-  const o = interpolate(fr, [out - 6, out], [1, 0], clamp);
-  const so = interpolate(fr, [out - 6, out], [1, 0.4], clamp);
+  const t = fr - it.at;
+  // entrada: cae desde arriba girando, aplasta al tocar el plato y rebota
+  const fall = interpolate(t, [0, 8], [-320, 0], {...clamp, easing: Easing.in(Easing.quad)});
+  const rot = interpolate(t, [0, 8], [k % 2 ? 22 : -22, 0], clamp);
+  const land = t >= 8 ? spring({frame: t - 8, fps: FPS, config: {damping: 7, stiffness: 260, mass: 0.6}}) : 0;
+  const squash = t < 8 ? 1 : 1 - 0.22 * (1 - land);
+  const stretch = t < 8 ? 1.08 : 1 + 0.16 * (1 - land);
+  const appear = interpolate(t, [0, 3], [0, 1], clamp);
+  // vida constante: flota y se balancea
+  const idle = t > 14 ? Math.sin((fr + k * 23) / 9) : 0;
+  const bob = idle * 5, sway = idle * 2.2;
+  // salida: salta y se encoge
+  const ot = fr - (out - 8);
+  const ex = ot > 0 ? Math.min(1, ot / 8) : 0;
+  const exY = -ex * 120 + ex * ex * 60, exS = 1 - ex * 0.9;
   const x = PLATES[it.plate].x;
-  const h = it.h ?? 150;
+  const h = (it.h ?? 150) * 1.4;
+  const ring = interpolate(t, [8, 20], [0, 1], clamp);
   return (
-    <div style={{position: 'absolute', left: x - 150, width: 300, top: PY + 6 - 400, height: 400, display: 'flex', alignItems: 'flex-end', justifyContent: 'center',
-      transform: `translateY(${drop}px) scale(${s * so})`, transformOrigin: '50% 100%', opacity: o, zIndex: 4}}>
-      {it.src ? <Img src={staticFile(`food/${it.src}.png`)} style={{maxHeight: h, maxWidth: 210, filter: 'drop-shadow(0 8px 10px rgba(0,0,0,0.35))'}} />
-        : <div style={{marginBottom: 14}}><Cta kind={it.cta!} /></div>}
-    </div>
+    <>
+      {t >= 8 && t < 22 && (
+        <div style={{position: 'absolute', left: x - RX * 1.3 * (0.6 + ring), top: PY - RY * 1.3 * (0.6 + ring), width: RX * 2.6 * (0.6 + ring), height: RY * 2.6 * (0.6 + ring),
+          borderRadius: '50%', border: `5px solid ${PLATES[it.plate].c}`, opacity: 1 - ring, zIndex: 3}} />
+      )}
+      <div style={{position: 'absolute', left: x - 190, width: 380, top: PY + 8 - 500, height: 500, display: 'flex', alignItems: 'flex-end', justifyContent: 'center',
+        transform: `translateY(${fall + bob + exY}px) rotate(${rot + sway}deg) scale(${appear * exS * stretch}, ${appear * exS * squash})`, transformOrigin: '50% 100%', opacity: 1 - ex, zIndex: 4}}>
+        {it.src ? <Img src={staticFile(`food/${it.src}.png`)} style={{maxHeight: h, maxWidth: 290, filter: 'drop-shadow(0 10px 12px rgba(0,0,0,0.38))'}} />
+          : <div style={{marginBottom: 16, transform: 'scale(1.1)', transformOrigin: '50% 100%'}}><Cta kind={it.cta!} /></div>}
+      </div>
+    </>
   );
 };
 
 const Label: React.FC<{x: number; c: string; t: string; fr: number; at: number}> = ({x, c, t, fr, at}) => {
   const s = at > 0 ? interpolate(fr, [at, at + 8], [0.6, 1], {...clamp, easing: Easing.out(Easing.back(2))}) : 1;
   return (
-    <div style={{position: 'absolute', left: x - 140, width: 280, top: PY + 44, textAlign: 'center', fontFamily: 'Montserrat', fontWeight: 900, fontSize: 41, color: c,
+    <div style={{position: 'absolute', left: x - 140, width: 280, top: PY + 50, textAlign: 'center', fontFamily: 'Montserrat', fontWeight: 900, fontSize: 41, color: c,
       WebkitTextStroke: '8px #1a0d05', paintOrder: 'stroke fill', textShadow: '0 4px 10px rgba(0,0,0,0.45)', transform: `scale(${s})`, zIndex: 5}}>{t}</div>
   );
 };
@@ -93,8 +111,8 @@ export const Reel: React.FC = () => {
       <OffthreadVideo src={staticFile('cut4k.mov')} muted style={{width: '100%', height: '100%'}} />
       {PLATES.map((p, k) => <Plate key={k} x={p.x} />)}
       {/* comida del bloque anterior saliendo */}
-      {prev && fr < B.from + 4 && prev.items.map((it, k) => <Food key={'p' + k} it={it} fr={fr} out={B.from + 2} />)}
-      {B.items.map((it, k) => <Food key={k} it={it} fr={fr} out={B.to + 2} />)}
+      {prev && fr < B.from + 3 && prev.items.map((it, k) => <Food key={'p' + k} it={it} fr={fr} out={B.from + 2} k={k} />)}
+      {B.items.map((it, k) => <Food key={k} it={it} fr={fr} out={B.to + 2} k={k} />)}
       {PLATES.map((p, k) => <Label key={k} x={p.x} c={p.c} t={B.labels[k]} fr={fr} at={B.labels[k] !== prev?.labels[k] ? changed : 0} />)}
       <Audio src={staticFile('vo.wav')} />
       <Audio src={staticFile('music.wav')} volume={0.06} />
