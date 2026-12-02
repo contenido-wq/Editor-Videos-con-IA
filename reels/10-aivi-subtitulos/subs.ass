@@ -1,0 +1,242 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 2160
+PlayResY: 3840
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Inter ExtraBold,128,&H00FFFFFF,&H00FFFFFF,&H00141414,&H64000000,0,0,0,0,100,100,0,0,1,7,4,2,120,120,1000,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:01.14,Cap,,0,0,0,,{\fad(40,0)}Oigan
+Dialogue: 0,0:00:01.14,0:00:02.28,Cap,,0,0,0,,{\fad(40,0)}cancelé ManyChat y
+Dialogue: 0,0:00:02.28,0:00:02.52,Cap,,0,0,0,,{\fad(40,0)}le voy a
+Dialogue: 0,0:00:02.52,0:00:03.08,Cap,,0,0,0,,{\fad(40,0)}decir por qué
+Dialogue: 0,0:00:03.08,0:00:04.08,Cap,,0,0,0,,{\fad(40,0)}Resulta y sucede
+Dialogue: 0,0:00:04.08,0:00:04.90,Cap,,0,0,0,,{\fad(40,0)}que ManyChat me
+Dialogue: 0,0:00:04.90,0:00:05.56,Cap,,0,0,0,,{\fad(40,0)}estaba cobrando
+Dialogue: 0,0:00:05.56,0:00:06.68,Cap,,0,0,0,,{\fad(40,0)}alrededor de 400
+Dialogue: 0,0:00:06.68,0:00:08.38,Cap,,0,0,0,,{\fad(40,0)}dólares mensuales
+Dialogue: 0,0:00:08.38,0:00:09.18,Cap,,0,0,0,,{\fad(40,0)}Por hacer
+Dialogue: 0,0:00:09.18,0:00:09.82,Cap,,0,0,0,,{\fad(40,0)}no sé
+Dialogue: 0,0:00:09.82,0:00:10.90,Cap,,0,0,0,,{\fad(40,0)}palabras claves
+Dialogue: 0,0:00:10.90,0:00:11.74,Cap,,0,0,0,,{\fad(40,0)}por enviar recursos
+Dialogue: 0,0:00:11.74,0:00:12.46,Cap,,0,0,0,,{\fad(40,0)}Ese tipo de
+Dialogue: 0,0:00:12.46,0:00:13.16,Cap,,0,0,0,,{\fad(40,0)}cosas que uno
+Dialogue: 0,0:00:13.16,0:00:14.02,Cap,,0,0,0,,{\fad(40,0)}hace para atraer
+Dialogue: 0,0:00:14.02,0:00:14.26,Cap,,0,0,0,,{\fad(40,0)}leads
+Dialogue: 0,0:00:14.26,0:00:15.32,Cap,,0,0,0,,{\fad(40,0)}Para atraer personas
+Dialogue: 0,0:00:15.32,0:00:15.94,Cap,,0,0,0,,{\fad(40,0)}que le compren
+Dialogue: 0,0:00:15.94,0:00:16.66,Cap,,0,0,0,,{\fad(40,0)}sus productos Y
+Dialogue: 0,0:00:16.66,0:00:17.04,Cap,,0,0,0,,{\fad(40,0)}yo sé que
+Dialogue: 0,0:00:17.04,0:00:17.58,Cap,,0,0,0,,{\fad(40,0)}tú lo has
+Dialogue: 0,0:00:17.58,0:00:17.92,Cap,,0,0,0,,{\fad(40,0)}hecho y que
+Dialogue: 0,0:00:17.92,0:00:18.70,Cap,,0,0,0,,{\fad(40,0)}muchas personas lo
+Dialogue: 0,0:00:18.70,0:00:18.96,Cap,,0,0,0,,{\fad(40,0)}han hecho
+Dialogue: 0,0:00:18.96,0:00:19.96,Cap,,0,0,0,,{\fad(40,0)}Pero me parecía
+Dialogue: 0,0:00:19.96,0:00:21.02,Cap,,0,0,0,,{\fad(40,0)}demasiado costoso
+Dialogue: 0,0:00:21.02,0:00:21.96,Cap,,0,0,0,,{\fad(40,0)}para algo tan
+Dialogue: 0,0:00:21.96,0:00:22.80,Cap,,0,0,0,,{\fad(40,0)}básico como tal
+Dialogue: 0,0:00:22.80,0:00:23.52,Cap,,0,0,0,,{\fad(40,0)}Entonces
+Dialogue: 0,0:00:23.52,0:00:24.04,Cap,,0,0,0,,{\fad(40,0)}¿qué hice?
+Dialogue: 0,0:00:24.04,0:00:25.58,Cap,,0,0,0,,{\fad(40,0)}Construí mi propia
+Dialogue: 0,0:00:25.58,0:00:26.46,Cap,,0,0,0,,{\fad(40,0)}herramienta de
+Dialogue: 0,0:00:26.46,0:00:26.92,Cap,,0,0,0,,{\fad(40,0)}inteligencia
+Dialogue: 0,0:00:26.92,0:00:27.88,Cap,,0,0,0,,{\fad(40,0)}artificial que se
+Dialogue: 0,0:00:27.88,0:00:28.44,Cap,,0,0,0,,{\fad(40,0)}llama AIVI
+Dialogue: 0,0:00:28.44,0:00:29.60,Cap,,0,0,0,,{\fad(40,0)}Es una herramienta
+Dialogue: 0,0:00:29.60,0:00:30.58,Cap,,0,0,0,,{\fad(40,0)}que aparte de
+Dialogue: 0,0:00:30.58,0:00:31.50,Cap,,0,0,0,,{\fad(40,0)}enviar recursos
+Dialogue: 0,0:00:31.50,0:00:33.26,Cap,,0,0,0,,{\fad(40,0)}También entabla o
+Dialogue: 0,0:00:33.26,0:00:33.72,Cap,,0,0,0,,{\fad(40,0)}establece
+Dialogue: 0,0:00:33.72,0:00:34.46,Cap,,0,0,0,,{\fad(40,0)}conversaciones con
+Dialogue: 0,0:00:34.46,0:00:35.10,Cap,,0,0,0,,{\fad(40,0)}las personas que
+Dialogue: 0,0:00:35.10,0:00:35.92,Cap,,0,0,0,,{\fad(40,0)}comentan
+Dialogue: 0,0:00:35.92,0:00:36.98,Cap,,0,0,0,,{\fad(40,0)}que interactúan Y
+Dialogue: 0,0:00:36.98,0:00:37.58,Cap,,0,0,0,,{\fad(40,0)}los lleva por
+Dialogue: 0,0:00:37.58,0:00:38.28,Cap,,0,0,0,,{\fad(40,0)}un proceso para
+Dialogue: 0,0:00:38.28,0:00:38.94,Cap,,0,0,0,,{\fad(40,0)}entender qué
+Dialogue: 0,0:00:38.94,0:00:39.90,Cap,,0,0,0,,{\fad(40,0)}necesitan ¿Y saben
+Dialogue: 0,0:00:39.90,0:00:40.12,Cap,,0,0,0,,{\fad(40,0)}qué es lo
+Dialogue: 0,0:00:40.12,0:00:40.48,Cap,,0,0,0,,{\fad(40,0)}mejor?
+Dialogue: 0,0:00:40.48,0:00:40.98,Cap,,0,0,0,,{\fad(40,0)}Vean
+Dialogue: 0,0:00:40.98,0:00:41.68,Cap,,0,0,0,,{\fad(40,0)}tiene un dashboard
+Dialogue: 0,0:00:41.68,0:00:43.14,Cap,,0,0,0,,{\fad(40,0)}donde va vendiendo
+Dialogue: 0,0:00:43.14,0:00:43.42,Cap,,0,0,0,,{\fad(40,0)}y te va
+Dialogue: 0,0:00:43.42,0:00:44.60,Cap,,0,0,0,,{\fad(40,0)}diciendo quién va
+Dialogue: 0,0:00:44.60,0:00:45.02,Cap,,0,0,0,,{\fad(40,0)}llegando
+Dialogue: 0,0:00:45.02,0:00:45.76,Cap,,0,0,0,,{\fad(40,0)}Cuánto te han
+Dialogue: 0,0:00:45.76,0:00:46.94,Cap,,0,0,0,,{\fad(40,0)}comprado Y lo
+Dialogue: 0,0:00:46.94,0:00:47.68,Cap,,0,0,0,,{\fad(40,0)}mejor es que
+Dialogue: 0,0:00:47.68,0:00:49.46,Cap,,0,0,0,,{\fad(40,0)}me sale literalmente
+Dialogue: 0,0:00:49.46,0:00:50.26,Cap,,0,0,0,,{\fad(40,0)}muy barato
+Dialogue: 0,0:00:50.26,0:00:51.78,Cap,,0,0,0,,{\fad(40,0)}Pagaba 400 dólares
+Dialogue: 0,0:00:51.78,0:00:52.94,Cap,,0,0,0,,{\fad(40,0)}por ManyChat Y
+Dialogue: 0,0:00:52.94,0:00:53.78,Cap,,0,0,0,,{\fad(40,0)}ahora estoy pagando
+Dialogue: 0,0:00:53.78,0:00:55.34,Cap,,0,0,0,,{\fad(40,0)}20 dólares por
+Dialogue: 0,0:00:55.34,0:00:56.34,Cap,,0,0,0,,{\fad(40,0)}esta herramienta que
+Dialogue: 0,0:00:56.34,0:00:57.46,Cap,,0,0,0,,{\fad(40,0)}yo mismo construí
+Dialogue: 0,0:00:57.46,0:00:58.70,Cap,,0,0,0,,{\fad(40,0)}¿Cómo la construí?
+Dialogue: 0,0:00:58.70,0:00:59.52,Cap,,0,0,0,,{\fad(40,0)}Pues obviamente la
+Dialogue: 0,0:00:59.52,0:01:00.34,Cap,,0,0,0,,{\fad(40,0)}hice con Claude
+Dialogue: 0,0:01:00.34,0:01:01.50,Cap,,0,0,0,,{\fad(40,0)}Como muchas personas
+Dialogue: 0,0:01:01.50,0:01:02.16,Cap,,0,0,0,,{\fad(40,0)}lo están haciendo
+Dialogue: 0,0:01:02.16,0:01:02.88,Cap,,0,0,0,,{\fad(40,0)}Le metí un
+Dialogue: 0,0:01:02.88,0:01:03.72,Cap,,0,0,0,,{\fad(40,0)}poco de lógica
+Dialogue: 0,0:01:03.72,0:01:05.06,Cap,,0,0,0,,{\fad(40,0)}de ingeniería Y
+Dialogue: 0,0:01:05.06,0:01:05.96,Cap,,0,0,0,,{\fad(40,0)}obviamente me
+Dialogue: 0,0:01:05.96,0:01:06.64,Cap,,0,0,0,,{\fad(40,0)}conecté a las
+Dialogue: 0,0:01:06.64,0:01:07.98,Cap,,0,0,0,,{\fad(40,0)}herramientas de Meta
+Dialogue: 0,0:01:07.98,0:01:08.68,Cap,,0,0,0,,{\fad(40,0)}Que tienen que
+Dialogue: 0,0:01:08.68,0:01:09.58,Cap,,0,0,0,,{\fad(40,0)}estar autorizadas
+Dialogue: 0,0:01:09.58,0:01:10.02,Cap,,0,0,0,,{\fad(40,0)}para que no
+Dialogue: 0,0:01:10.02,0:01:10.46,Cap,,0,0,0,,{\fad(40,0)}te la vayan
+Dialogue: 0,0:01:10.46,0:01:10.90,Cap,,0,0,0,,{\fad(40,0)}a banear
+Dialogue: 0,0:01:10.90,0:01:11.62,Cap,,0,0,0,,{\fad(40,0)}Pero yo puedo
+Dialogue: 0,0:01:11.62,0:01:12.48,Cap,,0,0,0,,{\fad(40,0)}hacer demasiadas
+Dialogue: 0,0:01:12.48,0:01:13.04,Cap,,0,0,0,,{\fad(40,0)}cosas acá
+Dialogue: 0,0:01:13.04,0:01:14.20,Cap,,0,0,0,,{\fad(40,0)}Acá puedo darle
+Dialogue: 0,0:01:14.20,0:01:14.80,Cap,,0,0,0,,{\fad(40,0)}clic y lo
+Dialogue: 0,0:01:14.80,0:01:15.40,Cap,,0,0,0,,{\fad(40,0)}que hago es
+Dialogue: 0,0:01:15.40,0:01:16.28,Cap,,0,0,0,,{\fad(40,0)}que envío recursos
+Dialogue: 0,0:01:16.28,0:01:17.00,Cap,,0,0,0,,{\fad(40,0)}Entonces vamos a
+Dialogue: 0,0:01:17.00,0:01:17.68,Cap,,0,0,0,,{\fad(40,0)}ver cuántos
+Dialogue: 0,0:01:17.68,0:01:18.14,Cap,,0,0,0,,{\fad(40,0)}recursos
+Dialogue: 0,0:01:18.14,0:01:18.60,Cap,,0,0,0,,{\fad(40,0)}no sé
+Dialogue: 0,0:01:18.60,0:01:19.26,Cap,,0,0,0,,{\fad(40,0)}hemos enviado
+Dialogue: 0,0:01:19.26,0:01:19.74,Cap,,0,0,0,,{\fad(40,0)}Miren
+Dialogue: 0,0:01:19.74,0:01:20.20,Cap,,0,0,0,,{\fad(40,0)}por decir
+Dialogue: 0,0:01:20.20,0:01:20.76,Cap,,0,0,0,,{\fad(40,0)}en este caso
+Dialogue: 0,0:01:20.76,0:01:21.82,Cap,,0,0,0,,{\fad(40,0)}envío un recurso
+Dialogue: 0,0:01:21.82,0:01:22.22,Cap,,0,0,0,,{\fad(40,0)}que se llama
+Dialogue: 0,0:01:22.22,0:01:22.96,Cap,,0,0,0,,{\fad(40,0)}Regalo Perfil
+Dialogue: 0,0:01:22.96,0:01:23.76,Cap,,0,0,0,,{\fad(40,0)}Escribieron 2.000
+Dialogue: 0,0:01:23.76,0:01:24.96,Cap,,0,0,0,,{\fad(40,0)}personas y desde
+Dialogue: 0,0:01:24.96,0:01:26.94,Cap,,0,0,0,,{\fad(40,0)}1.900 personas les
+Dialogue: 0,0:01:26.94,0:01:27.80,Cap,,0,0,0,,{\fad(40,0)}llegó el recurso
+Dialogue: 0,0:01:27.80,0:01:28.82,Cap,,0,0,0,,{\fad(40,0)}Entonces
+Dialogue: 0,0:01:28.82,0:01:30.38,Cap,,0,0,0,,{\fad(40,0)}¿qué quiero decir
+Dialogue: 0,0:01:30.38,0:01:31.04,Cap,,0,0,0,,{\fad(40,0)}con esto?
+Dialogue: 0,0:01:31.04,0:01:31.40,Cap,,0,0,0,,{\fad(40,0)}Oigan
+Dialogue: 0,0:01:31.40,0:01:31.76,Cap,,0,0,0,,{\fad(40,0)}se viene una
+Dialogue: 0,0:01:31.76,0:01:33.06,Cap,,0,0,0,,{\fad(40,0)}época o estamos
+Dialogue: 0,0:01:33.06,0:01:33.76,Cap,,0,0,0,,{\fad(40,0)}en la época
+Dialogue: 0,0:01:33.76,0:01:34.80,Cap,,0,0,0,,{\fad(40,0)}más bonita
+Dialogue: 0,0:01:34.80,0:01:35.64,Cap,,0,0,0,,{\fad(40,0)}Donde todas las
+Dialogue: 0,0:01:35.64,0:01:36.44,Cap,,0,0,0,,{\fad(40,0)}herramientas que
+Dialogue: 0,0:01:36.44,0:01:37.18,Cap,,0,0,0,,{\fad(40,0)}ustedes pagan
+Dialogue: 0,0:01:37.18,0:01:38.60,Cap,,0,0,0,,{\fad(40,0)}Las pueden construir
+Dialogue: 0,0:01:38.60,0:01:40.10,Cap,,0,0,0,,{\fad(40,0)}si tienen un
+Dialogue: 0,0:01:40.10,0:01:41.58,Cap,,0,0,0,,{\fad(40,0)}poco de conocimiento
+Dialogue: 0,0:01:41.58,0:01:42.72,Cap,,0,0,0,,{\fad(40,0)}Si tienen un
+Dialogue: 0,0:01:42.72,0:01:43.26,Cap,,0,0,0,,{\fad(40,0)}poco
+Dialogue: 0,0:01:43.26,0:01:43.80,Cap,,0,0,0,,{\fad(40,0)}digamos
+Dialogue: 0,0:01:43.80,0:01:45.00,Cap,,0,0,0,,{\fad(40,0)}como de capacidad
+Dialogue: 0,0:01:45.00,0:01:46.10,Cap,,0,0,0,,{\fad(40,0)}de entender
+Dialogue: 0,0:01:46.10,0:01:47.90,Cap,,0,0,0,,{\fad(40,0)}Cómo llamar ciertas
+Dialogue: 0,0:01:47.90,0:01:48.76,Cap,,0,0,0,,{\fad(40,0)}herramientas y
+Dialogue: 0,0:01:48.76,0:01:49.54,Cap,,0,0,0,,{\fad(40,0)}conectarlas
+Dialogue: 0,0:01:49.54,0:01:50.38,Cap,,0,0,0,,{\fad(40,0)}Pero esto
+Dialogue: 0,0:01:50.38,0:01:51.90,Cap,,0,0,0,,{\fad(40,0)}básicamente para mí
+Dialogue: 0,0:01:51.90,0:01:53.60,Cap,,0,0,0,,{\fad(40,0)}es una herramienta
+Dialogue: 0,0:01:53.60,0:01:54.48,Cap,,0,0,0,,{\fad(40,0)}demasiado brutal
+Dialogue: 0,0:01:54.48,0:01:55.92,Cap,,0,0,0,,{\fad(40,0)}Porque conecto todas
+Dialogue: 0,0:01:55.92,0:01:56.78,Cap,,0,0,0,,{\fad(40,0)}mis cuentas
+Dialogue: 0,0:01:56.78,0:01:57.70,Cap,,0,0,0,,{\fad(40,0)}Veo acá los
+Dialogue: 0,0:01:57.70,0:01:58.82,Cap,,0,0,0,,{\fad(40,0)}últimos 7 días
+Dialogue: 0,0:01:58.82,0:01:59.92,Cap,,0,0,0,,{\fad(40,0)}Veo los 90
+Dialogue: 0,0:01:59.92,0:02:00.96,Cap,,0,0,0,,{\fad(40,0)}días que va
+Dialogue: 0,0:02:00.96,0:02:01.48,Cap,,0,0,0,,{\fad(40,0)}pasando
+Dialogue: 0,0:02:01.48,0:02:02.50,Cap,,0,0,0,,{\fad(40,0)}Las ventas de
+Dialogue: 0,0:02:02.50,0:02:02.68,Cap,,0,0,0,,{\fad(40,0)}hoy
+Dialogue: 0,0:02:02.68,0:02:03.78,Cap,,0,0,0,,{\fad(40,0)}Veo esto tan
+Dialogue: 0,0:02:03.78,0:02:04.04,Cap,,0,0,0,,{\fad(40,0)}cool
+Dialogue: 0,0:02:04.04,0:02:04.60,Cap,,0,0,0,,{\fad(40,0)}Vean esto
+Dialogue: 0,0:02:04.60,0:02:05.26,Cap,,0,0,0,,{\fad(40,0)}Esto me parece
+Dialogue: 0,0:02:05.26,0:02:05.78,Cap,,0,0,0,,{\fad(40,0)}demasiado cool
+Dialogue: 0,0:02:05.78,0:02:07.10,Cap,,0,0,0,,{\fad(40,0)}¿Qué personas tengo
+Dialogue: 0,0:02:07.10,0:02:07.94,Cap,,0,0,0,,{\fad(40,0)}que cerrar el
+Dialogue: 0,0:02:07.94,0:02:08.62,Cap,,0,0,0,,{\fad(40,0)}día de hoy?
+Dialogue: 0,0:02:08.62,0:02:09.14,Cap,,0,0,0,,{\fad(40,0)}Este de acá
+Dialogue: 0,0:02:09.14,0:02:10.20,Cap,,0,0,0,,{\fad(40,0)}Son personas que
+Dialogue: 0,0:02:10.20,0:02:11.16,Cap,,0,0,0,,{\fad(40,0)}ya están interesadas
+Dialogue: 0,0:02:11.16,0:02:11.50,Cap,,0,0,0,,{\fad(40,0)}Y que la
+Dialogue: 0,0:02:11.50,0:02:12.38,Cap,,0,0,0,,{\fad(40,0)}misma plataforma me
+Dialogue: 0,0:02:12.38,0:02:12.76,Cap,,0,0,0,,{\fad(40,0)}está diciendo
+Dialogue: 0,0:02:12.76,0:02:13.16,Cap,,0,0,0,,{\fad(40,0)}Hey
+Dialogue: 0,0:02:13.16,0:02:13.60,Cap,,0,0,0,,{\fad(40,0)}escríbeles
+Dialogue: 0,0:02:13.60,0:02:14.28,Cap,,0,0,0,,{\fad(40,0)}Te quieren pagar
+Dialogue: 0,0:02:14.28,0:02:14.76,Cap,,0,0,0,,{\fad(40,0)}y tú no
+Dialogue: 0,0:02:14.76,0:02:15.34,Cap,,0,0,0,,{\fad(40,0)}les has vendido
+Dialogue: 0,0:02:15.34,0:02:16.24,Cap,,0,0,0,,{\fad(40,0)}Y la inteligencia
+Dialogue: 0,0:02:16.24,0:02:17.16,Cap,,0,0,0,,{\fad(40,0)}artificial lo hace
+Dialogue: 0,0:02:17.16,0:02:17.52,Cap,,0,0,0,,{\fad(40,0)}solito
+Dialogue: 0,0:02:17.52,0:02:18.02,Cap,,0,0,0,,{\fad(40,0)}Entonces
+Dialogue: 0,0:02:18.02,0:02:19.10,Cap,,0,0,0,,{\fad(40,0)}les quería compartir
+Dialogue: 0,0:02:19.10,0:02:20.06,Cap,,0,0,0,,{\fad(40,0)}esto AIVI no
+Dialogue: 0,0:02:20.06,0:02:20.88,Cap,,0,0,0,,{\fad(40,0)}está a la
+Dialogue: 0,0:02:20.88,0:02:21.26,Cap,,0,0,0,,{\fad(40,0)}venta
+Dialogue: 0,0:02:21.26,0:02:22.14,Cap,,0,0,0,,{\fad(40,0)}Es uso personal
+Dialogue: 0,0:02:22.14,0:02:22.80,Cap,,0,0,0,,{\fad(40,0)}por el momento
+Dialogue: 0,0:02:22.80,0:02:23.84,Cap,,0,0,0,,{\fad(40,0)}Ya está aprobada
+Dialogue: 0,0:02:23.84,0:02:24.36,Cap,,0,0,0,,{\fad(40,0)}por Meta
+Dialogue: 0,0:02:24.36,0:02:25.04,Cap,,0,0,0,,{\fad(40,0)}Entonces
+Dialogue: 0,0:02:25.04,0:02:25.84,Cap,,0,0,0,,{\fad(40,0)}me encanta
+Dialogue: 0,0:02:25.84,0:02:27.06,Cap,,0,0,0,,{\fad(40,0)}Porque cualquier
+Dialogue: 0,0:02:27.06,0:02:27.78,Cap,,0,0,0,,{\fad(40,0)}persona lo puede
+Dialogue: 0,0:02:27.78,0:02:28.02,Cap,,0,0,0,,{\fad(40,0)}hacer
+Dialogue: 0,0:02:28.02,0:02:28.72,Cap,,0,0,0,,{\fad(40,0)}O sea
+Dialogue: 0,0:02:28.72,0:02:29.14,Cap,,0,0,0,,{\fad(40,0)}¿cuánto estás
+Dialogue: 0,0:02:29.14,0:02:29.74,Cap,,0,0,0,,{\fad(40,0)}pagando?
+Dialogue: 0,0:02:29.74,0:02:30.64,Cap,,0,0,0,,{\fad(40,0)}¿Qué estás haciendo?
+Dialogue: 0,0:02:30.64,0:02:31.20,Cap,,0,0,0,,{\fad(40,0)}Pero al final
+Dialogue: 0,0:02:31.20,0:02:31.74,Cap,,0,0,0,,{\fad(40,0)}de cuentas
+Dialogue: 0,0:02:31.74,0:02:32.32,Cap,,0,0,0,,{\fad(40,0)}Yo creo que
+Dialogue: 0,0:02:32.32,0:02:33.20,Cap,,0,0,0,,{\fad(40,0)}si uno paga
+Dialogue: 0,0:02:33.20,0:02:34.12,Cap,,0,0,0,,{\fad(40,0)}Y no obtiene
+Dialogue: 0,0:02:34.12,0:02:34.82,Cap,,0,0,0,,{\fad(40,0)}los resultados
+Dialogue: 0,0:02:34.82,0:02:35.34,Cap,,0,0,0,,{\fad(40,0)}Que estas
+Dialogue: 0,0:02:35.34,0:02:36.00,Cap,,0,0,0,,{\fad(40,0)}herramientas
+Dialogue: 0,0:02:36.00,0:02:37.46,Cap,,0,0,0,,{\fad(40,0)}Que personalmente me
+Dialogue: 0,0:02:37.46,0:02:38.06,Cap,,0,0,0,,{\fad(40,0)}encantan Y me
+Dialogue: 0,0:02:38.06,0:02:38.52,Cap,,0,0,0,,{\fad(40,0)}están dando
+Dialogue: 0,0:02:38.52,0:02:38.92,Cap,,0,0,0,,{\fad(40,0)}Yo digo
+Dialogue: 0,0:02:38.92,0:02:40.26,Cap,,0,0,0,,{\fad(40,0)}400 dólares de
+Dialogue: 0,0:02:40.26,0:02:40.74,Cap,,0,0,0,,{\fad(40,0)}ManyChat
+Dialogue: 0,0:02:40.74,0:02:41.24,Cap,,0,0,0,,{\fad(40,0)}Si me vende
+Dialogue: 0,0:02:41.24,0:02:41.88,Cap,,0,0,0,,{\fad(40,0)}10 mil
+Dialogue: 0,0:02:41.88,0:02:42.56,Cap,,0,0,0,,{\fad(40,0)}Es poco
+Dialogue: 0,0:02:42.56,0:02:44.00,Cap,,0,0,0,,{\fad(40,0)}Pero 400 dólares
+Dialogue: 0,0:02:44.00,0:02:44.50,Cap,,0,0,0,,{\fad(40,0)}Si es solo
+Dialogue: 0,0:02:44.50,0:02:44.94,Cap,,0,0,0,,{\fad(40,0)}para enviar un
+Dialogue: 0,0:02:44.94,0:02:45.26,Cap,,0,0,0,,{\fad(40,0)}regalo
+Dialogue: 0,0:02:45.26,0:02:46.00,Cap,,0,0,0,,{\fad(40,0)}Es mucho
+Dialogue: 0,0:02:46.00,0:02:46.76,Cap,,0,0,0,,{\fad(40,0)}Entonces
+Dialogue: 0,0:02:46.76,0:02:47.74,Cap,,0,0,0,,{\fad(40,0)}revisen qué están
+Dialogue: 0,0:02:47.74,0:02:48.28,Cap,,0,0,0,,{\fad(40,0)}pagando
+Dialogue: 0,0:02:48.28,0:02:49.18,Cap,,0,0,0,,{\fad(40,0)}Si es solo
+Dialogue: 0,0:02:49.18,0:02:50.40,Cap,,0,0,0,,{\fad(40,0)}para hacer procesos
+Dialogue: 0,0:02:50.40,0:02:50.92,Cap,,0,0,0,,{\fad(40,0)}manuales
+Dialogue: 0,0:02:50.92,0:02:51.52,Cap,,0,0,0,,{\fad(40,0)}O cosas así
+Dialogue: 0,0:02:51.52,0:02:52.60,Cap,,0,0,0,,{\fad(40,0)}O si realmente
+Dialogue: 0,0:02:52.60,0:02:53.58,Cap,,0,0,0,,{\fad(40,0)}Las herramientas
+Dialogue: 0,0:02:53.58,0:02:54.66,Cap,,0,0,0,,{\fad(40,0)}Que ustedes vayan
+Dialogue: 0,0:02:54.66,0:02:55.26,Cap,,0,0,0,,{\fad(40,0)}a desarrollar
+Dialogue: 0,0:02:55.26,0:02:56.08,Cap,,0,0,0,,{\fad(40,0)}Tienen alguna
+Dialogue: 0,0:02:56.08,0:02:56.82,Cap,,0,0,0,,{\fad(40,0)}funcionalidad
+Dialogue: 0,0:02:56.82,0:02:57.78,Cap,,0,0,0,,{\fad(40,0)}Saber cuántos te
+Dialogue: 0,0:02:57.78,0:02:58.22,Cap,,0,0,0,,{\fad(40,0)}escriben
+Dialogue: 0,0:02:58.22,0:02:58.70,Cap,,0,0,0,,{\fad(40,0)}De esos que
+Dialogue: 0,0:02:58.70,0:02:59.44,Cap,,0,0,0,,{\fad(40,0)}te escribieron esta
+Dialogue: 0,0:02:59.44,0:02:59.86,Cap,,0,0,0,,{\fad(40,0)}semana
+Dialogue: 0,0:02:59.86,0:03:00.98,Cap,,0,0,0,,{\fad(40,0)}Cuántos agendan Y
+Dialogue: 0,0:03:00.98,0:03:02.16,Cap,,0,0,0,,{\fad(40,0)}cuántos realmente te
+Dialogue: 0,0:03:02.16,0:03:02.66,Cap,,0,0,0,,{\fad(40,0)}compran
+Dialogue: 0,0:03:02.66,0:03:03.66,Cap,,0,0,0,,{\fad(40,0)}Es muy
+Dialogue: 0,0:03:03.66,0:03:05.26,Cap,,0,0,0,,{\fad(40,0)}muy importante eso
+Dialogue: 0,0:03:05.26,0:03:05.86,Cap,,0,0,0,,{\fad(40,0)}Ahí les dejo
+Dialogue: 0,0:03:05.86,0:03:06.04,Cap,,0,0,0,,{\fad(40,0)}esto
+Dialogue: 0,0:03:06.04,0:03:06.10,Cap,,0,0,0,,{\fad(40,0)}¡Gracias!
+Dialogue: 0,0:03:06.10,0:03:06.86,Cap,,0,0,0,,{\fad(40,0)}¡Gracias!
