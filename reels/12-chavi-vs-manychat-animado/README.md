@@ -8,3 +8,4 @@ Estilo del referente @ramiro.cubria: fondo crema con bokeh, personaje chibi de J
 - Imágenes: nano-banana-pro (poses y escenas), recraft remove-background.
 - Master -14 LUFS.
 - v2: las dos menciones de ManyChat se regeneraron con la grafía "Menichat" (así suena en español) y se empalmaron sobre la toma original; el texto en pantalla sigue diciendo ManyChat.
+- v3: escena "vomito" (nano-banana-pro + Kling 2.6 i2v, fondo blanco con mix-blend multiply), paleta más viva, logo de Claude animado, confeti, cursor con clic, acentos en Instrument Serif itálica y subtítulo por frase con la siguiente palabra en gris (como el referente).
