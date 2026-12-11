@@ -1,6 +1,6 @@
 import json,re
 W=json.load(open('/home/user/v8/cw.json')); W=W['words'] if isinstance(W,dict) else W
-FIX={'Xavi':'AIVI','Cloud':'Claude','meta':'Meta','dañar':'banear','Escriban':'Escribieron','Ey':'Hey'}
+FIX={'Chavi':'Chavi','Cloud':'Claude','meta':'Meta','dañar':'banear','Escriban':'Escribieron','Ey':'Hey'}
 j=[]
 for x in W:
     t=x['w']; base=t.rstrip('.,?'); 
@@ -13,7 +13,7 @@ def pf(a,b):
         if [x[0] for x in j[k:k+n]]==a:
             for m in range(n): j[k+m][0]=b[m]
 pf(['¿Van','esto?'],['Vean','esto.']); pf(['Esto','de','acá'],['Este','de','acá']); pf(['revisen','Que','están'],['revisen','qué','están'])
-PROPER={'ManyChat','AIVI','Claude','Meta','Regalo','Perfil'}
+PROPER={'ManyChat','Chavi','Claude','Meta','Regalo','Perfil'}
 G=[];cur=[]
 for t,s,e in j:
     base=re.sub(r'^[¿¡]','',t).rstrip('.,?!')
