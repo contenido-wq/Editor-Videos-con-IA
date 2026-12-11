@@ -130,3 +130,33 @@ Referencia: reel vertical de 64 s, talking head de negocios en oficina oscura + 
 - Música: cama suave casi imperceptible (pausas ~-33 dB), la voz al frente. SFX mínimos: pop en props, tecleo en el post-it.
 
 **Qué pedir a Jhei para este estilo:** video a cámara vertical en su oficina o set oscuro, más 4–8 tomas cortas de B-roll suyas (escribiendo, en reunión, frente a pizarra, caminando, revisando el celular).
+
+## 10. "Personaje animado + tarjetas" (formato aprobado por Jhei, ej. reels/12-chavi-vs-manychat-animado)
+
+Reel sin cámara: caricatura chibi de Jhei narrando con su voz clonada sobre tarjetas de interfaz. Referente: @ramiro.cubria "Le di a Claude el control de mi Instagram 30 días". Plantilla lista en `plantillas/personaje-animado/Reel.tsx` (copiar, cambiar `SC`, las escenas y `words.json`).
+
+**Personaje**
+- Versión B (tatuajes en ambas manos): `personajes/jhei_caricatura_B_base.png` y `_poses.png`. Nuevas poses con `nano-banana-pro` pasando la hoja de poses + una pose como `image_input`, fondo blanco puro, 1:1, 2K.
+- Poses fijas recortadas con `recraft/remove-background`. Para que el muñeco se MUEVA (cancelar con el dedo, vomitar, etc.): `kling-2.6/image-to-video` sobre la pose con fondo blanco, y luego:
+  - Si queda sobre fondo crema → `mixBlendMode: 'multiply'`.
+  - Si queda encima de colores (botones) → `colorkey=0xFFFFFF:0.12:0.06` a WebM VP9 `yuva420p` y `<OffthreadVideo transparent>`. Nunca multiply sobre colores: tiñe la piel.
+  - Sincronizar el momento clave del clip con la palabra usando `startFrom` y `playbackRate`, mirando una hoja de cuadros (fps=6, tile).
+- Gags exagerados funcionan (ej.: vomitar billetes cuando dice el precio caro). Úsalos en el dolor.
+
+**Voz**
+- Clon de Jhei en ElevenLabs (`dY6cO2NALKfkIeJtSrj5`, eleven_v4, stability 0.5, similarity 0.85). Escribir fonético lo que pronuncia mal: ManyChat → "Menichat".
+- Para cambiar una frase: regenerar solo esa frase y empalmarla en una pausa entre oraciones; corregir los tiempos (`words.json`) sumando el desfase.
+- REGLA: empalmar siempre desde el MP3/WAV original de ElevenLabs, nunca desde el WAV a 16 kHz hecho para Whisper (suena a radio). Verificar agudos (>10 kHz) parejos en varios puntos.
+
+**Diseño**
+- Fondo crema `#F6E8DA` con bokeh naranja/rosa/violeta difuminado y retícula de puntos. Colores VIVOS: naranja `#FF6A2B`, rosa `#FF3E8A`, violeta `#7556F0`, aqua `#14CFB5`, verde `#16B364`, amarillo `#FFC21A`.
+- Tarjetas blancas redondeadas (r 40) que entran con resorte; la que sale se desenfoca. Mascota de la marca asomada en la esquina superior derecha.
+- Inter 800–900 para titulares + acentos en Instrument Serif itálica de color ("al mes", "vende.", "básico").
+- Subtítulo por frase (máx. 4 palabras) a y≈1500: lo dicho en negro y la próxima palabra en gris.
+- Micro-animaciones obligatorias: contadores que suben, tachados, sellos (CANCELADA), stickers inclinados (¡Pago recibido!, 24/7, Aprobada por Meta), confeti en cada logro, cursor/dedo que hace clic, "escribiendo…" en chats, logo de Claude animado (rayos que giran y laten) cuando se menciona Claude.
+- Escenas con el personaje dentro de una ilustración (trabajando, durmiendo, caminando) generadas con nano-banana-pro 4:3.
+- Cierre: miniaturas en abanico arriba, tarjeta "Comenta «PALABRA»" con la palabra escribiéndose letra por letra y el personaje saludando DEBAJO (nunca tapar su cara).
+
+**Estructura del guion (45–60 s)**: gancho con acción (cancelé X) → dolor con número (cuánto costaba) → giro (lo construí con IA) → demo en tarjetas (chat, panel) → qué más hace (vende, 24/7) → prueba con números → antes/después de precio → validación (Meta) → CTA con palabra clave.
+
+**QA**: hoja de cuadros con `overflow.mjs` en cada escena; revisar que nada tape la cara ni el subtítulo; master a -14 LUFS.
