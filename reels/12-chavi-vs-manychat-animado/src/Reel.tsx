@@ -128,7 +128,7 @@ const Scene: React.FC<{k: number; fr: number}> = ({k, fr}) => {
   const a = sceneStart(k);
   if (id === 'cancel') {
     const click = ws(1) + 2;
-    const st = sp(fr, ws(3), 9, 200);
+    const st = sp(fr, click + 3, 9, 200);
     return (
       <>
         <Card fr={fr} at={a} w={780} top={180} h={820}>
@@ -143,9 +143,8 @@ const Scene: React.FC<{k: number; fr: number}> = ({k, fr}) => {
           <div style={{position: 'absolute', left: '50%', top: 330, transform: `translate(-50%,-50%) rotate(-12deg) scale(${1.7 - 0.7 * st})`, opacity: st, border: `9px solid ${C.red}`, color: C.red,
             fontWeight: 900, fontSize: 100, padding: '4px 34px', borderRadius: 18, background: 'rgba(255,253,251,0.9)', zIndex: 4}}>CANCELADA</div>
         </Card>
-        <Cursor fr={fr} at={a + 4} from={[900, 1250]} to={[560, 930]} click={click} />
-        <Confetti fr={fr} at={ws(3)} x={540} y={510} n={30} />
-        <Char fr={fr} at={a + 6} pose="celular" x={20} y={1000} h={430} />
+                <Confetti fr={fr} at={click + 3} x={540} y={510} n={30} />
+        <div style={{position: 'absolute', left: 580, top: 594, width: 600, height: 600, zIndex: 8, opacity: interpolate(fr, [0, 4], [0, 1], clamp), filter: 'drop-shadow(0 14px 14px rgba(90,60,40,0.18))'}}><OffthreadVideo transparent src={staticFile('click.webm')} muted startFrom={39} playbackRate={0.85} style={{width: 600, height: 600}} /></div>
       </>
     );
   }
@@ -482,7 +481,7 @@ export const Reel: React.FC = () => {
       {SC.slice(1).map(([w], i) => (
         <Sequence key={i} from={Math.max(0, ws(w) - 6)} durationInFrames={30}><Audio src={staticFile('whoosh.wav')} volume={0.06} /></Sequence>
       ))}
-      {[ws(3), ws(13), ws(35), ws(38), ws(61) + 4, ws(144), ws(150), ws(155), ws(159) + 6].map((at, i) => (
+      {[ws(1) + 5, ws(13), ws(35), ws(38), ws(61) + 4, ws(144), ws(150), ws(155), ws(159) + 6].map((at, i) => (
         <Sequence key={'p' + i} from={at} durationInFrames={30}><Audio src={staticFile('pop.wav')} volume={0.12} /></Sequence>
       ))}
     </AbsoluteFill>
