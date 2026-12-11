@@ -7,3 +7,4 @@ Estilo del referente @ramiro.cubria: fondo crema con bokeh, personaje chibi de J
 - Whisper escribe "Xavi"/"Manichat"; el subtítulo los corrige a Chavi/ManyChat.
 - Imágenes: nano-banana-pro (poses y escenas), recraft remove-background.
 - Master -14 LUFS.
+- v2: las dos menciones de ManyChat se regeneraron con la grafía "Menichat" (así suena en español) y se empalmaron sobre la toma original; el texto en pantalla sigue diciendo ManyChat.

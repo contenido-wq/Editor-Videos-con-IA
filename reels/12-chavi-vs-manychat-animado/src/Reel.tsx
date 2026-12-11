@@ -275,7 +275,7 @@ const Scene: React.FC<{k: number; fr: number}> = ({k, fr}) => {
 };
 
 /* ---------- subtítulo de una palabra ---------- */
-const fixWord = (w: string) => w.replace(/Manichat/g, 'ManyChat').replace(/Xavi/g, 'Chavi').replace(/^meta/, 'Meta').replace(/[.,]$/, '');
+const fixWord = (w: string) => w.replace(/Manichat|Menichat/g, 'ManyChat').replace(/Xavi/g, 'Chavi').replace(/^meta/, 'Meta').replace(/[.,]$/, '');
 const Word: React.FC<{fr: number}> = ({fr}) => {
   let i = -1;
   for (let k = 0; k < W.length; k++) if (ws(k) - 1 <= fr) i = k;
