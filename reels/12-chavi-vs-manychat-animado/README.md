@@ -1,0 +1,9 @@
+# Chavi vs ManyChat (animado)
+
+Estilo del referente @ramiro.cubria: fondo crema con bokeh, personaje chibi de Jhei (opción B, tatuajes en ambas manos), tarjetas de interfaz y una palabra de subtítulo.
+
+- Voz: clon de Jhei en ElevenLabs (eleven_v4), guion en `voz/guion.txt`.
+- Escenas por índice de palabra (`SC` en `src/Reel.tsx`): cancelación → factura US$400 → "¿tan básico?" → Claude Code → chat de IG → de noche → panel "Hoy" → 2.000/1.900 → US$400 → US$20 → aprobada por Meta → Comenta CHAVI.
+- Whisper escribe "Xavi"/"Manichat"; el subtítulo los corrige a Chavi/ManyChat.
+- Imágenes: nano-banana-pro (poses y escenas), recraft remove-background.
+- Master -14 LUFS.
