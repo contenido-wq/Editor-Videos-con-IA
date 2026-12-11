@@ -4,7 +4,7 @@ import data from './words.json';
 
 const FPS = 30;
 const W = data as {w: string; start: number; end: number}[];
-export const DURATION = Math.ceil(48.4 * FPS);
+export const DURATION = Math.ceil(58.1 * FPS);
 const ws = (i: number) => Math.round((W[i].start / 1000) * FPS);
 const clamp = {extrapolateLeft: 'clamp' as const, extrapolateRight: 'clamp' as const};
 const sp = (fr: number, at: number, d = 12, s = 160) => (fr < at ? 0 : spring({frame: fr - at, fps: FPS, config: {damping: d, stiffness: s, mass: 0.7}}));
@@ -27,8 +27,8 @@ const FONTS = `
 @font-face{font-family:'JetBrains Mono';font-weight:500;src:url(${staticFile('fonts/JetBrainsMono_500.woff2')}) format('woff2')}`;
 
 const SC: [number, string][] = [
-  [0, 'cancel'], [10, 'vomito'], [24, 'caro'], [32, 'terminal'], [45, 'chat'], [64, 'noche'], [78, 'panel'],
-  [105, 'stats'], [120, 'precio'], [126, 'meta'], [133, 'cta'],
+  [0, 'cancel'], [10, 'vomito'], [24, 'caro'], [32, 'terminal'], [45, 'chat'], [64, 'vende'], [89, 'noche'], [103, 'panel'],
+  [130, 'stats'], [145, 'precio'], [151, 'meta'], [158, 'cta'],
 ];
 const sceneStart = (k: number) => ws(SC[k][0]) - 3;
 
@@ -256,14 +256,47 @@ const Scene: React.FC<{k: number; fr: number}> = ({k, fr}) => {
       </>
     );
   }
+  if (id === 'vende') {
+    const strike = interpolate(fr, [ws(72), ws(72) + 8], [0, 1], clamp);
+    const big = sp(fr, ws(74) - 2, 8, 200);
+    const items: [string, number, string][] = [['Presenta tu oferta', ws(76), C.violet], ['Responde las objeciones', ws(79), C.pink], ['Cobra ahí mismo en el chat', ws(83), C.green]];
+    return (
+      <>
+        <Card fr={fr} at={a} top={190} w={900} h={800} pad={46}>
+          <div style={{display: 'flex', alignItems: 'center', gap: 16, fontSize: 46, fontWeight: 800, color: C.ink}}>
+            <span style={{position: 'relative'}}>No es un bot que solo manda 📄
+              <div style={{position: 'absolute', left: -6, top: '52%', height: 8, width: `${strike * 104}%`, background: C.red, borderRadius: 4, transform: 'rotate(-3deg)'}} /></span>
+          </div>
+          <div style={{marginTop: 26, fontSize: 130, fontWeight: 900, letterSpacing: '-0.03em', lineHeight: 1, transform: `scale(${big})`, transformOrigin: '0 50%', opacity: big}}>
+            Chavi <Serif color={C.green} size={150}>vende.</Serif>
+          </div>
+          <div style={{display: 'grid', gap: 22, marginTop: 44}}>
+            {items.map(([t, at, col], i) => {
+              const s = sp(fr, at, 11, 220);
+              return (
+                <div key={i} style={{display: 'flex', alignItems: 'center', gap: 22, padding: '24px 28px', borderRadius: 26, background: col + '14', border: `3px solid ${col}`, fontSize: 40, fontWeight: 800,
+                  transform: `translateX(${(1 - s) * 160}px)`, opacity: s}}>
+                  <span style={{width: 56, height: 56, borderRadius: 28, background: col, color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 32}}>✓</span>{t}
+                </div>
+              );
+            })}
+          </div>
+        </Card>
+        <Sticker fr={fr} at={ws(84)} x={540} y={930} rot={-6} bg={C.green} color="#fff">💰 ¡Pago recibido!</Sticker>
+        <Confetti fr={fr} at={ws(74)} x={420} y={470} n={40} />
+        <Confetti fr={fr} at={ws(84)} x={760} y={970} n={44} />
+        <Char fr={fr} at={a + 6} pose="senala" x={20} y={1060} h={420} />
+      </>
+    );
+  }
   if (id === 'noche') {
-    const n1 = sp(fr, ws(65), 11, 220), n2 = sp(fr, ws(75), 11, 220);
+    const n1 = sp(fr, ws(90), 11, 220), n2 = sp(fr, ws(100), 11, 220);
     return (
       <>
         <Card fr={fr} at={a} top={180} w={880} h={660} pad={0}>
           <Img src={staticFile('img/s_durmiendo.png')} style={{width: '100%', height: '100%', objectFit: 'cover', borderRadius: 38}} />
           <div style={{position: 'absolute', left: 24, top: 24, background: '#1C1A1F', color: '#fff', fontFamily: MONO, fontSize: 28, padding: '8px 18px', borderRadius: 12}}>03:12 · durmiendo</div>
-          <Sticker fr={fr} at={ws(68)} x={640} y={-40} rot={8} bg={C.violet} color="#fff">24/7</Sticker>
+          <Sticker fr={fr} at={ws(93)} x={640} y={-40} rot={8} bg={C.violet} color="#fff">24/7</Sticker>
         </Card>
         <div style={{position: 'absolute', left: 100, right: 100, top: 900, display: 'grid', gap: 22, fontFamily: F, zIndex: 7}}>
           {[['Chavi respondió en segundos', n1, C.aqua], ['Seguimiento enviado', n2, C.pink]].map(([t, s, col]: any, i) => (
@@ -278,9 +311,9 @@ const Scene: React.FC<{k: number; fr: number}> = ({k, fr}) => {
   }
   if (id === 'panel') {
     const rows: [string, string, string, number, string][] = [
-      ['LM', 'Laura M.', 'Nueva · llegó por un comentario', ws(85), C.aqua],
-      ['CR', 'Carlos R.', 'Compró el taller', ws(88), C.green],
-      ['DP', 'Diana P.', 'Lista para pagar · escríbele hoy', ws(94), C.orange],
+      ['LM', 'Laura M.', 'Nueva · llegó por un comentario', ws(110), C.aqua],
+      ['CR', 'Carlos R.', 'Compró el taller', ws(113), C.green],
+      ['DP', 'Diana P.', 'Lista para pagar · escríbele hoy', ws(119), C.orange],
     ];
     return (
       <>
@@ -301,31 +334,31 @@ const Scene: React.FC<{k: number; fr: number}> = ({k, fr}) => {
             })}
           </div>
         </Card>
-        <Cursor fr={fr} at={ws(94) - 4} from={[950, 1300]} to={[700, 800]} click={ws(102)} />
+        <Cursor fr={fr} at={ws(119) - 4} from={[950, 1300]} to={[700, 800]} click={ws(127)} />
         <Char fr={fr} at={a + 6} pose="senala" x={30} y={1010} h={420} />
       </>
     );
   }
   if (id === 'stats') {
-    const p = interpolate(fr, [ws(116), ws(116) + 24], [0, 0.95], {...clamp, easing: Easing.out(Easing.cubic)});
+    const p = interpolate(fr, [ws(141), ws(141) + 24], [0, 0.95], {...clamp, easing: Easing.out(Easing.cubic)});
     return (
       <>
         <Card fr={fr} at={a} top={230} w={880} h={800} pad={50}>
           <div style={{display: 'flex', alignItems: 'center', gap: 14}}><div style={{width: 46, height: 46, borderRadius: 14, background: 'linear-gradient(45deg,#FEDA75,#FA7E1E,#D62976,#962FBF)'}} /><span style={{fontSize: 34, fontWeight: 800}}>Un solo <Serif size={44}>recurso</Serif></span></div>
           <div style={{marginTop: 34, fontSize: 34, fontWeight: 700, color: C.muted}}>Me escribieron</div>
-          <Count fr={fr} at={ws(110)} to={2000} size={170} />
+          <Count fr={fr} at={ws(135)} to={2000} size={170} />
           <div style={{marginTop: 6, fontSize: 34, fontWeight: 700, color: C.muted}}>Les llegó</div>
-          <Count fr={fr} at={ws(116)} to={1900} size={170} color={C.green} />
+          <Count fr={fr} at={ws(141)} to={1900} size={170} color={C.green} />
           <div style={{marginTop: 26, height: 28, borderRadius: 14, background: '#F1E6DB'}}><div style={{width: `${p * 100}%`, height: '100%', borderRadius: 14, background: 'linear-gradient(90deg,#FF6A2B,#FF3E8A,#7556F0,#14CFB5)'}} /></div>
         </Card>
-        <Sticker fr={fr} at={ws(119)} x={640} y={180} rot={8} bg={C.green} color="#fff">95% ✓</Sticker>
-        <Confetti fr={fr} at={ws(119)} x={760} y={260} n={36} />
+        <Sticker fr={fr} at={ws(144)} x={640} y={180} rot={8} bg={C.green} color="#fff">95% ✓</Sticker>
+        <Confetti fr={fr} at={ws(144)} x={760} y={260} n={36} />
       </>
     );
   }
   if (id === 'precio') {
-    const strike = interpolate(fr, [ws(123), ws(123) + 8], [0, 1], clamp);
-    const s20 = sp(fr, ws(125) - 2, 8, 200);
+    const strike = interpolate(fr, [ws(148), ws(148) + 8], [0, 1], clamp);
+    const s20 = sp(fr, ws(150) - 2, 8, 200);
     return (
       <>
         <Card fr={fr} at={a} top={240} w={840} h={640} pad={50}>
@@ -335,13 +368,13 @@ const Scene: React.FC<{k: number; fr: number}> = ({k, fr}) => {
           <div style={{fontSize: 36, color: C.muted, fontWeight: 700, marginTop: 16}}>Ahora · <Serif color={C.violet} size={44}>Chavi</Serif></div>
           <div style={{fontSize: 200, fontWeight: 900, color: C.green, transform: `scale(${s20})`, transformOrigin: '0 60%', opacity: s20, lineHeight: 1}}>US$20</div>
         </Card>
-        <Confetti fr={fr} at={ws(125)} x={400} y={760} n={50} />
+        <Confetti fr={fr} at={ws(150)} x={400} y={760} n={50} />
         <Char fr={fr} at={a + 4} pose="senala" x={640} y={940} h={460} />
       </>
     );
   }
   if (id === 'meta') {
-    const s = sp(fr, ws(130) - 2, 9, 200);
+    const s = sp(fr, ws(155) - 2, 9, 200);
     return (
       <>
         <Card fr={fr} at={a} top={200} w={880} h={660} pad={0}>
@@ -350,24 +383,24 @@ const Scene: React.FC<{k: number; fr: number}> = ({k, fr}) => {
         <div style={{position: 'absolute', left: 0, right: 0, top: 920, display: 'flex', justifyContent: 'center', zIndex: 7}}>
           <div style={{background: 'linear-gradient(135deg,#0866FF,#00B2FF)', borderRadius: 999, padding: '24px 48px', fontFamily: F, fontWeight: 900, fontSize: 52, color: '#fff', transform: `scale(${s}) rotate(${(1 - s) * -10}deg)`, boxShadow: '0 18px 40px rgba(8,102,255,0.35)'}}>✓ Aprobada por Meta</div>
         </div>
-        <Confetti fr={fr} at={ws(130)} x={540} y={960} n={40} />
+        <Confetti fr={fr} at={ws(155)} x={540} y={960} n={40} />
       </>
     );
   }
   // cta
-  const s = sp(fr, ws(133) - 2, 9, 180);
+  const s = sp(fr, ws(158) - 2, 9, 180);
   const word = 'CHAVI';
-  const typed = Math.max(0, Math.min(word.length, Math.floor((fr - ws(134) + 4) / 2)));
+  const typed = Math.max(0, Math.min(word.length, Math.floor((fr - ws(159) + 4) / 2)));
   const thumbs = ['s_trabajando', 's_durmiendo', 's_caminando'];
   return (
     <>
       {thumbs.map((t, i) => {
         const ts = sp(fr, a + 4 + i * 4, 10, 200);
-        return <Img key={t} src={staticFile(`img/${t}.png`)} style={{position: 'absolute', left: 150 + i * 260, top: 330 + Math.abs(i - 1) * 30, width: 280, height: 360, objectFit: 'cover', borderRadius: 26,
+        return <Img key={t} src={staticFile(`img/${t}.png`)} style={{position: 'absolute', left: 150 + i * 260, top: 150 + Math.abs(i - 1) * 30, width: 280, height: 360, objectFit: 'cover', borderRadius: 26,
           border: '6px solid #fff', boxShadow: '0 16px 36px rgba(0,0,0,.18)', transform: `rotate(${(i - 1) * 8}deg) scale(${ts}) translateY(${Math.sin(fr / 10 + i) * 6}px)`, zIndex: 2}} />;
       })}
-      <Char fr={fr} at={a + 8} pose="saluda" x={330} y={1110} h={440} />
-      <div style={{position: 'absolute', left: 90, right: 90, top: 760, background: C.card, borderRadius: 44, padding: '50px 40px', textAlign: 'center', fontFamily: F, boxShadow: '0 30px 80px rgba(200,90,40,0.22)',
+      <Char fr={fr} at={a + 8} pose="saluda" x={320} y={1090} h={470} />
+      <div style={{position: 'absolute', left: 90, right: 90, top: 590, background: C.card, borderRadius: 44, padding: '50px 40px', textAlign: 'center', fontFamily: F, boxShadow: '0 30px 80px rgba(200,90,40,0.22)',
         transform: `scale(${s}) rotate(-2deg)`, opacity: s, zIndex: 7}}>
         <Img src={staticFile('img/mascota-3d.png')} style={{position: 'absolute', right: -30, top: -70, width: 140, transform: `rotate(${Math.sin(fr / 12) * 10}deg)`}} />
         <div style={{fontSize: 76, fontWeight: 900, color: C.ink}}>Comenta</div>
@@ -375,7 +408,7 @@ const Scene: React.FC<{k: number; fr: number}> = ({k, fr}) => {
           transform: `scale(${1 + 0.03 * Math.sin(fr / 5)})`, boxShadow: '0 18px 40px rgba(117,86,240,.4)', minWidth: 420}}>“{word.slice(0, typed)}{typed < word.length && Math.floor(fr / 6) % 2 ? '|' : ''}”</div>
         <div style={{marginTop: 22, fontSize: 40, color: C.muted, fontWeight: 600}}>y te cuento <Serif size={52}>cómo lo construí</Serif></div>
       </div>
-      <Confetti fr={fr} at={ws(134) + 6} x={540} y={900} n={50} />
+      <Confetti fr={fr} at={ws(159) + 6} x={540} y={760} n={50} />
     </>
   );
 };
@@ -403,7 +436,7 @@ const PHR: number[][] = (() => {
 const Caption: React.FC<{fr: number}> = ({fr}) => {
   let cur = -1;
   for (let i = 0; i < W.length; i++) if (ws(i) - 1 <= fr) cur = i;
-  if (cur < 0 || cur >= 133) return null;
+  if (cur < 0 || cur >= 158) return null;
   const ph = PHR.find((p) => p[p.length - 1] >= cur);
   if (!ph) return null;
   const ps = ws(ph[0]) - 1;
@@ -449,7 +482,7 @@ export const Reel: React.FC = () => {
       {SC.slice(1).map(([w], i) => (
         <Sequence key={i} from={Math.max(0, ws(w) - 6)} durationInFrames={30}><Audio src={staticFile('whoosh.wav')} volume={0.06} /></Sequence>
       ))}
-      {[ws(3), ws(13), ws(35), ws(38), ws(61) + 4, ws(119), ws(125), ws(130), ws(134) + 6].map((at, i) => (
+      {[ws(3), ws(13), ws(35), ws(38), ws(61) + 4, ws(144), ws(150), ws(155), ws(159) + 6].map((at, i) => (
         <Sequence key={'p' + i} from={at} durationInFrames={30}><Audio src={staticFile('pop.wav')} volume={0.12} /></Sequence>
       ))}
     </AbsoluteFill>

@@ -1,10 +1,10 @@
-Cancelé ManyChat y construí mi propia herramienta con inteligencia artificial.
+Cancelé Menichat y construí mi propia herramienta con inteligencia artificial.
 
-ManyChat me cobraba cuatrocientos dólares al mes por responder palabras clave y enviar recursos. Me pareció demasiado caro para algo tan básico.
+Menichat me cobraba cuatrocientos dólares al mes por responder palabras clave y enviar recursos. Me pareció demasiado caro para algo tan básico.
 
 Así que con Claude construí a Chavi.
 
-Chavi no solo envía el recurso. Conversa con cada persona que comenta, le pregunta qué necesita y la lleva paso a paso hasta la venta.
+Chavi no solo envía el recurso. Conversa con cada persona que comenta, le pregunta qué necesita y la lleva paso a paso hasta la venta. Y ojo, no es un bot que solo manda recursos. Chavi vende. Presenta tu oferta, responde las objeciones y cobra ahí mismo en el chat.
 
 Responde en segundos, las veinticuatro horas, y si alguien no contesta, le hace seguimiento.
 
