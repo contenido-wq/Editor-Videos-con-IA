@@ -15,7 +15,7 @@ Ejemplo aprobado: `reels/12-chavi-vs-manychat-animado` (v6). Plantilla: `plantil
 5. **QA** con hoja de cuadros, render, `loudnorm=I=-14:TP=-1.5:LRA=11`, entregar y guardar en `reels/N-nombre`.
 
 ## Personaje
-- Versión B de Jhei (tatuajes en ambas manos): `personajes/jhei_caricatura_B_base.png` y `jhei_caricatura_B_poses.png`.
+- Personaje vigente (v2, aprobado): pantalón negro recto + Nike Air Force 1 NEGROS, camiseta negra, tatuajes en ambas manos → `personajes/v2_af1_negros/` (frente, hoja de poses y poses recortadas p_*.png). La versión anterior con shorts está en `personajes/jhei_caricatura_B_*`.
 - Pose nueva: kie `nano-banana-pro`, `image_input` = hoja de poses + una pose, prompt "Same exact cartoon chibi character… plain pure white background", 1:1, 2K. Generar 2 y elegir.
 - Pose quieta: `recraft/remove-background`.
 - Muñeco en movimiento (clic, vomitar, saludar…): `kling-2.6/image-to-video` (5 s, sound false) sobre la pose con fondo blanco.
@@ -29,6 +29,10 @@ Ejemplo aprobado: `reels/12-chavi-vs-manychat-animado` (v6). Plantilla: `plantil
 - Escribir fonético lo que pronuncia mal (ManyChat → "Menichat"); en pantalla va bien escrito.
 - Cambiar una frase: regenerar solo esa frase, empalmar en una pausa entre oraciones y sumar el desfase a los tiempos.
 - REGLA: empalmar siempre desde el MP3 original, nunca desde el WAV de 16 kHz para Whisper (suena a radio). Comprobar agudos (>10 kHz) parejos en varios puntos.
+
+## Palabra clave del CTA
+- Usar palabras RARAS que no tengan que ver con el tema del video (ej.: PEPINO, LOCO, MANGO, PATO), cortas y que el autocorrector no cambie. Nunca la palabra obvia del tema.
+- SIEMPRE dar al usuario un listado de 8–10 opciones así para elegir, con la recomendada primero.
 
 ## Diseño
 - Fondo crema `#F6E8DA`, bokeh naranja/rosa/violeta difuminado, retícula de puntos.
