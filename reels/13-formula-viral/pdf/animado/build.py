@@ -186,7 +186,7 @@ html,body{{background:{C['bg']};-webkit-print-color-adjust:exact;print-color-adj
 body{{font-family:Inter,sans-serif;color:{C['ink']};width:720px}}
 .page{{position:relative;width:720px;padding:46px 44px 44px;background:{C['bg']};overflow:hidden;break-after:page}}
 .page>*{{position:relative;z-index:1}}
-.bok{{position:absolute!important;z-index:0!important;border-radius:50%;filter:blur(2px)}}
+.bok{{position:absolute!important;z-index:0!important;border-radius:50%}}
 .b1{{width:260px;height:260px;right:-80px;top:-70px;background:radial-gradient(circle,#FFD3B8 0,rgba(255,211,184,0) 70%)}}
 .b2{{width:320px;height:320px;left:-140px;top:42%;background:radial-gradient(circle,#F9D7E6 0,rgba(249,215,230,0) 70%)}}
 .b3{{width:220px;height:220px;right:-40px;bottom:-60px;background:radial-gradient(circle,#DCD5FF 0,rgba(220,213,255,0) 70%)}}
@@ -202,7 +202,7 @@ b{{font-weight:800}}
 h1{{font-weight:900;font-size:44px;line-height:1.02;letter-spacing:-.02em}}
 h1 .em{{font-size:52px;display:block;line-height:1}}
 .lede{{font-size:17px;line-height:1.45;color:{C['muted']};margin-top:12px;font-weight:500}}
-.pose{{flex:none;filter:drop-shadow(0 8px 0 rgba(23,20,28,.10));margin-bottom:-6px}}
+.pose{{flex:none;margin-bottom:-6px}}
 /* listas */
 .num{{list-style:none;display:flex;flex-direction:column;gap:12px}}
 .num li{{display:flex;gap:14px;align-items:flex-start;font-size:16.5px;line-height:1.4}}
@@ -234,7 +234,7 @@ h1 .em{{font-size:52px;display:block;line-height:1}}
 .cv-s{{font-size:18px;line-height:1.45;color:{C['muted']};margin:16px 0 4px;font-weight:500;max-width:600px}}
 .cv-art{{position:relative;height:430px;margin:6px 0 20px}}
 .cv-art .wheel{{position:absolute;right:-10px;top:20px}}
-.robo{{position:absolute;left:20px;bottom:0;height:420px;filter:drop-shadow(0 10px 0 rgba(23,20,28,.12))}}
+.robo{{position:absolute;left:20px;bottom:0;height:420px;}}
 .tag{{position:absolute;font-weight:900;font-size:16px;padding:8px 14px;border-radius:12px;border:2.5px solid {C['ink']};box-shadow:3px 3px 0 {C['ink']}}}
 .t1{{left:250px;top:24px;transform:rotate(-6deg)}}
 .how{{padding:20px 24px}}
@@ -280,7 +280,7 @@ h1 .em{{font-size:52px;display:block;line-height:1}}
 .final{{text-align:center;padding-top:30px}}
 .whole{{position:absolute!important;inset:0;z-index:5!important}}
 .fin-art{{position:relative;height:330px;margin-bottom:14px}}
-.fin-art img{{height:330px;filter:drop-shadow(0 10px 0 rgba(23,20,28,.12))}}
+.fin-art img{{height:330px;}}
 .t2{{right:60px;top:40px;transform:rotate(5deg);color:#fff}}
 .fin-t{{font-weight:900;font-size:42px;line-height:1.05;letter-spacing:-.02em}}
 .fin-t .em{{display:block;font-size:56px}}
