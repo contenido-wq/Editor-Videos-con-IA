@@ -1,5 +1,5 @@
 import React from 'react';
-import {AbsoluteFill, Audio, Img, Sequence, interpolate, spring, staticFile, useCurrentFrame, Easing, random} from 'remotion';
+import {AbsoluteFill, Audio, Img, OffthreadVideo, Sequence, interpolate, spring, staticFile, useCurrentFrame, Easing, random} from 'remotion';
 import data from './words.json';
 
 const FPS = 30;
@@ -363,7 +363,12 @@ export const Reel: React.FC = () => {
         </div>
       )}
 
-      {st.kind !== 'flash' && <Pose fr={fr} pose={st.pose} at={stepStart(k)} x={poseX} y={poseY} h={st.kind === 'cta' ? 600 : st.kind === 'save' ? 430 : 420} />}
+      {st.kind === 'intro' && (
+        <div style={{position: 'absolute', left: 590, top: 1090, width: 560, height: 560, zIndex: 20, opacity: interpolate(fr, [0, 4], [0, 1], clamp), filter: 'drop-shadow(0 18px 16px rgba(90,60,40,0.2))'}}>
+          <OffthreadVideo transparent src={staticFile('robo.webm')} muted playbackRate={1.6} style={{width: 560, height: 560}} />
+        </div>
+      )}
+      {st.kind !== 'flash' && st.kind !== 'intro' && <Pose fr={fr} pose={st.pose} at={stepStart(k)} x={poseX} y={poseY} h={st.kind === 'cta' ? 600 : st.kind === 'save' ? 430 : 420} />}
       {st.kind === 'flash' && <Flash fr={fr} k={k} />}
 
       <Confetti fr={fr} at={ws(81)} x={540} y={900} n={40} />
