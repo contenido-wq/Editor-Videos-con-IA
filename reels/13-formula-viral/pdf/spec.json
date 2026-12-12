@@ -1,0 +1,315 @@
+{
+ "title": "La Fórmula de 8 Pasos para Contenido Viral",
+ "photo": "jhei.jpg",
+ "link": "https://jheitrujillo.com/pv-bio-ig/?utm_source=pdf&utm_medium=lead_magnet&utm_campaign=formula-viral-pepino",
+ "pages": [
+  {
+   "type": "cover",
+   "kicker": "Regalo · Comentaste PEPINO",
+   "title": "La Fórmula de 8 Pasos",
+   "title_italic": "para contenido viral",
+   "subtitle": "La estructura que uso para que la gente **vea el video hasta el final**, comente y te escriba. Cópiala, pégala en tu próximo guion y graba.",
+   "hero": {
+    "tag": "Fórmula viral / 8 pasos",
+    "pre": "Dejé de grabar sin estructura.",
+    "big": "Ahora cada video",
+    "italic": "sigue una fórmula.",
+    "side": [
+     "Más retención.",
+     "Más comentarios."
+    ],
+    "before": "Antes",
+    "after": "Después · Fórmula",
+    "arrow": "8 pasos",
+    "button": "Más recursos gratis →"
+   },
+   "blocks": [
+    {
+     "type": "numbered",
+     "items": [
+      "Lee el **mapa** de la página 2: son 8 piezas en orden.",
+      "Copia las **plantillas** de cada paso y cámbiale lo que está entre [corchetes].",
+      "Usa el **prompt final** para que la IA te arme el guion completo en 1 minuto."
+     ]
+    }
+   ]
+  },
+  {
+   "type": "content",
+   "kicker": "El mapa",
+   "title": "Las 8 piezas, ==en orden.==",
+   "lede": "Un video de 30 a 60 segundos. Cada pieza tiene un trabajo: si una falla, la gente se va.",
+   "blocks": [
+    {
+     "type": "table",
+     "cols": [
+      "Paso",
+      "Cuándo",
+      "Qué logra"
+     ],
+     "rows": [
+      [
+       "Gancho",
+       "0–3 s",
+       "Frena el scroll"
+      ],
+      [
+       "Promesa",
+       "3–6 s",
+       "Dice qué se va a llevar"
+      ],
+      [
+       "Valor 1",
+       "6–15 s",
+       "Primera prueba de que vale la pena"
+      ],
+      [
+       "Loop 1",
+       "1 frase",
+       "Evita que se vaya"
+      ],
+      [
+       "Valor 2",
+       "15–25 s",
+       "Sube el nivel"
+      ],
+      [
+       "Loop 2",
+       "1 frase",
+       "Abre la curiosidad otra vez"
+      ],
+      [
+       "Valor 3",
+       "25–40 s",
+       "El mejor dato, al final"
+      ],
+      [
+       "CTA",
+       "últimos 5 s",
+       "Comentario, guardado o venta"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "type": "content",
+   "kicker": "Paso 1 · Gancho",
+   "dot": true,
+   "title": "Frena el scroll en ==3 segundos.==",
+   "lede": "Lo primero que dices y lo primero que se ve. Si no genera curiosidad o choque, nada de lo demás importa.",
+   "blocks": [
+    {
+     "type": "prompt",
+     "chip": "Plantillas",
+     "label": "6 ganchos para copiar",
+     "code": "- Dejé de [hacer algo común] y pasó esto.\n- Nadie te dice esto sobre [tema].\n- Si [haces X], estás perdiendo [dinero/clientes/tiempo].\n- Gasté [cifra] en [cosa] para que tú no tengas que hacerlo.\n- Así [logré resultado] en [tiempo corto].\n- El error número 1 de [tu cliente ideal]."
+    },
+    {
+     "type": "tip",
+     "label": "Tu sello",
+     "text": "Acompaña el gancho con una **acción visual** en el primer segundo: cancelar algo, romper algo, mostrar un número grande. El ojo decide antes que el oído."
+    }
+   ]
+  },
+  {
+   "type": "content",
+   "kicker": "Paso 2 · Promesa",
+   "dot": true,
+   "title": "Dile qué se ==va a llevar.==",
+   "lede": "La promesa responde la pregunta que todos se hacen: ¿por qué sigo viendo esto?",
+   "blocks": [
+    {
+     "type": "prompt",
+     "chip": "Plantillas",
+     "label": "Promesas claras",
+     "code": "- En [30] segundos te muestro [resultado concreto].\n- Te voy a dar [3] [cosas] que puedes usar hoy.\n- Quédate hasta el final porque el [paso 3] es el que más [vende/funciona].\n- Te explico exactamente cómo [lo hice] para que lo copies."
+    },
+    {
+     "type": "done",
+     "label": "Listo cuando",
+     "text": "La persona sabe **cuántas cosas** va a recibir y **qué gana** con ellas. Nada de \"hoy vamos a hablar de...\"."
+    }
+   ]
+  },
+  {
+   "type": "content",
+   "kicker": "Pasos 3, 5 y 7 · Valor",
+   "dot": true,
+   "title": "Entrega valor ==en escalera.==",
+   "lede": "Tres entregas, de menor a mayor. El mejor dato va de último para que valga la pena quedarse.",
+   "blocks": [
+    {
+     "type": "numbered",
+     "items": [
+      "**Valor 1:** algo útil y fácil. Demuestra que no estás perdiendo su tiempo.",
+      "**Valor 2:** algo que no sabía. Aquí sube la retención.",
+      "**Valor 3:** tu mejor carta: el número, el truco, el resultado real."
+     ]
+    },
+    {
+     "type": "checklist",
+     "items": [
+      "Una idea por bloque, máximo **2 frases**.",
+      "Algo que se **vea**: una tarjeta, un número, un antes y después.",
+      "Habla de **resultados**, no de teoría."
+     ]
+    }
+   ]
+  },
+  {
+   "type": "content",
+   "kicker": "Pasos 4 y 6 · Loops",
+   "dot": true,
+   "title": "Abre un loop ==antes de que se vaya.==",
+   "lede": "Un loop es una frase que deja algo pendiente. El cerebro no soporta quedarse sin el final, entonces se queda.",
+   "blocks": [
+    {
+     "type": "snips",
+     "items": [
+      "Pero hay una cosa más...",
+      "Pero aquí es donde la mayoría se equivoca...",
+      "Y lo que viene ahora fue lo que cambió todo...",
+      "Esto funciona, pero no es lo más importante...",
+      "Espera, porque el último es el que más me ha hecho vender..."
+     ]
+    },
+    {
+     "type": "tip",
+     "label": "Si te atascas",
+     "text": "Pon el loop **justo antes** de cada valor, nunca después. Y cámbiale el ritmo: una pausa, un cambio de pantalla o un zoom hacen que se sienta."
+    }
+   ]
+  },
+  {
+   "type": "content",
+   "kicker": "Paso 8 · CTA",
+   "dot": true,
+   "title": "Pide ==una sola cosa.==",
+   "lede": "Comentar, guardar o escribirte. Una sola acción, clara y fácil de hacer en dos segundos.",
+   "blocks": [
+    {
+     "type": "prompt",
+     "chip": "Plantillas",
+     "label": "Llamados a la acción",
+     "code": "- Comenta [PALABRA] y te mando [recurso] por DM.\n- Guárdalo para cuando grabes tu próximo video.\n- Mándaselo a alguien que [tenga este problema].\n- Si quieres que lo haga por ti, escríbeme [PALABRA]."
+    },
+    {
+     "type": "tip",
+     "label": "Tu sello",
+     "text": "Usa una **palabra rara** que no tenga nada que ver con el video: PEPINO, MANGO, PATO, TACO. Es corta, el autocorrector no la cambia y la gente comenta por curiosidad."
+    }
+   ]
+  },
+  {
+   "type": "content",
+   "kicker": "Ejemplo completo",
+   "title": "Un guion con ==las 8 piezas.==",
+   "lede": "Tema de ejemplo: vender por WhatsApp. Cambia el tema y conserva la estructura.",
+   "blocks": [
+    {
+     "type": "table",
+     "cols": [
+      "Lo que dices",
+      "Pieza",
+      "En pantalla"
+     ],
+     "rows": [
+      [
+       "Perdí 20 ventas por responder tarde en WhatsApp.",
+       "Gancho",
+       "Chat con 20 mensajes sin leer"
+      ],
+      [
+       "Te doy 3 cambios que hice para no volver a perderlas.",
+       "Promesa",
+       "3 casillas vacías"
+      ],
+      [
+       "Respuesta automática en menos de un minuto.",
+       "Valor 1",
+       "Reloj: 00:45"
+      ],
+      [
+       "Pero hay una cosa más...",
+       "Loop 1",
+       "Pantalla oscura"
+      ],
+      [
+       "Preguntar qué necesita antes de dar el precio.",
+       "Valor 2",
+       "Burbuja de pregunta"
+      ],
+      [
+       "Pero aquí es donde la mayoría se equivoca...",
+       "Loop 2",
+       "Pantalla oscura"
+      ],
+      [
+       "Seguimiento a las 24 horas: ahí cerré la mitad.",
+       "Valor 3",
+       "Notificación de pago"
+      ],
+      [
+       "Comenta MANGO y te paso los mensajes.",
+       "CTA",
+       "Botón \"Comenta MANGO\""
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "type": "content",
+   "kicker": "Atajo con IA",
+   "title": "Que la IA te arme ==el guion.==",
+   "lede": "Pega esto en Claude o ChatGPT, llena los corchetes y tendrás tu guion listo para grabar.",
+   "blocks": [
+    {
+     "type": "prompt",
+     "chip": "Prompt",
+     "label": "Prompt de guion viral",
+     "code": "Eres mi guionista de reels. Escribe un guion de [40] segundos sobre [tema] para [cliente ideal], en español, con frases cortas y como si yo hablara.\n\nUsa esta estructura en orden y marca cada parte:\n- Gancho (máx. 3 segundos, que genere curiosidad o choque)\n- Promesa (qué se va a llevar y cuántas cosas)\n- Valor 1 (fácil y útil)\n- Loop 1 (frase que deja algo pendiente)\n- Valor 2 (algo que no sabía)\n- Loop 2\n- Valor 3 (mi mejor dato o resultado real: [dato])\n- CTA: \"Comenta [PALABRA RARA] y te mando [recurso]\"\n\nAl lado de cada parte sugiere qué mostrar en pantalla. Dame 3 opciones de gancho."
+    }
+   ]
+  },
+  {
+   "type": "content",
+   "kicker": "Antes de publicar",
+   "title": "Revisa estas ==7 cosas.==",
+   "blocks": [
+    {
+     "type": "checklist",
+     "items": [
+      "El gancho se entiende **sin sonido** (texto en pantalla).",
+      "La promesa dice **cuántas cosas** y qué gana.",
+      "Hay **2 loops** y van antes del valor 2 y del valor 3.",
+      "El mejor dato está **al final**, no al inicio.",
+      "Cada escena dura **menos de 4 segundos**.",
+      "El CTA pide **una sola acción** con una palabra rara.",
+      "Subtítulos grandes y nada tapado por los botones de Instagram."
+     ]
+    },
+    {
+     "type": "lede",
+     "text": "Fórmula adaptada de un reel de @peter.visuals y llevada al español con ejemplos propios."
+    }
+   ]
+  },
+  {
+   "type": "final",
+   "kicker": "Esto es solo el inicio",
+   "title": "¿Quieres que tus videos",
+   "title_italic": "también vendan?",
+   "text": "La fórmula te trae **vistas y comentarios**. Si quieres convertir esas vistas en **clientes**, en mi bio encuentras mis recursos gratis y la forma de trabajar conmigo.",
+   "bullets": [
+    "**Más plantillas** de guiones y ganchos",
+    "**Estrategias con IA** para crear contenido más rápido",
+    "**Sistemas de venta** por DM y WhatsApp",
+    "**Lo que me funciona** con más de 2.000 clientes"
+   ],
+   "button": "Quiero más recursos →",
+   "note": "Toca el botón · @jheitrujillob"
+  }
+ ]
+}
