@@ -1151,21 +1151,28 @@ const Plan: React.FC<{f: number}> = ({f}) => {
 };
 
 /* -------- Cierre -------- */
+const Price: React.FC<{lf: number; at: number; v: string; label: string; strike?: number; big?: boolean; color?: string}> = ({lf, at, v, label, strike = 0, big, color}) => (
+  <In f={lf} at={at} style={{textAlign: 'center'}}>
+    <Kicker size={big ? 18 : 15} color={big ? C.greenL : C.muted}>{label}</Kicker>
+    <div style={{position: 'relative', display: 'inline-block', marginTop: 6}}>
+      <div style={{fontFamily: HEAD, fontWeight: 800, fontSize: big ? 190 : 96, lineHeight: 1, color: color ?? (big ? C.glow : C.ivory), opacity: 1 - 0.55 * strike}}>{v}</div>
+      <div style={{position: 'absolute', left: -8, right: -8, top: '52%', height: big ? 0 : 7, background: C.brass, transform: `scaleX(${strike})`, transformOrigin: 'left'}} />
+    </div>
+  </In>
+);
 const Cierre: React.FC<{f: number}> = ({f}) => {
   const b = 'cierre';
+  const sig = cue(b, 'y si ya quieres pasar');
+  const rec = cue(b, 'te recomiendo entrar a');
+  const lm = cue(b, 'y lo mejor');
+  const btn = cue(b, 'lo unico que tienes');
   return (
     <div style={{...full, left: 90, right: 90, top: 60, bottom: 140}}>
       <Beats f={f} end={DURATION} beats={[
         {at: bS(b), el: (lf) => (
-          <div style={{...center, flexDirection: 'column', gap: 18}}>
-            {[['1', 'Que te vean', 'Perfil, SEO, señales de vida, contenido y ritmo', true], ['2', 'Que te amen', 'Comunidad que te defiende', false], ['3', 'Que te compren', 'Ventas y oferta fácil de comprar', false]].map(([n, t, s, done], i) => (
-              <In key={i} f={lf} at={4 + i * 10}>
-                <div style={{width: 1100, display: 'flex', alignItems: 'center', gap: 28, padding: '24px 30px', borderRadius: 18, background: done ? 'rgba(201,162,74,.14)' : C.card, border: `2px solid ${done ? C.brass : C.line}`}}>
-                  <Num n={done ? '✓' : n} on={!!done} size={70} />
-                  <div style={{flex: 1}}><Kicker size={15} color={done ? C.brass : C.dim}>Etapa {n} · {done ? 'completada' : 'lo que sigue'}</Kicker><div style={{fontFamily: HEAD, fontWeight: 800, fontSize: 58, color: done ? C.ivory : C.muted, textTransform: 'uppercase'}}>{t}</div><div style={{fontFamily: SANS, fontSize: 22, color: C.muted}}>{s}</div></div>
-                </div>
-              </In>
-            ))}
+          <div style={{...center, flexDirection: 'column'}}>
+            <In f={lf} at={2} style={{transform: 'scale(1)'}}><Check p={io(lf, 8, 16)} size={120} color={C.greenL} /></In>
+            <In f={lf} at={10} style={{marginTop: 30}}><Title a="Etapa 1 hecha" b="que te vean" size={140} align="center" /></In>
           </div>
         )},
         {at: cue(b, 'las plantillas y los prompts'), el: (lf) => (
@@ -1178,17 +1185,78 @@ const Cierre: React.FC<{f: number}> = ({f}) => {
             </div>
           </div>
         )},
-        {at: cue(b, 'cuando quieras que'), el: (lf) => (
-          <div style={{...center, gap: 80}}>
-            <In f={lf} at={2}><Img src={staticFile('img/jhei_final.jpg')} style={{width: 820, borderRadius: 20, boxShadow: '0 30px 80px rgba(0,0,0,.6)'}} /></In>
-            <div style={{width: 760}}>
-              <In f={lf} at={8}><Kicker size={20}>Tu siguiente nivel</Kicker></In>
-              <In f={lf} at={12} style={{marginTop: 14}}><Title a="Monetiza" b="tu Talento" size={120} /></In>
-              <In f={lf} at={24} style={{marginTop: 24}}><div style={{fontFamily: SANS, fontSize: 32, color: C.muted, lineHeight: 1.4}}>Que te vean, que te amen y que te compren.</div></In>
-              <In f={lf} at={cue(b, 'y los 9') - cue(b, 'cuando quieras que')} style={{marginTop: 30, display: 'inline-block'}}>
-                <div style={{border: `3px solid ${C.greenL}`, color: C.greenL, fontFamily: MONO, fontSize: 24, padding: '12px 20px', borderRadius: 10, letterSpacing: '0.16em'}}>TUS $9 YA ESTÁN DESCONTADOS</div>
-              </In>
+        {at: sig, el: (lf) => (
+          <div style={{...center, flexDirection: 'column', gap: 18}}>
+            <In f={lf} at={2} style={{marginBottom: 10}}><Kicker size={22}>El siguiente nivel</Kicker></In>
+            {[['1', 'Que te vean', 'Ya eres visible', 0], ['2', 'Que te amen', 'Una comunidad que te defiende', cue(b, 'creas una comunidad') - sig], ['3', 'Que te compren', 'Ventas todos los días', cue(b, 'logras que te compren') - sig]].map(([n, t, s2, at], i) => {
+              const on = i === 0 ? 1 : io(lf, at as number, 12);
+              return (
+                <In key={i} f={lf} at={4 + i * 8}>
+                  <div style={{width: 1100, display: 'flex', alignItems: 'center', gap: 28, padding: '22px 30px', borderRadius: 18, background: on > 0.5 ? 'rgba(201,162,74,.14)' : C.card, border: `2px solid ${on > 0.5 ? C.brass : C.line}`, boxShadow: on > 0.5 && i ? '0 0 50px rgba(226,198,127,.25)' : 'none'}}>
+                    <Num n={i === 0 ? '✓' : (n as string)} on={on > 0.5} size={70} />
+                    <div style={{flex: 1}}><Kicker size={15} color={on > 0.5 ? C.brass : C.dim}>Etapa {n as string}</Kicker><div style={{fontFamily: HEAD, fontWeight: 800, fontSize: 60, color: on > 0.5 ? C.ivory : C.muted, textTransform: 'uppercase'}}>{t as string}</div><div style={{fontFamily: SANS, fontSize: 24, color: C.muted}}>{s2 as string}</div></div>
+                  </div>
+                </In>
+              );
+            })}
+          </div>
+        )},
+        {at: rec, el: (lf) => (
+          <div style={{...center, gap: 70}}>
+            <In f={lf} at={2} x={-40} y={0}><Img src={staticFile('img/jhei_final.jpg')} style={{width: 860, borderRadius: 20, boxShadow: '0 30px 80px rgba(0,0,0,.6)', border: `2px solid ${C.line}`}} /></In>
+            <div style={{width: 740}}>
+              <In f={lf} at={cue(b, 'es el programa mas') - rec}><Kicker size={20}>El programa más completo que tenemos</Kicker></In>
+              <div style={{display: 'flex', flexDirection: 'column', gap: 16, marginTop: 26}}>
+                {[['Resultados en 30 días', 'Visibles, con comunidad y vendiendo', 'te ensenamos a lograrlo'], ['Clases en vivo', 'Conmigo, cada mes', 'clases en vivo'], ['Herramientas de IA', 'Diseñadas para que tu negocio crezca', 'herramientas de inteligencia']].map(([t, s2, ph], i) => (
+                  <In key={i} f={lf} at={cue(b, ph) - rec} x={30} y={0}>
+                    <Card style={{padding: '20px 24px', display: 'flex', alignItems: 'center', gap: 20, borderColor: C.brass}}>
+                      <Check p={io(lf, cue(b, ph) - rec + 6, 12)} size={44} />
+                      <div><div style={{fontFamily: HEAD, fontWeight: 800, fontSize: 46, textTransform: 'uppercase', lineHeight: 1}}>{t}</div><div style={{fontFamily: SANS, fontSize: 24, color: C.muted, marginTop: 4}}>{s2}</div></div>
+                    </Card>
+                  </In>
+                ))}
+              </div>
             </div>
+          </div>
+        )},
+        {at: lm, el: (lf) => {
+          const v397 = cue(b, 'vale 397') - lm, v147 = cue(b, 'hoy esta en 147') - lm, v138 = cue(b, 'con tu descuento') - lm;
+          return (
+            <div style={{...center, flexDirection: 'column'}}>
+              <In f={lf} at={2}><div style={{border: `3px solid ${C.greenL}`, color: C.greenL, fontFamily: MONO, fontSize: 26, padding: '12px 22px', borderRadius: 10, letterSpacing: '0.18em', transform: 'rotate(-2deg)'}}>TE RECONOCEMOS LOS $9 DE ESTE MAPA</div></In>
+              <div style={{display: 'flex', alignItems: 'flex-end', gap: 80, marginTop: 50}}>
+                <Price lf={lf} at={v397} v="$397" label="Precio normal" strike={io(lf, v147, 14)} />
+                <Price lf={lf} at={v147} v="$147" label="Hoy" strike={io(lf, v138, 14)} />
+                <Price lf={lf} at={v147 + 30} v="−$9" label="Tu mapa" color={C.greenL} />
+                <Price lf={lf} at={v138} v="$138" label="Te queda en · USD" big />
+              </div>
+            </div>
+          );
+        }},
+        {at: btn, el: (lf) => {
+          const pulse = 0.5 + 0.5 * Math.sin(lf / 6);
+          return (
+            <div style={{...center, gap: 90}}>
+              <In f={lf} at={2} style={{position: 'relative'}}>
+                <Img src={staticFile('pg/p28.png')} style={{height: 820, borderRadius: 14, border: `2px solid ${C.line}`, boxShadow: '0 30px 80px rgba(0,0,0,.6)'}} />
+                <div style={{position: 'absolute', left: '4%', width: '92%', top: '86.4%', height: '7.2%', borderRadius: 8, border: `4px solid ${C.glow}`, boxShadow: `0 0 ${20 + 30 * pulse}px rgba(226,198,127,${0.5 + 0.4 * pulse})`, transform: `scale(${1 + 0.04 * pulse})`, opacity: io(lf, 20, 12)}} />
+              </In>
+              <div style={{width: 760}}>
+                <In f={lf} at={6}><Kicker size={22}>Lo único que tienes que hacer</Kicker></In>
+                <In f={lf} at={12} style={{marginTop: 16}}><Title a="Toca el botón" b="al final de tu PDF" size={110} /></In>
+                <In f={lf} at={cue(b, 'te lleva directo') - btn} style={{marginTop: 34}}>
+                  <div style={{display: 'inline-flex', alignItems: 'center', gap: 16, background: 'linear-gradient(180deg,#E2C67F,#C9A24A)', color: C.bg, fontFamily: HEAD, fontWeight: 800, fontSize: 44, padding: '18px 32px', borderRadius: 12}}>QUIERO EL SISTEMA COMPLETO →</div>
+                  <div style={{fontFamily: MONO, fontSize: 18, color: C.muted, marginTop: 14, letterSpacing: '0.14em'}}>PÁG. 28 · TU DESCUENTO YA ESTÁ APLICADO</div>
+                </In>
+              </div>
+            </div>
+          );
+        }},
+        {at: cue(b, 'y recuerda'), el: (lf) => (
+          <div style={{...center, flexDirection: 'column'}}>
+            <In f={lf} at={2}><Kicker size={24}>Recuerda</Kicker></In>
+            <In f={lf} at={8} style={{marginTop: 20}}><div style={{fontFamily: HEAD, fontWeight: 800, fontSize: 130, color: C.ivory, textAlign: 'center', lineHeight: 0.95}}>LA PLATAFORMA PREMIA<br />A LOS CONSTANTES</div></In>
+            <In f={lf} at={cue(b, 'no solo a los virales') - cue(b, 'y recuerda')} style={{marginTop: 24}}><div style={{fontFamily: SERIF, fontStyle: 'italic', fontSize: 80, color: C.brass}}>no solo a los virales.</div></In>
           </div>
         )},
         {at: cue(b, 'empieza hoy'), el: (lf) => (
@@ -1196,7 +1264,7 @@ const Cierre: React.FC<{f: number}> = ({f}) => {
             <In f={lf} at={2}><Kicker size={24}>Empieza hoy</Kicker></In>
             <In f={lf} at={8} style={{marginTop: 18}}><div style={{fontFamily: HEAD, fontWeight: 800, fontSize: 230, color: C.ivory, lineHeight: 0.9}}>DÍA 1</div></In>
             <In f={lf} at={18} style={{marginTop: 10}}><div style={{fontFamily: SERIF, fontStyle: 'italic', fontSize: 64, color: C.brass}}>diagnóstico, pantallazo y nueva bio</div></In>
-            <In f={lf} at={40} style={{marginTop: 50, display: 'flex', alignItems: 'center', gap: 20}}>
+            <In f={lf} at={30} style={{marginTop: 50, display: 'flex', alignItems: 'center', gap: 20}}>
               <Img src={staticFile('img/jhei_face.jpg')} style={{width: 84, height: 84, borderRadius: '50%', objectFit: 'cover', border: `2px solid ${C.brass}`}} />
               <div style={{fontFamily: MONO, fontSize: 32, color: C.ivory, letterSpacing: '0.1em'}}>@jheitrujillob</div>
             </In>
