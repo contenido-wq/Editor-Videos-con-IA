@@ -1,201 +1,74 @@
-<title>Menú de estilos</title>
-<meta name="claude:search" content="Catálogo visual de los estilos de edición de video y PDF del editor con IA. Cada tarjeta muestra una vista previa real, el skill que lo genera, para qué sirve y un prompt listo para copiar y pegar en Claude con tu video. Se filtra por reels verticales, videos horizontales, PDF regalo y llamados a la acción, y se pueden marcar favoritos. Parecido a un menú de plantillas o a una galería de estilos.">
+<title>Elige el estilo</title>
+<meta name="claude:search" content="Selector de estilo de edición: el mismo video de Jhei editado en 6 estilos populares de reels (Hormozi, limpio educativo, cinemático, karaoke, podcast y texto gigante). Se ven las vistas previas lado a lado y se elige una antes de la edición completa. Parecido a un menú de plantillas de CapCut u Opus Clip.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;800;900&family=Instrument+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#f4efe8,#15120f);--card:light-dark(#fffdfa,#201b17);--ink:light-dark(#1b1612,#f3ece3);--mut:light-dark(#6d6359,#a99d90);--line:light-dark(#e3d9cc,#3a322b);--or:#ff6a2b;--orS:light-dark(#ffe3d4,#4a2414);--chip:light-dark(#efe6db,#2b241f);--bad:light-dark(#c4361c,#ff7a5c)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.55 "Instrument Sans",system-ui,sans-serif;margin:0;overflow-x:clip}
-.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
-.wrap{max-width:1240px;margin:0 auto}
-header.band{background:var(--or);color:#1b0d05;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 2.6rem)}
-h1{font:900 clamp(40px,7vw,76px)/1 Archivo,sans-serif;margin:0;letter-spacing:-.01em}
-h1 i{font:italic 400 1.05em/1 "Instrument Serif",serif;letter-spacing:0}
-.lede{max-width:640px;font-size:17px;margin:14px 0 22px}
-.steps{display:flex;flex-wrap:wrap;gap:10px}
-.steps span{background:rgba(255,255,255,.35);border-radius:999px;padding:8px 14px;font-weight:600;font-size:15px}
-.steps b{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#1b0d05;color:var(--or);font-size:12px;margin-right:6px}
-nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
-body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:6}
-nav .wrap{display:flex;gap:8px;overflow-x:auto;padding-block:12px}
-nav button{flex:none;font:600 15px "Instrument Sans",sans-serif;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:0 16px;min-height:44px;cursor:pointer}
-nav button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-nav button:focus-visible,.card button:focus-visible{outline:3px solid var(--or);outline-offset:2px}
-section{margin-bottom:40px}
-h2{font:800 30px/1.1 Archivo,sans-serif;margin:0}
-h2 small{font:500 15px "Instrument Sans",sans-serif;color:var(--mut);margin-left:8px}
-.sub{color:var(--mut);margin:4px 0 18px}
+:root{--bg:#0b0b0c;--card:#151517;--line:#26262a;--tx:#f4f4f5;--mute:#a1a1aa;--acc:#ff7a1a;--accTx:#0b0b0c}
+@media (prefers-color-scheme: light){:root:not([data-theme="dark"]){--bg:#f6f5f2;--card:#fff;--line:#e4e2dc;--tx:#18181b;--mute:#62626b;--acc:#e8650a;--accTx:#fff}}
+:root[data-theme="light"]{--bg:#f6f5f2;--card:#fff;--line:#e4e2dc;--tx:#18181b;--mute:#62626b;--acc:#e8650a;--accTx:#fff}
+:root[data-theme="dark"]{--bg:#0b0b0c;--card:#151517;--line:#26262a;--tx:#f4f4f5;--mute:#a1a1aa;--acc:#ff7a1a;--accTx:#0b0b0c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+main{max-width:1240px;margin:0 auto;padding:40px 16px 80px}
+header{margin-bottom:28px}
+.k{font-size:13px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--acc)}
+h1{font-size:clamp(30px,5vw,48px);font-weight:900;letter-spacing:-.02em;margin:8px 0 10px;line-height:1.05}
+header p{color:var(--mute);font-size:16px;line-height:1.5;margin:0;max-width:640px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
-.thumb{position:relative;aspect-ratio:4/5;background:#111;overflow:hidden}
-.thumb img{width:100%;height:100%;object-fit:cover;display:block}
-.thumb.h{aspect-ratio:16/10}.thumb.top img{object-position:top}
-.tag{position:absolute;left:10px;top:10px;background:rgba(0,0,0,.66);color:#fff;font-size:12px;font-weight:600;border-radius:6px;padding:3px 8px}
-.tag.bad{background:var(--bad)}
-.fav{position:absolute;right:8px;top:8px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.9);cursor:pointer;display:grid;place-items:center}
-.fav svg{width:20px;height:20px;fill:none;stroke:#1b1612;stroke-width:2}
-.fav[aria-pressed=true] svg{fill:var(--or);stroke:var(--or)}
-.body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
-.body h3{font:800 20px/1.15 Archivo,sans-serif;margin:0}
-.skill{align-self:flex-start;font:600 12.5px ui-monospace,Menlo,monospace;background:var(--orS);color:light-dark(#9a3a10,#ffb48f);border-radius:6px;padding:3px 8px}
-.skill.none{background:var(--chip);color:var(--mut)}
-.body p{margin:0;font-size:15px}
-.body .use{color:var(--mut);font-size:14px}
-.copy{margin-top:auto;min-height:44px;border-radius:10px;border:0;background:var(--ink);color:var(--bg);font:700 15px "Instrument Sans",sans-serif;cursor:pointer}
-.copy.ok{background:#1f8a5b;color:#fff}
-details{font-size:14px}details summary{cursor:pointer;color:var(--mut);min-height:32px}
-pre{white-space:pre-wrap;background:var(--chip);border-radius:10px;padding:10px 12px;font:13px/1.5 ui-monospace,Menlo,monospace;margin:6px 0 0}
-.empty{color:var(--mut);padding:30px 0}
-/* vistas ilustrativas dibujadas */
-.mock{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:18px}
-.m-min{background:radial-gradient(ellipse at 50% 35%,#3a3a3a,#0b0b0b 70%);color:#f4f4f4}
-.m-min .s{font:500 15px "Instrument Sans";opacity:.8;letter-spacing:.02em}
-.m-min .b{font:italic 400 64px/1 "Instrument Serif",serif;margin:4px 0}
-.m-vox{background:#16110d;color:#fff;gap:10px}
-.m-vox .ui{background:#fff;color:#111;border-radius:12px;padding:12px 14px;width:82%;text-align:left;box-shadow:0 10px 24px rgba(0,0,0,.4)}
-.m-vox .ui small{display:block;font:700 11px "Instrument Sans";color:#ff6a2b}
-.m-vox .ui b{font:800 20px/1.1 Archivo}
-.m-vox .hl{font:900 34px/1 Archivo}.m-vox .hl span{background:#ff6a2b;padding:0 6px}
-.m-rx{background:#222;padding:0}
-.m-rx .orig{position:absolute;inset:10% 8% 38%;border-radius:10px;background:linear-gradient(160deg,#5b7da8,#2c3e57);display:grid;place-items:center;color:#fff;font:700 13px "Instrument Sans"}
-.m-rx .me{position:absolute;left:18%;right:18%;bottom:0;height:42%;background:#e8d2bf;border-radius:48% 48% 0 0/60% 60% 0 0}
-.m-rx .me::before{content:"";position:absolute;left:50%;top:-38%;width:42%;aspect-ratio:1;transform:translateX(-50%);border-radius:50%;background:#e8d2bf;box-shadow:0 -6px 0 #3b2a20}
-.m-rx .cap{position:absolute;left:0;right:0;top:14%;font:900 24px Archivo;color:#fff;text-shadow:0 2px 8px #000}
-.m-key{background:linear-gradient(160deg,#ffe7d9,#ffd1e4);color:#1b1612;gap:6px}
-.m-key small{font:600 14px "Instrument Sans"}
-.m-key b{font:900 40px/1 Archivo;background:linear-gradient(90deg,#7556f0,#ff3e8a);color:#fff;border-radius:14px;padding:8px 16px}
-.m-key ul{list-style:none;padding:0;margin:8px 0 0;display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
-.m-key li{background:#fff;border-radius:999px;padding:3px 10px;font:700 13px "Instrument Sans"}
-.m-copy{background:#fff;color:#111;align-items:stretch;text-align:left;justify-content:flex-start;padding:22px 18px;gap:10px;font-size:14px}
-.m-copy .u{display:flex;gap:8px;align-items:center;font-weight:700}.m-copy .u i{width:28px;height:28px;border-radius:50%;background:linear-gradient(45deg,#ff6a2b,#ff3e8a)}
-.m-copy .l1{font-weight:800;font-size:17px}.m-copy .l1 span{background:#ffe3d4}
-.m-copy .l2{color:#555}
-.m-bad{background:repeating-linear-gradient(135deg,#2a1d18 0 14px,#231813 14px 28px);color:#ffd9cc}
-.m-bad b{font:900 30px/1.05 Archivo}
-.m-bad s{display:block;font:500 15px "Instrument Sans";margin-top:8px;opacity:.85;text-decoration:none}
-footer{color:var(--mut);font-size:14px}
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.c{background:var(--card);border:2px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;transition:border-color .15s,transform .15s}
+.c.sel{border-color:var(--acc);transform:translateY(-3px)}
+.v{position:relative;aspect-ratio:9/16;background:#000;cursor:pointer}
+.v video{width:100%;height:100%;object-fit:cover;display:block}
+.n{position:absolute;top:12px;left:12px;width:40px;height:40px;border-radius:50%;background:var(--acc);color:var(--accTx);font-weight:900;font-size:20px;display:grid;place-items:center}
+.snd{position:absolute;bottom:12px;right:12px;background:rgba(0,0,0,.6);color:#fff;border:0;border-radius:999px;padding:7px 12px;font:600 12px Inter,sans-serif;cursor:pointer}
+.b{padding:16px 16px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
+.b h2{margin:0;font-size:20px;font-weight:800}
+.ref{font-size:13px;color:var(--acc);font-weight:600}
+.b p{margin:2px 0 0;font-size:14px;line-height:1.45;color:var(--mute)}
+.b .u{color:var(--tx)}
+.pick{margin-top:auto;padding-top:12px}
+.pick button{width:100%;border:2px solid var(--acc);background:transparent;color:var(--acc);font:800 15px Inter,sans-serif;padding:12px;border-radius:12px;cursor:pointer}
+.c.sel .pick button{background:var(--acc);color:var(--accTx)}
+.bar{position:fixed;left:50%;bottom:20px;transform:translate(-50%,160%);background:var(--tx);color:var(--bg);padding:14px 20px;border-radius:14px;font-weight:700;font-size:15px;transition:transform .2s;width:max-content;max-width:calc(100% - 32px);text-align:center}
+.bar.on{transform:translate(-50%,0)}
+footer{margin-top:36px;color:var(--mute);font-size:13px;line-height:1.6}
 </style>
-
-<header class="band"><div class="wrap">
-  <h1>El menú de <i>estilos</i></h1>
-  <p class="lede">Todos los estilos del editor, con su vista previa real y el skill que los hace. Escoge uno, copia su prompt y pégalo en Claude con tu video o tu tema.</p>
-  <div class="steps"><span><b>1</b>Escoge un estilo</span><span><b>2</b>Copia el prompt</span><span><b>3</b>Pégalo en Claude con tu video</span></div>
-</div></header>
-
-<nav aria-label="Filtros"><div class="wrap" id="filters"></div></nav>
-
-<main class="band"><div class="wrap" id="list"></div>
-<footer class="wrap">Las vistas marcadas como “ilustrativa” son un dibujo del estilo: todavía no hay un reel terminado en el repositorio para sacar la captura.</footer>
+<main>
+<header>
+  <div class="k">Paso 1 · Antes de editar</div>
+  <h1>Elige cómo se edita tu video</h1>
+  <p>Es tu mismo clip editado de 6 formas distintas. Mira las vistas previas, toca la que más te guste y dile a Claude el número. Con ese estilo se edita el video completo.</p>
+</header>
+<div class="grid" id="g"></div>
+<footer>Los estilos salen de lo que más se está usando en reels y TikTok en 2026: subtítulos dinámicos tipo Hormozi, karaoke de CapCut, cortes de podcast, look cinematográfico, texto cinético y formato educativo limpio.</footer>
 </main>
-
+<div class="bar" id="bar"></div>
 <script>
-{
-const CATS=[
- {id:'vert',t:'Reels verticales',s:'Videos 9:16 para Reels, TikTok y Shorts. Manda tu video en bruto o tu guion.'},
- {id:'hor',t:'Videos horizontales',s:'Videos 16:9 largos: guías paso a paso y explicativos.'},
- {id:'pdf',t:'PDF regalo',s:'Lead magnets para entregar por palabra clave.'},
- {id:'cta',t:'Llamados a la acción y copy',s:'Lo que va al final del video y en el texto del post.'},
- {id:'bad',t:'Lo que no funciona',s:'Estilos que ya probamos y no gustaron. No los pidas.'}
-];
 const S=[
- {id:'animado',c:'vert',n:'Personaje animado + tarjetas',sk:'personaje-animado',img:'img/animado_chavi.jpg',tag:'Reel 12 · Chavi vs ManyChat',
-  d:'Tu caricatura chibi narra con tu voz clonada sobre tarjetas de interfaz de colores vivos. Sin cámara.',
-  u:'Para comparar herramientas, contar una historia o explicar un proceso sin grabarte.',
-  p:'Usa el skill personaje-animado.\nTema del video: [de qué trata].\nGuion o puntos clave: [pega aquí].\nPalabra clave del CTA: dame 8 a 10 opciones raras y cortas.\nDuración: 45 a 75 segundos.'},
- {id:'formula',c:'vert',n:'Animado con diagrama',sk:'personaje-animado',img:'img/animado_formula.jpg',tag:'Reel 13 · Fórmula viral',
-  d:'Mismo personaje, pero con un diagrama (rueda, pasos) que se arma mientras explicas cada pieza.',
-  u:'Para fórmulas, frameworks y listas de pasos que la gente guarda.',
-  p:'Usa el skill personaje-animado con un diagrama central.\nFramework: [nombre y pasos en orden].\nReferente a replicar (opcional): [link del reel].\nPalabra clave del CTA: dame 8 a 10 opciones raras y cortas.'},
- {id:'minimal',c:'vert',n:'Minimalista cinemático',sk:'editor-videos-con-ia',mock:'min',tag:'Reels 1–3 · ilustrativa',
-  d:'Tu toma a cámara con color natural y movimiento suave, palabras grandes en serif y pinturas clásicas que cuentan la frase.',
-  u:'Para reflexiones, historia personal, fe y legado.',
-  p:'Usa el skill editor-videos-con-ia.\nVideo en bruto: [link de Drive].\nPaleta: [ej. negro + gris].\nDuración: 45 a 90 segundos, gancho con la frase más fuerte.\nAvísame si hay lapsus o datos dudosos antes de cortar.'},
- {id:'vox',c:'vert',n:'Vox + tarjetas AIVI',sk:'editar-reel-vox-aivi',mock:'vox',tag:'ilustrativa',
-  d:'Tu toma a cámara cortada sin silencios ni repeticiones, con animaciones estilo Vox y tarjetas de interfaz en naranja AIVI.',
-  u:'Para enseñar herramientas, IA y estrategia con datos en pantalla.',
-  p:'Usa el skill editar-reel-vox-aivi.\nVideo en bruto: [link de Drive].\nCorta tomas repetidas y silencios.\nDatos o pantallas que deben aparecer: [lista].'},
- {id:'reaccion',c:'vert',n:'Reacción recortada',sk:'editar-reaccion-recortada',mock:'rx',tag:'ilustrativa',
-  d:'Tú recortado sin fondo encima del video original, con subtítulos dinámicos, zooms y cierre.',
-  u:'Para reaccionar a reels virales de tu nicho y opinar.',
-  p:'Usa el skill editar-reaccion-recortada.\nMi video reaccionando: [link].\nVideo original: [link].\nCierre con CTA: [palabra clave].'},
- {id:'explainer',c:'vert',n:'Explicativo con imágenes IA',sk:null,img:'img/explainer.jpg',tag:'Reel 11 · Dra. Jessica',
-  d:'Escenas generadas con IA (imagen a video) que muestran lo que pasa por dentro mientras el experto explica.',
-  u:'Para clientes de salud, estética o procesos que no se pueden grabar.',
-  p:'Edita un reel explicativo como el de la Dra. Jessica (reels/11-dra-jessica-labios).\nVideo del experto: [link].\nGenera las escenas con kie.ai (imagen a video) para: [lista de momentos].\nRevisa que ninguna imagen se pueda malinterpretar.'},
- {id:'guia',c:'hor',n:'Guía paso a paso Caoba y Latón',sk:null,img:'img/guia_bio.jpg',h:1,tag:'Reel 14 · Mapa de Visibilidad',
-  d:'Video horizontal de 6 a 9 minutos con tu voz clonada, columna de estaciones, página del PDF en cada paso y tarjeta “Listo cuando”.',
-  u:'Para acompañar un PDF o curso: que nadie se quede con dudas de qué hacer.',
-  p:'Haz un video guía horizontal en el estilo de reels/14-mapa-visibilidad-horizontal (Caoba y Latón).\nPDF o material: [adjunta].\nDuración: 6 a 8 minutos, con mi voz clonada.\nCada paso con su página, un ejemplo y “Listo cuando”.\nCierre con la oferta: [programa y precio].'},
- {id:'guia-oferta',c:'hor',n:'Cierre con oferta y botón',sk:null,img:'img/guia_boton.jpg',h:1,tag:'Reel 14 · cierre',
-  d:'Final de la guía: escalera de etapas, beneficios, precio tachado con descuento y el botón del PDF señalado.',
-  u:'Para convertir el video gratis o barato en venta del programa.',
-  p:'Agrega al final del video un cierre de oferta como el de reels/14 (escena Cierre).\nPrograma: [nombre].\nBeneficios: [3].\nPrecio normal, precio de hoy y descuento: [valores].\nDónde está el botón: [página o link].'},
- {id:'pdf-negro',c:'pdf',n:'PDF regalo negro y naranja',sk:'jhei-pdf-regalo',img:'img/pdfn-01.jpg',tag:'PEPINO · versión clásica',
-  d:'Vertical para celular, fondo negro, titulares con cursiva naranja, prompts en tarjetas de papel y tu foto real.',
-  u:'Para kits de prompts, checklists y guías que mandas por palabra clave.',
-  p:'Usa el skill jhei-pdf-regalo.\nTema del regalo: [promesa concreta].\nContenido: [pasos, prompts o lista].\nÚltima hoja con la oferta vigente: [link y precio].'},
- {id:'pdf-animado',c:'pdf',n:'PDF animado de colores',sk:null,img:'img/pdfa-02.jpg',tag:'PEPINO · versión animada',
-  d:'El PDF con los colores y las poses del personaje animado del video, para que el regalo se vea igual que el reel.',
-  u:'Para el regalo de un reel hecho con personaje animado.',
-  p:'Haz el PDF en el estilo animado de reels/13-formula-viral/pdf (build.py): fondo crema, colores vivos y poses del personaje.\nTema: [igual que el reel].\nPalabra clave: [la del reel].'},
- {id:'cta-key',c:'cta',n:'CTA con palabra rara',sk:null,img:'img/cta_chavi.jpg',tag:'Reel 12 · cierre',
-  d:'Cierre con “Comenta ___” usando una palabra corta y extraña que el autocorrector no cambie.',
-  u:'Para todos los reels con regalo o automatización de comentarios.',
-  p:'Dame 8 a 10 palabras clave raras, cortas y que no tengan que ver con el tema del video (tipo PEPINO), que el autocorrector no cambie.\nTema del video: [tema].'},
- {id:'copy',c:'cta',n:'Copy con la palabra al inicio',sk:'copywriter-monetiza',mock:'copy',tag:'ilustrativa',
-  d:'Texto del post que arranca con “Comenta ___” en la primera línea para que se vea antes del “más”.',
-  u:'Para subir comentarios en todos los reels con palabra clave.',
-  p:'Usa el skill copywriter-monetiza.\nEscribe el copy de Instagram de este reel: [tema o guion].\nLa primera línea debe ser “Comenta [PALABRA] y te mando…”.'},
- {id:'bad-archivo',c:'bad',n:'Material de archivo y video IA “perfecto”',sk:null,mock:'bad',bad:'Material de archivo antiguo',bs:'y video generado demasiado perfecto',tag:'No usar',
-  d:'Se ve genérico y le quita fuerza a tu historia. Mejor pinturas clásicas o tus propias capturas.',
-  u:'Úsalo solo si lo pides a propósito.',p:'(No hay prompt: este estilo no se usa.)'},
- {id:'bad-silueta',c:'bad',n:'Tu cara en azul o en silueta',sk:null,mock:'bad',bad:'Tu cara en azul',bs:'o en silueta de color',tag:'No usar',
-  d:'Tu cara siempre va con color natural. Nada de filtros de color sobre ti.',
-  u:'Regla fija para todos los estilos.',p:'(No hay prompt: este estilo no se usa.)'}
+ {id:'hormozi',n:'Hormozi',ref:'Alex Hormozi · subtítulos de retención',d:'Palabras gruesas en mayúscula que aparecen al ritmo de la voz, palabras clave en amarillo y verde, y zoom de golpe en cada idea fuerte.',u:'Para ventas, consejos rápidos y ganchos agresivos.'},
+ {id:'limpio',n:'Limpio educativo',ref:'Ali Abdaal · explicativo',d:'Tarjeta de título arriba, etiquetas para cada punto ("1 · Busca referentes") y subtítulos discretos. Zoom lento y calmado.',u:'Para listas, pasos y contenido que se guarda.'},
+ {id:'cine',n:'Cinemático',ref:'Look de película',d:'Barras negras, color cálido de cine, grano y viñeta. Subtítulos pequeños en serif cursiva y título de capítulo.',u:'Para historias, reflexiones y marca personal premium.'},
+ {id:'karaoke',n:'Karaoke',ref:'CapCut · subtítulos animados',d:'Frases cortas en minúscula y la palabra que estás diciendo resaltada en una caja de color. Mucho movimiento.',u:'Para TikTok, humor y contenido para audiencia joven.'},
+ {id:'podcast',n:'Clip de podcast',ref:'Formato podcast / entrevista',d:'Fondo oscuro con el titular arriba, el video enmarcado con tu nombre, subtítulo debajo y barra de progreso.',u:'Para opiniones, fragmentos largos y autoridad.'},
+ {id:'gigante',n:'Texto gigante',ref:'Texto cinético',d:'Las palabras clave ocupan toda la pantalla sobre el video oscurecido. El resto va con subtítulos normales.',u:'Para frases potentes y videos que se ven sin sonido.'}
 ];
-const MOCK={
- min:()=>`<div class="mock m-min"><div class="s">lo que dejas no es</div><div class="b">herencia</div><div class="s">es legado</div></div>`,
- vox:()=>`<div class="mock m-vox"><div class="ui"><small>AIVI</small><b>3 ideas virales en 10 segundos</b></div><div class="hl">la IA <span>no</span> te reemplaza</div></div>`,
- rx:()=>`<div class="mock m-rx"><div class="orig">video original</div><div class="cap">¿EN SERIO?</div><div class="me"></div></div>`,
- copy:()=>`<div class="mock m-copy"><div class="u"><i></i>jheitrujillob</div><div class="l1"><span>Comenta PEPINO</span> y te mando la fórmula completa.</div><div class="l2">La mayoría publica sin estructura. Esta es la que uso yo…</div></div>`,
- bad:s=>`<div class="mock m-bad"><b>${s.bad}</b><s>${s.bs}</s></div>`
-};
-const heart='<svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.5-9.3C1.2 8.4 3.3 5 6.8 5c2 0 3.4 1.1 4.2 2.4C11.8 6.1 13.2 5 15.2 5c3.5 0 5.6 3.4 4.3 6.7C19.5 16.4 12 21 12 21z"/></svg>';
-let favs=[];try{favs=JSON.parse(localStorage.getItem('favs')||'[]')}catch(e){}
-let filter='all';try{filter=localStorage.getItem('filter')||'all'}catch(e){}
-const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const F=[['all','Todos'],['fav','Favoritos'],...CATS.map(c=>[c.id,c.t])];
-const fEl=document.getElementById('filters'),list=document.getElementById('list');
-function card(s){
-  const th=s.img?`<img src="${s.img}" alt="Vista previa de ${esc(s.n)}" loading="lazy">`:MOCK[s.mock](s);
-  return `<article class="card"><div class="thumb${s.h?' h':''}${s.c==='pdf'?' top':''}">${th}<span class="tag${s.c==='bad'?' bad':''}">${esc(s.tag)}</span>${s.c==='bad'?'':`<button class="fav" data-fav="${s.id}" aria-pressed="${favs.includes(s.id)}" aria-label="Marcar ${esc(s.n)} como favorito">${heart}</button>`}</div>
-  <div class="body"><h3>${esc(s.n)}</h3>${s.c==='bad'?'':`<span class="skill${s.sk?'':' none'}">${s.sk?'Skill: '+s.sk:'Sin skill · usa el reel de referencia'}</span>`}
-  <p>${esc(s.d)}</p><p class="use">${esc(s.u)}</p>
-  ${s.c==='bad'?'':`<details><summary>Ver prompt</summary><pre>${esc(s.p)}</pre></details><button class="copy" data-copy="${s.id}">Copiar prompt</button>`}</div></article>`;
-}
-function render(){
-  fEl.innerHTML=F.map(([id,t])=>`<button data-f="${id}" aria-pressed="${filter===id}">${t}</button>`).join('');
-  const cats=filter==='all'||filter==='fav'?CATS:CATS.filter(c=>c.id===filter);
-  let html='';
-  for(const c of cats){
-    const items=S.filter(s=>s.c===c.id&&(filter!=='fav'||favs.includes(s.id)));
-    if(!items.length)continue;
-    html+=`<section><h2>${c.t}<small>${items.length} ${items.length===1?'estilo':'estilos'}</small></h2><p class="sub">${c.s}</p><div class="grid">${items.map(card).join('')}</div></section>`;
-  }
-  list.innerHTML=html||`<p class="empty">Todavía no marcaste favoritos. Toca el corazón de cualquier estilo.</p>`;
-}
-document.addEventListener('click',async e=>{
-  const f=e.target.closest('[data-f]');if(f){filter=f.dataset.f;try{localStorage.setItem('filter',filter)}catch(_){}render();return}
-  const h=e.target.closest('[data-fav]');if(h){const id=h.dataset.fav;favs=favs.includes(id)?favs.filter(x=>x!==id):[...favs,id];try{localStorage.setItem('favs',JSON.stringify(favs))}catch(_){}
-    if(filter==='fav')render();else h.setAttribute('aria-pressed',favs.includes(id));return}
-  const c=e.target.closest('[data-copy]');if(c){const s=S.find(x=>x.id===c.dataset.copy);
-    try{await navigator.clipboard.writeText(s.p);c.textContent='Copiado';c.classList.add('ok')}
-    catch(_){c.textContent='Ábrelo en “Ver prompt” y cópialo';c.closest('.body').querySelector('details').open=true}
-    setTimeout(()=>{c.textContent='Copiar prompt';c.classList.remove('ok')},2200)}
+const g=document.getElementById('g'),bar=document.getElementById('bar');
+let sel=null;try{sel=localStorage.getItem('estilo')}catch(e){}
+S.forEach((s,i)=>{
+ const c=document.createElement('article');c.className='c';c.dataset.id=s.id;
+ c.innerHTML=`<div class="v"><video src="vid/${s.id}.mp4" poster="vid/${s.id}.jpg" muted loop playsinline autoplay preload="metadata"></video><div class="n">${i+1}</div><button class="snd">Activar sonido</button></div>
+ <div class="b"><h2>${s.n}</h2><div class="ref">${s.ref}</div><p>${s.d}</p><p class="u">${s.u}</p><div class="pick"><button>Elegir el ${i+1}</button></div></div>`;
+ const v=c.querySelector('video'),snd=c.querySelector('.snd');
+ snd.onclick=e=>{e.stopPropagation();const on=v.muted;document.querySelectorAll('video').forEach(x=>{x.muted=true});document.querySelectorAll('.snd').forEach(x=>x.textContent='Activar sonido');if(on){v.muted=false;v.currentTime=0;v.play();snd.textContent='Silenciar'}};
+ c.querySelector('.v').onclick=()=>{v.paused?v.play():v.pause()};
+ c.querySelector('.pick button').onclick=()=>choose(s.id,true);
+ g.appendChild(c);
 });
-render();
+function choose(id,show){
+ sel=id;try{localStorage.setItem('estilo',id)}catch(e){}
+ document.querySelectorAll('.c').forEach(c=>{const on=c.dataset.id===id;c.classList.toggle('sel',on);const i=S.findIndex(s=>s.id===c.dataset.id);c.querySelector('.pick button').textContent=on?'Elegido ✓':'Elegir el '+(i+1)});
+ const i=S.findIndex(s=>s.id===id);bar.textContent=`Elegiste el ${i+1} · ${S[i].n}. Escríbele a Claude: "estilo ${i+1}"`;bar.classList.toggle('on',!!show);
 }
+if(sel&&S.some(s=>s.id===sel))choose(sel,false);
 </script>

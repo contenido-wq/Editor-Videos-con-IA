@@ -11,6 +11,7 @@ Edita un video bruto de Jhei (cámara frontal, vertical) y entrega un reel termi
 
 1. **Ingesta.** Descargar el video (Drive: `https://drive.usercontent.google.com/download?id=ID&export=download&confirm=t`). Pasarlo a 1080x1920 (`scale=1080:1920`, 29.97 fps).
 2. **Transcripción** palabra por palabra: `scripts/transcribe.py` (faster-whisper large-v3-turbo, español).
+2b. **Selector de estilo (obligatorio si Jhei no pidió un estilo).** Renderizar el gancho (~11 s) en los 6 estilos de `estilos/` (Hormozi, limpio educativo, cinemático, karaoke, podcast, texto gigante), subir las vistas previas a `menu-estilos/` y publicar la página para que Jhei elija el número. Editar el video completo con el estilo elegido. Ver `estilos/README.md`.
 3. **Propuesta de corte.** Elegir la frase más fuerte como gancho. Apuntar a 45–100 s.
 4. **Revisión de coherencia (obligatoria).** Leer el guion cortado de corrido. Ninguna frase puede arrancar sin su sujeto o sin la idea que la explica. Si una frase depende de la anterior ("pero…", "si empieza con…"), incluir la anterior. Señalar lapsus, repeticiones y datos dudosos al usuario.
 5. **Corte con sincronía exacta.** Calcular segmentos con el punto más silencioso entre palabras (no confiar solo en los tiempos de Whisper), ajustarlos al cuadro más cercano y cortar con `scripts/selcut.py` (select/aselect en una sola pasada). Nunca pegar segmentos con el concat demuxer: el audio se desfasa de los labios. Si hay varios clips fuente, cortar un bloque por clip y unirlos con el filtro `concat`.
