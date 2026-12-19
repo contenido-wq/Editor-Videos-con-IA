@@ -27,8 +27,8 @@ export const Reel: React.FC = () => {
       {k === 0 && (
         <svg width="1080" height="1920" style={{position: 'absolute', inset: 0, opacity: fade(0.05), filter: 'drop-shadow(0 3px 8px rgba(0,0,0,.6))'}}>
           <defs>
-            <path id="a1" d="M 120 640 Q 540 470 960 640" />
-            <path id="a2" d="M 270 712 Q 560 615 850 712" />
+            <path id="a1" d="M 120 440 Q 540 270 960 440" />
+            <path id="a2" d="M 270 512 Q 560 415 850 512" />
           </defs>
           <text fontFamily="ISerif" fontSize="80" fill="#fff" textAnchor="middle"><textPath href="#a1" startOffset="50%">Cuando tengas un mal día,</textPath></text>
           <text fontFamily="ISerif" fontSize="80" fill="#fff" textAnchor="middle"><textPath href="#a2" startOffset="50%">recuerda que...</textPath></text>
