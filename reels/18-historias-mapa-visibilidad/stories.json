@@ -1,0 +1,116 @@
+{
+ "01": {
+  "clip": "c01.mp4",
+  "l1": "Mientras yo hago mercado 🛒",
+  "l2": "mi sistema hace que mi cuenta siga creciendo 📈",
+  "close": "Te comparto el mismo mapa que usé yo 👇",
+  "t1": 150,
+  "t2": 250,
+  "shotTop": 1300
+ },
+ "02": {
+  "clip": "c02.mp4",
+  "l1": "Yo durmiendo… 💤",
+  "l2": "mi Instagram trabajando 📲",
+  "close": "Tu cuenta también puede crecer mientras duermes 👇",
+  "t1": 170,
+  "t2": 270,
+  "shotTop": 1300
+ },
+ "07": {
+  "clip": "c07.mp4",
+  "l1": "Gracias a que mi cuenta crece todos los días puedo viajar ✈️",
+  "l2": "y mis clientes siguen escribiéndome 📩",
+  "close": "El mismo paso a paso que usé yo 👇",
+  "t1": 150,
+  "t2": 250,
+  "shotTop": 1300,
+  "shotSub": "mensajes reales de clientes"
+ },
+ "08": {
+  "clip": "c08.mp4",
+  "l1": "Nunca fue tan fácil crecer tu negocio con Inteligencia Artificial 🤖",
+  "l2": "Clientes nuevos todos los días 📈",
+  "close": "Te comparto el mapa por solo $9 👇",
+  "t1": 130,
+  "t2": 300,
+  "shotTop": 1300,
+  "shotSub": "mensajes de clientes nuevos"
+ },
+ "06": {
+  "clip": "c06.mp4",
+  "l1": "Llegando a otro país 🌎",
+  "l2": "y mi celular no para de sonar con clientes nuevos 📲",
+  "close": "Si yo pude, tú también. Toca aquí 👇",
+  "t1": 150,
+  "t2": 0,
+  "shotTop": 1300,
+  "shotSub": "mensajes reales de clientes nuevos"
+ },
+ "09": {
+  "clip": "c09.mp4",
+  "l1": "En solo 3 meses crecí mi cuenta a esto 👇",
+  "l2": "y lo primero que hice fue tener un mapa claro 🗺️",
+  "close": "Es el mismo que te comparto por solo $9 👇",
+  "t1": 150,
+  "t2": 0,
+  "shotTop": 1300,
+  "shotSub": "antes y después de tu cuenta (3 meses)"
+ },
+ "12": {
+  "clip": "c12.mp4",
+  "l1": "Mira lo que me llegó hoy 👀",
+  "l2": "otro cliente nuevo escribiéndome por Instagram 📩",
+  "close": "Deja de publicar sin que nadie te vea 👇",
+  "t1": 150,
+  "t2": 0,
+  "shotTop": 1300,
+  "shotSub": "mensaje real de un cliente (nombre difuminado)"
+ },
+ "13": {
+  "clip": "c13.mp4",
+  "l1": "Mis 30 ideas de contenido del mes 🤖",
+  "l2": "las saco con IA en minutos",
+  "close": "Incluye el plan de 7 días y los prompts 👇",
+  "t1": 150,
+  "t2": 0,
+  "shotTop": 1300,
+  "shotSub": "tus ideas / plan de contenido hecho con IA"
+ },
+ "16": {
+  "clip": "c16.mp4",
+  "l1": "11 pm buscando algo en la nevera 🍯",
+  "l2": "y mi cuenta sigue sumando seguidores 📈",
+  "close": "Menos que un almuerzo y te cambia la cuenta 👇",
+  "t1": 150,
+  "t2": 0,
+  "shotTop": 1300
+ },
+ "23": {
+  "clip": "c23.mp4",
+  "l1": "Antes nadie me veía en redes 😩",
+  "l2": "hoy hablo frente a cientos de emprendedores 🎤",
+  "close": "Todo empezó con un mapa claro 👇",
+  "t1": 150,
+  "t2": 0,
+  "shotTop": 1300
+ },
+ "26": {
+  "clip": "c26.mp4",
+  "l1": "Antes publicaba todos los días y nadie me veía 😩",
+  "l2": "hasta que dejé de improvisar",
+  "close": "6 paradas para que por fin te vean 👇",
+  "t1": 150,
+  "t2": 0,
+  "shotTop": 1300
+ },
+ "28": {
+  "clip": "c28.mp4",
+  "l1": "¿Publicas y publicas y nadie te ve? 🙏",
+  "l2": "esto es para ti",
+  "close": "Toca el link y empieza por la primera parada 👇",
+  "t1": 150,
+  "t2": 0,
+  "shotTop": 1300
+ }
+}
