@@ -16,8 +16,8 @@ export const Story=()=>{
   return <AbsoluteFill style={{background:'#000'}}>
     <OffthreadVideo src={staticFile('clip.mp4')} muted/>
     <AbsoluteFill style={{background:`rgba(0,0,0,${interpolate(f,[168,180],[0,0.45],{extrapolateLeft:'clamp',extrapolateRight:'clamp'})})`}}/>
-    <Box t="Mientras yo hago mercado 🛒" at={6} top={1010} out={168}/>
-    <Box t="mi sistema hace que mi cuenta siga creciendo 📈" at={40} top={1110} out={168}/>
+    <Box t="Mientras yo hago mercado 🛒" at={-30} top={150} out={168}/>
+    <Box t="mi sistema hace que mi cuenta siga creciendo 📈" at={-30} top={250} out={168}/>
     {f>=90 && f<180 && <div style={{position:'absolute',top:1300,left:170,width:740,height:470,borderRadius:28,background:'#1c1c1e',border:'4px dashed #8e8e93',boxShadow:'0 30px 60px rgba(0,0,0,.5)',display:'flex',flexDirection:'column',alignItems:'center',justifyContent:'center',
       transform:`rotate(-3deg) scale(${(0.5+0.5*shot)*(1-shotOut)})`,fontFamily:F,color:'#fff',textAlign:'center',gap:14}}>
       <div style={{fontSize:70}}>📊</div>
