@@ -28,3 +28,15 @@ Textos y clips de cada historia: stories.json. Render: `node render.mjs full <id
 - 25 (IMG_9415): dura 0,08 s.
 - 27: C0045/C0008 son tomas horizontales de lado y oscuras; C0006/C0007/C0019 pesan 0,2–0,7 GB y no se revisaron.
 - 30: es el video del producto (de ahí sale la tarjeta de $9).
+
+## Corte desde la acción (corrección 1)
+Cada clip arranca cuando ya hay acción, no en el tiempo muerto antes de ella:
+- 01: desde 6,7 s (cuando echa el producto al carrito; antes estaba quieto mirando a los lados).
+- 07: desde 2,4 s (caminando y tomando café; se quitó la toma quieta en la baranda).
+- 08: desde 1,4 s (ya hablando; se quitó el acomodo del celular).
+- 09: desde 1,5 s (ya reaccionando al celular).
+- 12: desde 3,4 s (después de encuadrarse y decir "dale a grabar").
+- 16: desde 18,8 s (la nevera ya abierta y él entrando a cuadro).
+- 23: desde 0,8 s (ya caminando hacia la tarima).
+- 28: desde 1,9 s (cuando empieza a gesticular).
+Sin cambios: 02 (dormido, es la acción), 06, 13, 26.
