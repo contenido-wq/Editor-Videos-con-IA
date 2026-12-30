@@ -32,17 +32,6 @@ export const Bl:React.FC=()=>{
   const endK=spring({frame:f-88.4*30,fps:30,config:{damping:12}});
   return <AbsoluteFill style={{background:'#000'}}>
     <AbsoluteFill style={{transform:`scale(${z})`}}><OffthreadVideo src={staticFile('cut.mp4')} muted/></AbsoluteFill>
-    {t<2.7&&<div style={{position:'absolute',top:170,left:0,right:0,display:'flex',flexDirection:'column',alignItems:'center',gap:14,opacity:tOut,transform:`scale(${0.6+0.4*tIn})`}}>
-      <div style={{background:'#FFD400',borderRadius:20,padding:'12px 28px',fontFamily:F,fontWeight:900,fontSize:62,color:'#111',transform:'rotate(-2deg)'}}>BLOOPERS 🎬🇨🇴</div>
-      <div style={{background:'#fff',borderRadius:20,padding:'14px 28px',maxWidth:940,textAlign:'center',fontFamily:F,fontWeight:800,fontSize:52,color:'#111',lineHeight:1.12}}>Lo que NO viste grabando con la Dra. Jessica 😂</div>
-      <div style={{fontFamily:F,fontWeight:700,fontStyle:'italic',fontSize:36,color:'#fff',textShadow:'0 2px 10px #000'}}>🌎 What you didn't see behind the scenes</div></div>}
-    {LABELS.map(([s,e,es,en],i)=><Label key={i} s={s} e={e} es={es} en={en}/>)}
     {MEMES.map(([s,e,src],i)=><Meme key={i} s={s} e={e} src={src} i={i} top={src==='pikachu.jpg'?1380:undefined}/>)}
-    {t>=6.55&&t<7.55&&<div style={{position:'absolute',top:1500,left:0,right:0,display:'flex',justifyContent:'center'}}><div style={{background:'#111',color:'#fff',fontFamily:F,fontWeight:900,fontSize:60,padding:'8px 30px',transform:'rotate(-3deg)'}}>#$%&!! 🤬</div></div>}
-    {t>=88.4&&<AbsoluteFill style={{background:`rgba(0,0,0,${0.55*endK})`,justifyContent:'center',alignItems:'center'}}>
-      <div style={{transform:`scale(${endK})`,display:'flex',flexDirection:'column',alignItems:'center',gap:18}}>
-        <div style={{background:'#FFD400',borderRadius:22,padding:'16px 34px',fontFamily:F,fontWeight:900,fontSize:68,color:'#111',textAlign:'center'}}>¿Parte 2? 😂</div>
-        <div style={{background:'#fff',borderRadius:22,padding:'14px 30px',fontFamily:F,fontWeight:800,fontSize:50,color:'#111',textAlign:'center',maxWidth:900}}>Síguela y comenta "OTRA" 👇</div>
-        <div style={{fontFamily:F,fontWeight:700,fontStyle:'italic',fontSize:36,color:'#fff'}}>🌎 From Colombia to the world 🇨🇴</div></div></AbsoluteFill>}
   </AbsoluteFill>;
 };
