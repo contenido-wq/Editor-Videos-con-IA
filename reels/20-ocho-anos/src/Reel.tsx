@@ -2,6 +2,7 @@ import React from 'react';
 import {AbsoluteFill,OffthreadVideo,Sequence,staticFile,useCurrentFrame,useVideoConfig,interpolate,Easing,random} from 'remotion';
 import W from './words.json';
 import S from './shots.json';
+import C from './cuts.json';
 const F='Inter, "Noto Color Emoji", sans-serif';
 const GOLD='#FFB547';
 const E=(t:number,a:number,b:number,o:number[]=[0,1],ease=Easing.out(Easing.cubic))=>interpolate(t,[a,b],o,{extrapolateLeft:'clamp',extrapolateRight:'clamp',easing:ease});
@@ -81,12 +82,13 @@ export const Reel:React.FC=()=>{
   const f=useCurrentFrame();const {fps}=useVideoConfig();const t=f/fps;
   // cada regreso a cámara cambia de encuadre
   let n=0,since=0;SHOTS.forEach((s,i)=>{if(t>=s[1]-0.001){n=i+1;since=s[1];}});
-  if(t>=77.2&&t<83.95){since=77.2;}
+  // en cada corte de la toma que quede a la vista también cambia el encuadre
+  (C.cuts as number[][]).slice(1).forEach(c=>{if(t>=c[0]-0.001&&!SHOTS.some(s=>s[0]<c[0]&&c[0]<s[1])){n++;since=Math.max(since,c[0]);}});
   const next=SHOTS[n]?SHOTS[n][0]:96.3;
   const base=[1.08,1.22,1.12,1.26][n%4];
   const move=E(t,since,Math.max(next,since+0.6),n%2?[0.08,0]:[0,0.08],Easing.linear);
   let z=base+move+E(t,since,since+0.18,[0.08,0]);
-  if(t>=77.2&&t<83.95){z=1.1+E(t,77.2,83.9,[0,0.14],Easing.linear);[78.46,80.56,83.2].forEach(p=>{if(t>=p)z+=0.07*E(t,p,p+0.35,[1,0]);});}
+  if(t>=77.2&&t<83.95){z=(t<78.912?1.1:t<80.998?1.24:1.12)+E(t,77.2,83.9,[0,0.08],Easing.linear);[78.46,80.56,83.2].forEach(p=>{if(t>=p)z+=0.07*E(t,p,p+0.35,[1,0]);});}
   const h=hand(t);
   const end=E(t,94.2,94.5,[0,1],Easing.out(Easing.back(1.8)));
   return <AbsoluteFill style={{background:'#000',overflow:'hidden'}}>
