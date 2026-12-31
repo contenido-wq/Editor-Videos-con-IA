@@ -7,3 +7,10 @@ Fuente: IMG_6837.MOV (Drive, 2:19, 4K vertical). Entrega: entregas/20-ocho-anos.
 - Subtítulos palabra por palabra, tarjetas DÍAS / MESES / AÑOS, cierre "¿Cuántos años llevas tú?".
 - Música Suno V6 (-34 LUFS bajo la voz), master -14,5 LUFS.
 - Scripts: cuts.py (cortes), gen.py (imágenes y música), anim.py, src/ (Remotion), mix.py.
+
+## v2 (entregas/20-ocho-anos-v2.mp4)
+
+- Subtítulos blancos, mayúscula inicial, borde y sombra suave.
+- 31 apariciones de 17 animaciones estilo anime (rm/src/shots.json), una cada ~3 s.
+- Cámara en mano en ilustraciones y tomas a cámara; golpes de zoom, destellos y líneas de velocidad.
+- Animaciones: kie bytedance/v1-pro-fast (anim2.py), imágenes nuevas en gen2.py.
