@@ -3,6 +3,9 @@ from concurrent.futures import ThreadPoolExecutor
 from kie import *
 BASE=(" Japanese anime action style animation: fast snappy movements with strong anticipation and impact frames, dynamic speed lines, hair and clothes whipping in the wind, quick camera push-in and whip pan, energetic, keep the same character design and colors.")
 A={
+'dias':"The man runs frantically inside the hamster wheel, the wheel spins very fast, the coin swings just out of reach, calendar pages whirl violently around him.",
+'meses':"The man sighs and lowers his head over the envelope, red X marks slam onto the planner one after another, the clock hands spin very fast, the lamp flickers, fast camera push-in.",
+'anos':"Golden sunlight bursts over the city, wind whips his shirt, he lifts his chin and smiles with confidence while the camera sweeps fast around him and buildings light up.",
 'iceberg':"The camera dives fast from the man on top down under the water along the iceberg, bubbles rushing, the small scenes inside work frantically.",
 'celebra':"The man leaps and punches the sky, fireworks explode rapidly one after another, confetti bursts.",
 'soltar':"The man yanks his arms open, the chains shatter violently into pieces and hundreds of golden birds explode upward.",

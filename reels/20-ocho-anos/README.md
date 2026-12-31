@@ -14,3 +14,10 @@ Fuente: IMG_6837.MOV (Drive, 2:19, 4K vertical). Entrega: entregas/20-ocho-anos.
 - 31 apariciones de 17 animaciones estilo anime (rm/src/shots.json), una cada ~3 s.
 - Cámara en mano en ilustraciones y tomas a cámara; golpes de zoom, destellos y líneas de velocidad.
 - Animaciones: kie bytedance/v1-pro-fast (anim2.py), imágenes nuevas en gen2.py.
+
+## v3 (entregas/20-ocho-anos-v3.mp4)
+
+- Saltos de imagen corregidos: los cortes de la toma quedan tapados por las escenas o con cambio de encuadre.
+- Días, meses y años: tres escenas animadas (gen3.py) y la palabra en grande; sin tarjetas.
+- Cierre en texto blanco, sin caja ni emoji.
+- Render por partes (chunks.mjs): el render de una sola pasada se caía cerca del final.

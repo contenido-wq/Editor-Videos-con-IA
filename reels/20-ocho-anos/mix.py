@@ -1,6 +1,6 @@
 import sys,subprocess
 G=sys.argv[1];S='/home/user/v16/remotion/public'
-import json;wh=[x[0] for x in json.load(open('rm/src/shots.json'))];pop=[77.3,79.08,81.5,94.2]
+import json;wh=[x[0] for x in json.load(open('rm/src/shots.json'))];pop=[78.2,80.3,82.95,94.2]
 inp=['-i','src/voice.wav','-i','mus/m0.mp3','-i',S+'/whoosh.wav','-i',S+'/pop.wav']
 f=[f"[0:a]volume={G}dB,apad,atrim=0:96.26,asplit[v][key]",
  "[1:a]aresample=48000,atrim=0:96.26,volume=-10dB,afade=t=in:d=0.6,afade=t=out:st=94.3:d=1.9[m]",
