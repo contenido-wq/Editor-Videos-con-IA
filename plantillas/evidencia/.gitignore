@@ -1,0 +1,5 @@
+node_modules
+out/
+public/aroll.mp4
+public/cut/
+__pycache__/

@@ -31,6 +31,10 @@ Edita un video bruto de Jhei (cámara frontal, vertical) y entrega un reel termi
 - **Otras escenas:** tarjetas tipográficas, listas que aparecen palabra por palabra, cabeza punteada con órbitas, resplandor con anillo.
 - Cerca del 30–45 % del video con el rostro; el resto, escenas.
 
+### Estilo "Evidencia" (`plantillas/evidencia/`)
+
+Para reels con cifras, casos o pruebas: cada frase tiene una imagen que la demuestra (cifra sobre objeto, captura real, collage, pantalla de texto, neón, macro), una palabra a la vez y negro + naranja. Se arma desde `src/guion.json`; ver su README. Usarlo cuando Jhei pida "el estilo Evidencia".
+
 ## 3. Generación con IA (opcional)
 
 - kie.ai (`KIE_API_KEY`): música Suno (`ai-music-api/generate`, V6, instrumental) e imágenes/video (`kling-2.6/text-to-video`).
