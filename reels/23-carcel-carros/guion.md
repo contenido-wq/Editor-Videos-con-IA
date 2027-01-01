@@ -38,9 +38,9 @@ Board visual: `board.pdf`. Portada sugerida: toma 12.
 Regenerar: `python3 gen.py` (kie.ai) → `python3 recortar.py` → `python3 board.py`.
 Los logos y letreros sueltos de las tomas 1, 3, 4, 13 y 16 se borraron a mano; si se rehacen las hojas, revisarlos otra vez.
 
-## Video (v2: subtítulos Inter Bold, una línea, minúsculas)
+## Video (v3: voz corregida; subtítulos Inter Bold, una línea, minúsculas)
 
-`entregas/23-carcel-del-dueno-v2.mp4` · 1:30 · portada `entregas/23-carcel-del-dueno-portada-v2.jpg`.
+`entregas/23-carcel-del-dueno-v3.mp4` · 1:30 · portada `entregas/23-carcel-del-dueno-portada-v2.jpg`.
 
 - Voz: clon de Jhei (`python3 voz.py`). Para usar una grabación real: reemplazar `voz/voz.mp3`, transcribir a 1.07x a `voz/words.json` y correr `montar.py`.
 - Animadas con IA: tomas 1, 3, 10, 12 y 17 (`python3 anim.py`, ~20,5 créditos de kie.ai por toma). La 17 salió al revés (tapa el carro) y se reproduce invertida.

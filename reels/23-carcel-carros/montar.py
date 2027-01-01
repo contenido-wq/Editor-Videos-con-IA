@@ -34,15 +34,41 @@ def busca(frase, desde=0):
     for i in range(desde, len(guion) - len(f) + 1):
         if [norm(w) for _, w in guion[i:i + len(f)]] == f: return i
     raise SystemExit("no encontré: " + frase)
+def silencios(minimo=0.06, umbral=-45):
+    """Tramos callados de la narración (seg). Los tiempos de Whisper fallan hasta medio segundo: se corta por el audio."""
+    h = SR // 100
+    db = [20 * np.log10(np.sqrt(np.mean(voz[i:i + h] ** 2)) + 1e-9) for i in range(0, len(voz) - h, h)]
+    out, i = [], 0
+    while i < len(db):
+        j = i
+        while j < len(db) and db[j] < umbral: j += 1
+        if (j - i) / 100 >= minimo: out.append((i / 100, j / 100))
+        i = j + 1
+    return out
+def corre(desde, seg):
+    for t in tiempo:
+        if t[0] >= desde: t[0] += seg; t[1] += seg
 def pausa(idx, seg):
-    """Mete silencio antes de la palabra idx y corre los tiempos siguientes."""
+    """Alarga el silencio real que hay antes de la palabra idx (nunca parte una palabra)."""
     global voz
-    corte = int(max(tiempo[idx - 1][1], tiempo[idx][0] - 0.04) * SR)
+    t = tiempo[idx][0]
+    cerca = [s for s in silencios() if s[1] > t - 0.9 and s[0] < t + 0.1]
+    a, b = max(cerca, key=lambda s: s[1] - s[0])
+    corte = int((a + b) / 2 * SR)
     voz = np.concatenate([voz[:corte], np.zeros(int(seg * SR), np.float32), voz[corte:]])
-    for t in tiempo[idx:]: t[0] += seg; t[1] += seg
+    for w in tiempo[idx:]: w[0] += seg; w[1] += seg
+def aprieta(desde, hasta, maximo=0.15):
+    """Recorta a `maximo` las pausas de un tramo."""
+    global voz
+    for a, b in reversed([s for s in silencios() if desde < s[0] < hasta]):
+        sobra = (b - a) - maximo
+        if sobra <= 0.02: continue
+        corte = int((a + maximo / 2) * SR)
+        voz = np.concatenate([voz[:corte], voz[corte + int(sobra * SR):]])
+        corre(a + maximo, -sobra)
 pausa(busca("Otra vez."), 0.5)
 pausa(busca("Esa es la cárcel"), 0.35)
-pausa(busca("Probablemente tu producto"), 0.4)
+aprieta(tiempo[busca("Primero el logo.")][0] - 0.2, tiempo[busca("Probablemente tu producto")][0] + 0.6)
 FIN = tiempo[-1][1] + 1.6
 N = int(FIN * FPS)
 inicio = {}
@@ -370,7 +396,7 @@ if __name__ == "__main__":
         for x in sys.argv[sys.argv.index("--cuadros") + 1].split(","):
             cv2.imwrite(f"{TMP}/c_{float(x):06.2f}.jpg", cuadro(float(x)))
         print(TMP); print("FIN", round(FIN, 2)); print([(round(s, 1), n) for s, n, _, _ in seg]); sys.exit()
-    salida = "../../entregas/23-carcel-del-dueno-v2.mp4"
+    salida = "../../entregas/23-carcel-del-dueno-v3.mp4"
     audio = sonido()
     p = subprocess.Popen(["ffmpeg", "-nostdin", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
         "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", audio, "-c:v", "libx264", "-preset", "medium", "-crf", "22", "-maxrate", "7M", "-bufsize", "14M",
