@@ -257,9 +257,9 @@ def brocha(u):
     return (borde < x - 330).astype(np.float32), ((borde >= x - 330) & (borde < x + 330)), tono
 
 # ---------- subtítulos ----------
-FUENTE = "fonts/montserrat-latin-900-normal.woff2"
-F = {s: ImageFont.truetype(FUENTE, s) for s in (80, 102)}
-CLAVE = set("carros bonito perfecto lloviendo escampe quincena aviso regatean semana polvo cárcel afuera paredes tú diciembre producto mejor nadie visto listo lona caro otra vez".split())
+# Estilo de la muestra de Jhei: Inter Bold, una línea, minúsculas como se escriben, blanco con borde negro.
+FUENTE = "fonts/inter-latin-700-normal.woff2"
+F = ImageFont.truetype(FUENTE, 60)
 grupos, g = [], []
 for i, (n, w) in enumerate(guion):
     g.append(i)
@@ -268,47 +268,26 @@ for i, (n, w) in enumerate(guion):
     sig = i + 1 >= len(guion) or guion[i + 1][0] != n or tiempo[i + 1][0] - tiempo[i][1] > .35
     if (fin_frase and len(g) >= 2) or re.search(r"[.?!…]$", w) or len(g) >= 4 or largo >= 20 or sig: grupos.append(g); g = []
 if g: grupos.append(g)
-def texto(w): return re.sub(r"[.,:]+$", "", w).upper()
+def texto(w): return re.sub(r"[.,:…]+$", "", w)
 CACHE = {}
-def lienzo(gi, vis):
-    if (gi, vis) in CACHE: return CACHE[gi, vis]
-    ws = grupos[gi]; lineas = [[]]; ancho = 0
-    for k, i in enumerate(ws):
-        w = guion[i][1]; clave = norm(w) in CLAVE
-        fo = F[102 if clave else 80]; a = fo.getlength(texto(w))
-        if lineas[-1] and (ancho + a + 26 > 820 or len(lineas[-1]) >= 3): lineas.append([]); ancho = 0
-        lineas[-1].append((k, texto(w), fo, a, clave)); ancho += a + 26
-    alto = 112 * len(lineas) + 70
-    im = Image.new("RGBA", (W, alto)); dr = ImageDraw.Draw(im)
-    for li, l in enumerate(lineas):
-        x = (W - sum(p[3] for p in l) - 26 * (len(l) - 1)) / 2; base = 30 + 112 * li + 92
-        for k, s, fo, a, clave in l:
-            al = 255 if k < vis else 70
-            color = (255, 154, 60, al) if clave else (255, 255, 255, al)
-            dr.text((x, base), s, font=fo, anchor="ls", fill=color, stroke_width=10, stroke_fill=(0, 0, 0, al))
-            x += a + 26
-    sombra = Image.new("RGBA", im.size, (0, 0, 0, 0)); sombra.putalpha(im.getchannel("A").filter(ImageFilter.GaussianBlur(9)).point(lambda v: int(v * .6)))
-    sombra.alpha_composite(im)
-    CACHE[gi, vis] = np.array(sombra)
-    return CACHE[gi, vis]
+def lienzo(gi):
+    if gi not in CACHE:
+        s = " ".join(texto(guion[i][1]) for i in grupos[gi])
+        im = Image.new("RGBA", (W, 120)); dr = ImageDraw.Draw(im)
+        dr.text((W / 2, 80), s, font=F, anchor="ms", fill=(255, 255, 255, 255), stroke_width=5, stroke_fill=(0, 0, 0, 255))
+        CACHE[gi] = np.array(im)
+    return CACHE[gi]
 def subtitulo(f, t):
     gi = None
     for k, g in enumerate(grupos):
         if t >= tiempo[g[0]][0] - .08: gi = k
     if gi is None: gi = 0 if t < .3 else None
-    if gi is None: return f
-    ws = grupos[gi]
-    if t > tiempo[ws[-1]][1] + .7: return f
-    vis = max(1, sum(t >= tiempo[i][0] - .05 for i in ws))
-    a = lienzo(gi, vis)
-    e = pinza((t - tiempo[ws[0]][0] + .08) / .12)
-    if e < 1 and t > .3:
-        a = cv2.resize(a, None, fx=lerp(.9, 1, e), fy=lerp(.9, 1, e))
+    if gi is None or t > tiempo[grupos[gi][-1]][1] + .7: return f
+    a = lienzo(gi)
     toma_n = [x for x in seg if x[0] <= t + 1e-6][-1][1]
-    h, w = a.shape[:2]; x, y = (W - w) // 2, {12: 420, "12b": 420, 17: 520}.get(toma_n, 1390) - h // 2
+    y = {12: 420, "12b": 420, 17: 520}.get(toma_n, 1390) - 60
     al = a[..., 3:4].astype(np.float32) / 255
-    zona = f[y:y + h, x:x + w]
-    f[y:y + h, x:x + w] = (zona * (1 - al) + a[..., 2::-1] * al).astype(np.uint8)
+    f[y:y + 120] = (f[y:y + 120] * (1 - al) + a[..., 2::-1] * al).astype(np.uint8)
     return f
 
 # ---------- cuadro ----------
@@ -391,7 +370,7 @@ if __name__ == "__main__":
         for x in sys.argv[sys.argv.index("--cuadros") + 1].split(","):
             cv2.imwrite(f"{TMP}/c_{float(x):06.2f}.jpg", cuadro(float(x)))
         print(TMP); print("FIN", round(FIN, 2)); print([(round(s, 1), n) for s, n, _, _ in seg]); sys.exit()
-    salida = "../../entregas/23-carcel-del-dueno-v1.mp4"
+    salida = "../../entregas/23-carcel-del-dueno-v2.mp4"
     audio = sonido()
     p = subprocess.Popen(["ffmpeg", "-nostdin", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
         "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", audio, "-c:v", "libx264", "-preset", "medium", "-crf", "22", "-maxrate", "7M", "-bufsize", "14M",
