@@ -11,4 +11,5 @@ Modelo: Muse Video 2.0 en kie.ai (720p con voz, 6 créditos por segundo). Refere
 22 s generados (132 créditos), recortados a ~20 s en la edición. Subtítulos en edición (Inter Bold), no en el modelo.
 Sin logos de redes, cifras, estrellas ni testimonios.
 
-Pendiente: recargar kie.ai, `python3 ugc.py a b c`, montar y subtitular. Ideal: captura real del Mapa para la pantalla de la escena 4.
+Hecho: `python3 ugc.py a`, luego `b c`, y `python3 montar.py` → `entregas/24-ugc-mapa-panaderia-v1.mp4` (20,2 s). Costó 132 créditos.
+Pendiente opcional: captura real del Mapa para la pantalla de la escena 4 y ganchos alternos para pauta.

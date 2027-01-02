@@ -16,11 +16,14 @@ BASE = ("Vertical user-generated video shot on a phone, handheld with slight nat
 CLIPS = {
     "a": (7, "Shot 1: she looks at her phone, frustrated, then looks up into the camera and says: \"¿Subiste otro video y no lo vio nadie?\" "
              "Shot 2: she sighs, shoulders drop, and says: \"Grabas, editas, publicas… y nada.\""),
-    "b": (6, "She turns her phone toward the camera (the screen only shows a photo of bread, no interface) and says, sincere: "
-             "\"A veces no es tu producto. Es que no se entiende qué vendes.\""),
-    "c": (9, "Shot 1: close-up of her floury hand holding the phone over the counter, thumb scrolling a clean plain screen, while her "
-             "voice says off camera: \"El Mapa de la Visibilidad te dice qué revisar y qué publicar.\" "
-             "Shot 2: she looks into the camera, smiles a little, points down and says: \"Son nueve dólares. Toca el botón y empieza.\""),
+    "b": (6, "New camera angle: medium close-up filmed from straight in front by another person, she is not holding the camera. "
+             "She raises a black phone next to her face with the screen toward the camera (the screen shows only a photo of bread, "
+             "no interface), looks into the lens and says, sincere: \"A veces no es tu producto. Es que no se entiende qué vendes.\""),
+    "c": (9, "Shot 1: tight close-up of only her floury hands holding a black phone over the wooden counter next to bread trays, "
+             "thumb scrolling a clean plain white screen with no readable text, while her voice says off camera: "
+             "\"El Mapa de la Visibilidad te dice qué revisar y qué publicar.\" "
+             "Shot 2: medium close-up from straight in front, no phone in her hands, she looks into the camera, smiles a little, "
+             "points down with her index finger and says: \"Son nueve dólares. Toca el botón y empieza.\""),
 }
 def foto():
     t = create({"model": "muse/image-2-0", "input": {"prompt": FOTO, "aspect_ratio": "9:16", "resolution": "2K"}})
@@ -31,11 +34,14 @@ def clip(k):
     seg, guion = CLIPS[k]
     inp = {"prompt": BASE + guion, "reference_images": [upload("ref/panadera.jpg", "ugc_panadera.jpg")], "ratio": "9:16", "duration": seg, "resolution": "720p"}
     if k != "a":  # misma voz en todos los clips
-        subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-i", "clip_a.mp4", "-vn", "-ac", "1", "ref/voz.wav"], check=True)
-        inp["reference_audios"] = [upload("ref/voz.wav", "ugc_voz.wav")]
+        subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-i", "clip_a.mp4", "-vn", "-ac", "1", f"ref/voz_{k}.wav"], check=True)
+        inp["reference_audios"] = [upload(f"ref/voz_{k}.wav", f"ugc_voz_{k}.wav")]
         inp["prompt"] += " Use exactly the same voice as @Audio1."
     t = create({"model": "muse/video-2-0", "input": inp})
     u = wait(t, 1200) if t else None
     if u: dl(u, f"clip_{k}.mp4")
     print(k, bool(u))
-for p in sys.argv[1:]: foto() if p == "foto" else clip(p)
+from concurrent.futures import ThreadPoolExecutor
+if sys.argv[1:] == ["foto"]: foto()
+else:
+    with ThreadPoolExecutor(3) as ex: list(ex.map(clip, sys.argv[1:]))
