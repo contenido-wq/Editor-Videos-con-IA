@@ -12,4 +12,5 @@ Modelo: Muse Video 2.0 en kie.ai (720p con voz, 6 créditos por segundo). Refere
 Sin logos de redes, cifras, estrellas ni testimonios.
 
 Hecho: `python3 ugc.py a`, luego `b c`, y `python3 montar.py` → `entregas/24-ugc-mapa-panaderia-v1.mp4` (20,2 s). Costó 132 créditos.
-Pendiente opcional: captura real del Mapa para la pantalla de la escena 4 y ganchos alternos para pauta.
+v2: la grabación de la página de venta va dentro del celular de la escena 3 (`python3 pantalla.py` y luego `python3 montar.py` → `entregas/24-ugc-mapa-panaderia-v2.mp4`), con acercamiento de cámara.
+Pendiente opcional: la misma pantalla en el primer plano de la escena 4 y ganchos alternos para pauta.

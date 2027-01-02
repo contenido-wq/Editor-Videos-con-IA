@@ -1,3 +1,4 @@
 *.png
 __pycache__/
 !clip_*.mp4
+clip_b_pantalla.mp4
